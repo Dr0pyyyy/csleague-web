@@ -1,0 +1,119 @@
+@font-face{font-family:"CSL Display";font-weight:900;src:url(assets/fonts/CSLDisplay-Black.woff2) format("woff2");font-display:swap}
+
+/* Náhradní písmo se stejnou šířkou textů, aby se při načtení fontů nic neposunulo (CLS 0) */
+@font-face{font-family:"Fallback 2027";font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:88.65%;ascent-override:110.5%;descent-override:24.8%;line-gap-override:0%}
+@font-face{font-family:"Fallback Display";font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:71.28%;ascent-override:137.5%;descent-override:30.9%;line-gap-override:0%}
+
+:root{
+  --bk:#0A0504;
+  --iv:#FFF4EA;
+  --cr:#F3E6D8;
+  --vh:1vh;
+  --margin:clamp(20px,3.4vw,72px);
+  --year:min(34.4vw,55 * var(--vh));             /* velikost písma 2027 */
+  --year-y:calc(10 * var(--vh));                 /* horní hrana 2027 */
+  --flag:min(88vw,138 * var(--vh));              /* šířka vlajky */
+  --flag-y:calc(var(--year-y) + var(--year));    /* výška, ve které vlají pruhy */
+  --headline:min(8.05vw,14 * var(--vh));
+}
+@supports (height:1svh){:root{--vh:1svh}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bk);
+  color:var(--iv);
+  font-family:"CSL Display","Fallback Display",sans-serif;
+  font-weight:900;
+}
+
+.poster{position:relative;height:calc(100 * var(--vh));min-height:320px;overflow:hidden}
+.poster>*{position:absolute}
+
+/* Vrstvy zdola: záře, 2027, vlajka, spodní přechod, texty */
+.glow{
+  top:calc(var(--flag-y) - .36 * var(--flag));
+  right:0;
+  width:var(--flag);
+  height:calc(.9 * var(--flag));
+  background:radial-gradient(50% 34% at 50% 52%,rgba(255,110,40,.26),rgba(10,5,4,0) 100%);
+}
+.year{
+  top:var(--year-y);
+  left:calc(var(--margin) - .03 * var(--year));
+  font-family:"CSL Display","Fallback 2027",sans-serif;
+  font-size:var(--year);
+  line-height:.82;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  color:var(--cr);
+}
+.flag{
+  top:calc(var(--flag-y) - .3 * var(--flag));
+  left:calc(100vw - .97 * var(--flag));
+  width:var(--flag);
+  height:calc(var(--flag) * 816 / 1143);
+}
+.fade{
+  right:0;
+  bottom:0;
+  left:0;
+  height:calc(1.9 * var(--headline) + 80px);
+  background:linear-gradient(0deg,#0A0504 46%,rgba(10,5,4,0));
+}
+
+.brand{
+  top:calc(var(--year-y) / 2 - 16px);
+  left:var(--margin);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:28px;
+  line-height:32px;
+  letter-spacing:.02em;
+}
+.brand svg{width:46px;height:33px}
+
+.headline{
+  bottom:var(--margin);
+  left:var(--margin);
+  font-size:var(--headline);
+  font-weight:inherit;
+  line-height:.82;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+
+/* Na výšku (telefon, tablet): volná výška se rozdělí nad 2027, nad COMING SOON a pod něj */
+@media (max-aspect-ratio:1/1){
+  :root{
+    --free:max(0px,100 * var(--vh) - 68px - 101.85vw - var(--margin));
+    --year:48vw;
+    --year-y:calc(68px + .5 * var(--free));
+    --flag:175vw;
+    --flag-y:calc(var(--year-y) + .95 * var(--year));
+    --headline:15.2vw;
+  }
+  .poster{
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    min-height:calc(100 * var(--vh));
+    padding:calc(var(--flag-y) + .25 * var(--flag)) var(--margin) calc(var(--margin) + .1 * var(--free));
+  }
+  .fade{top:calc(var(--flag-y) + .06 * var(--flag));bottom:auto;height:calc(.3 * var(--flag));box-shadow:0 30vw var(--bk)}
+  .brand{top:18px;gap:10px;font-size:22px}
+  .brand svg{width:36px;height:26px}
+  .headline{position:relative;inset:auto;margin-top:calc(.4 * var(--free))}
+}
+
+/* Telefon na šířku */
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  :root{
+    --year:min(34.4vw,50 * var(--vh));
+    --year-y:46px;
+    --flag:min(88vw,135 * var(--vh));
+    --flag-y:calc(var(--year-y) + 1.06 * var(--year));
+  }
+  .brand{top:10px;gap:9px;font-size:20px;line-height:26px}
+  .brand svg{width:33px;height:24px}
+}

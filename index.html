@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSL – League of Legends liga pro Česko a Slovensko</title>
+<meta name="description" content="CSL je nová liga v League of Legends pro Česko a Slovensko. Startujeme v roce 2027.">
+<meta name="theme-color" content="#0A0504">
+<meta property="og:title" content="CSL – coming soon">
+<meta property="og:description" content="CSL je nová liga v League of Legends pro Česko a Slovensko. Startujeme v roce 2027.">
+<meta property="og:image" content="https://csleague.cz/assets/img/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/csl-znak.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/CSLDisplay-Black.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="poster">
+  <div class="glow"></div>
+  <p class="year">2027</p>
+  <img class="flag" src="assets/img/flag-still.webp" width="1143" height="816" alt="">
+  <div class="fade"></div>
+  <div class="brand">
+    <svg viewBox="-1.6 -35.92 121.6 87.92" aria-hidden="true"><path fill="currentColor" d="M19.2 26 24.8 19 40 0 68.74 -35.92 45.96 1.18 88 9.5 36.07 17.31 29.88 27.38 120 39 -1.6 52Z"/></svg>
+    <span>CSL</span>
+  </div>
+  <h1 class="headline">COMING SOON</h1>
+</main>
+<script>
+(function () {
+  // Bez JS, s reduced motion nebo když prohlížeč přehrání odmítne, zůstává statický obrázek.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var still = document.querySelector('.flag'), video = document.createElement('video');
+  var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), last = -1;
+  function webp() {
+    var img = new Image();
+    img.onload = function () { still.src = img.src; if (canvas.parentNode) canvas.replaceWith(still); };
+    img.src = 'assets/video/flag.webp';
+  }
+  // WebKit (Safari a všechny prohlížeče na iOS) umí hlásit VP9, ale nevykreslí jeho alfu.
+  if (/Apple/.test(navigator.vendor) || !ctx || !video.canPlayType('video/webm; codecs="vp9"')) return webp();
+
+  // Video se do stránky nikdy nevkládá, jen se překresluje do canvasu. Prohlížeče a rozšíření
+  // (Opera, Firefox) by jinak přes <video> kreslily vlastní tlačítka.
+  function next() {
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(draw);
+    else setTimeout(requestAnimationFrame, 40, draw); // video má 20 snímků za sekundu
+  }
+  function draw() {
+    if (video.error) return;
+    if (video.readyState > 1 && video.currentTime !== last) {
+      last = video.currentTime;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      if (still.parentNode) still.replaceWith(canvas);
+    }
+    next();
+  }
+  function sync() {
+    if (document.hidden) video.pause();
+    else video.play().catch(function () {});
+  }
+  video.muted = video.loop = video.playsInline = video.disablePictureInPicture = true;
+  video.onerror = webp;
+  video.onloadedmetadata = function () {
+    canvas.className = 'flag';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    ctx.globalCompositeOperation = 'copy'; // každý snímek nahradí předchozí i s průhledností
+    next();
+  };
+  video.src = 'assets/video/flag.webm';
+  document.addEventListener('visibilitychange', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
