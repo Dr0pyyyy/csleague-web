@@ -6,7 +6,7 @@ CSL je nová liga v League of Legends pro Česko a Slovensko, start v roce 2027.
 |---|---|---|---|
 | csleague.cz | `sites/main` | jen stránka „coming soon“ | všichni |
 | riot.csleague.cz | `sites/riot` | obsah pro Riot, anglicky | kdo má odkaz, bez hesla, mimo vyhledávače |
-| dev.csleague.cz | `sites/dev` | vývoj | mimo vyhledávače; jestli bude heslo, zatím nerozhodnuto, zeptat se Adama |
+| dev.csleague.cz | `sites/dev` | vývoj | kdo má společné heslo od Adama, mimo vyhledávače; heslo nikdy nepatří do repa, issues, pull requestů ani screenshotů |
 
 ## Který web měním
 
