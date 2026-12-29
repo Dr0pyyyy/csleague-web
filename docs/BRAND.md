@@ -1,6 +1,6 @@
 # Brand book CSL
 
-Sepsáno podle dnešní stránky, souborů v repu a rozhodnutí Adama. Co tu chybí nebo je označené jako nerozhodnuté, si nedomýšlej a zeptej se Adama.
+Platí pro všechny tři weby (`sites/main`, `sites/riot`, `sites/dev`). „Dnešní stránka“ znamená csleague.cz, tedy `sites/main`. Sepsáno podle ní, souborů v repu a rozhodnutí Adama. Co tu chybí nebo je označené jako nerozhodnuté, si nedomýšlej a zeptej se Adama.
 
 ## Název
 
@@ -14,7 +14,7 @@ Vždy jen **CSL**. Nerozepisovat, nepřekládat, nepřidávat přívlastky. Dom�
 | `#FFF4EA` slonová kost | `--iv` | hlavní text, znak |
 | `#FF7A2F` oranžová | není | na stránce jen v záři a na vlajce, ne pro text |
 | `#F3E6D8` krémová | `--cr` | velký nápis 2027 |
-| `#C2A898` tlumená | není | tlumený menší text, na dnešní stránce není |
+| `#C2A898` tlumená | `--mu` | tlumený menší text, například patička v `sites/riot`; na dnešní stránce není |
 
 Záře za vlajkou je `rgba(255,110,40,.26)`, tedy o něco jiný odstín než `#FF7A2F`.
 
@@ -35,9 +35,9 @@ Změřený kontrast (WCAG: běžný text aspoň 4,5 : 1, velký text 3 : 1):
 | Písmo | Řezy v repu | Použití |
 |---|---|---|
 | **CSL Display** | Black 900, ExtraBold 800, Bold 700 (`CSLDisplay-*.woff2`, `.ttf`) | nadpisy a velké nápisy, verzálkami. Stránka načítá jen Black. |
-| **Barlow Condensed** | jen SemiBold 600 (`BarlowCondensed-SemiBold-latin.woff2`, `-latin-ext.woff2`) | menší texty. Pro češtinu jsou potřeba oba soubory. Dnešní stránka ho nenačítá, protože žádný menší text nemá. |
+| **Barlow Condensed** | jen SemiBold 600 (`BarlowCondensed-SemiBold-latin.woff2`, `-latin-ext.woff2`) | menší texty. Pro češtinu jsou potřeba oba soubory. Dnešní stránka ho nenačítá, protože žádný menší text nemá; používají ho `sites/riot` a `sites/dev`. |
 
-Soubory jsou v `assets/fonts/`. Jiné řezy v repu nejsou, prohlížeč je nemá dopočítávat.
+Všechny řezy jsou v `sites/main/assets/fonts/`, ostatní weby mají jen ty, které používají. Jiné řezy v repu nejsou, prohlížeč je nemá dopočítávat.
 
 CSL Display je Big Shoulders Display s klínovým **zářezem vlevo u velkého C a L**. Zářez je znak značky: neodstraňovat, nenahrazovat původním písmem a nepřidávat na jiná písmena. Malá c a l zářez nemají.
 
@@ -45,18 +45,18 @@ Obě písma mají licenci SIL OFL 1.1. Smějí se používat a šířit s projek
 
 ## Logo
 
-![Znak CSL na tmavém pozadí](../assets/img/apple-touch-icon.png)
+![Znak CSL na tmavém pozadí](../sites/main/assets/img/apple-touch-icon.png)
 
 | Soubor | Co to je |
 |---|---|
-| [`csl-znak.svg`](../assets/img/csl-znak.svg) | samotný znak, bílý na průhledném pozadí |
-| [`csl-logo-vodorovne.svg`](../assets/img/csl-logo-vodorovne.svg) | znak a nápis CSL vedle sebe, bílé na průhledném pozadí. Na stránce se nepoužívá. |
+| [`csl-znak.svg`](../sites/main/assets/img/csl-znak.svg) | samotný znak, bílý na průhledném pozadí |
+| [`csl-logo-vodorovne.svg`](../sites/main/assets/img/csl-logo-vodorovne.svg) | znak a nápis CSL vedle sebe, bílé na průhledném pozadí. Na stránce se nepoužívá. |
 | `favicon-32.png`, `apple-touch-icon.png` | znak `#FFF4EA` na pozadí `#0A0504` |
 
 Obě SVG vložená přímo (na světlém pozadí nejsou vidět):
 
-![Znak CSL, bílý](../assets/img/csl-znak.svg)
-![Vodorovné logo CSL, bílé](../assets/img/csl-logo-vodorovne.svg)
+![Znak CSL, bílý](../sites/main/assets/img/csl-znak.svg)
+![Vodorovné logo CSL, bílé](../sites/main/assets/img/csl-logo-vodorovne.svg)
 
 - Na webu je znak v barvě `#FFF4EA`, vlevo nahoře, a vedle něj „CSL“ písmem CSL Display Black. Na počítači má znak 46×33 px, text 28 px a mezera 12 px. Základní návrh počítá s 50×36 px, 30 px a 14 px.
 - Znak nedeformovat, neotáčet, nepřidávat stín, záři ani přechod.
@@ -65,7 +65,9 @@ Obě SVG vložená přímo (na světlém pozadí nejsou vidět):
 
 Hlavní obrazový motiv: roztřepené pruhy látky na žerdi, na nich CSL, COMING SOON a 2027. Oranžová, krémová, černá a písková.
 
-![Statický snímek vlajky](../assets/img/flag-still.webp)
+![Statický snímek vlajky](../sites/main/assets/img/flag-still.webp)
+
+Soubory jsou jen v `sites/main/assets/`, do ostatních webů se nekopírují.
 
 - `flag.webm`: animace s průhledností, 2286×1632
 - `flag.webp`: totéž pro Safari a iOS, 1143×816
@@ -75,7 +77,7 @@ Hlavní obrazový motiv: roztřepené pruhy látky na žerdi, na nich CSL, COMIN
 
 ## Tón a texty
 
-Schválených textů je zatím jen pár a podrobný popis tónu není. Drž se jejich stylu: česky, krátce, věcně, bez slibů a superlativů.
+Schválených textů je zatím jen pár a podrobný popis tónu není. Drž se jejich stylu: česky (`sites/riot` anglicky), krátce, věcně, bez slibů a superlativů.
 
 - na stránce: „CSL“, „2027“, „COMING SOON“
 - titulek: „CSL – League of Legends liga pro Česko a Slovensko“
@@ -85,11 +87,15 @@ Data, čísla, odměny, partnery ani názvy týmů nevymýšlet.
 
 ### Upozornění pro Riot
 
-Do patičky budoucího plného webu patří tento text:
+Na `sites/riot` je v patičce přesné anglické znění z [pravidel Riotu](https://developer.riotgames.com/policies/general), místo „[Your product]“ je „CSL“. Neupravovat a nepřekládat:
+
+> CSL isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+
+Do patičky budoucího plného webu je navržený tento český text:
 
 > CSL není oficiální akcí Riot Games a Riot Games ji nepodporuje. League of Legends je ochranná známka Riot Games, Inc.
 
-Na stránce „coming soon“ teď není. **Nepřidávat ho tam**, rozhoduje o tom Adam.
+Na stránce „coming soon“ (`sites/main`) teď upozornění není. **Nepřidávat ho tam**, rozhoduje o tom Adam.
 
 ## Co nedělat
 
@@ -106,8 +112,10 @@ Na stránce „coming soon“ teď není. **Nepřidávat ho tam**, rozhoduje o t
 - nejmenší velikost loga, ochranná zóna a verze pro světlé pozadí
 - použití oranžové mimo záři a vlajku (tlačítka, odkazy, stavy)
 - barva a velikost upozornění pro Riot na plném webu; navržené hodnoty (12 px, krytí 60 %, barva `#C2A898`) mají kontrast jen 3,76 : 1
+- jestli na plném webu použít český text upozornění, nebo přesné anglické znění od Riotu
+- obsah stránky pro Riot (`sites/riot`)
 - písmo pro delší texty; v repu je jen Barlow Condensed SemiBold
-- tykání nebo vykání, slovenská a anglická verze
+- tykání nebo vykání, slovenská a anglická verze veřejného webu
 - texty, struktura a vzhled plného webu
 - vzhled pro sociální sítě, přenosy a partnery
 - licence kódu a pravidla pro používání loga cizími lidmi; veřejné repo samo o sobě k použití neopravňuje

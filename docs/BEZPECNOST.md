@@ -2,7 +2,9 @@
 
 **Repo je veřejné včetně celé historie.** Co se jednou pushne, může si kdokoli přečíst a zkopírovat, i když to potom smažeš.
 
-Dnes je web jedna statická stránka bez backendu, formulářů a cookies. První část platí hned, druhá od chvíle, kdy vznikne registrace, administrace nebo jakýkoli server.
+Platí to i pro `sites/dev` a `sites/riot`: noindex ani heslo na webu zdrojový kód na GitHubu neskryje. Web dev.csleague.cz je za jedním společným heslem, které dává Adam. To heslo nikdy nepatří do repa, issues, pull requestů ani screenshotů.
+
+Dnes jsou všechny tři weby statické, bez backendu, formulářů a cookies. První část platí hned, druhá od chvíle, kdy vznikne registrace, administrace nebo jakýkoli server.
 
 ## Platí teď
 

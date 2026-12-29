@@ -1,14 +1,35 @@
 # CSL web: pravidla pro Claude
 
-CSL je nová liga v League of Legends pro Česko a Slovensko, start v roce 2027. V repu je zatím jen jedna statická stránka „coming soon“ pro csleague.cz.
+CSL je nová liga v League of Legends pro Česko a Slovensko, start v roce 2027. V repu jsou **tři samostatné weby**:
 
-- `index.html`, `style.css`: celá stránka, skript je přímo v HTML
-- `assets/`: fonty, logo, obrázky a vlajka
-- Repo je veřejné: commity, větve, pull requesty i screenshoty uvidí kdokoli
-- `docs/BRAND.md`: přečti před změnou vzhledu nebo textů
-- `docs/BEZPECNOST.md`: přečti před prací s daty, formuláři, skripty třetích stran, závislostmi nebo backendem
+| Adresa | Složka | K čemu je | Kdo ho smí vidět |
+|---|---|---|---|
+| csleague.cz | `sites/main` | jen stránka „coming soon“ | všichni |
+| riot.csleague.cz | `sites/riot` | obsah pro Riot, anglicky | kdo má odkaz, bez hesla, mimo vyhledávače |
+| dev.csleague.cz | `sites/dev` | vývoj | kdo má společné heslo od Adama, mimo vyhledávače; heslo nikdy nepatří do repa, issues, pull requestů ani screenshotů |
 
-Spuštění z kořene repa, bez instalace a buildu: `python3 -m http.server 8000 --bind 127.0.0.1`, pak http://localhost:8000.
+## Který web měním
+
+- **Před každou změnou urči, kterého webu se týká.** Když to ze zadání není jasné, zeptej se. Nehádej.
+- `sites/main` měň jen tehdy, když Adam výslovně chce změnu na csleague.cz.
+- Nový vývoj patří do `sites/dev`, obsah pro Riot do `sites/riot`. Z dev do riot nebo main se něco přesouvá jen na pokyn Adama.
+- Jeden pull request mění jeden web a jeho název webem začíná: `[main] …`, `[riot] …`, `[dev] …`. Úpravy společných souborů mimo `sites/` mají `[repo] …`.
+- Merge nic nepublikuje. O zveřejnění rozhoduje Adam.
+- Všechno ve všech třech složkách je veřejně čitelné na GitHubu, i to, co je na dev. Totéž platí pro commity, větve, pull requesty a screenshoty.
+- Každá složka je celý web a zveřejňuje se samostatně. Neodkazuj z ní na soubory v jiné složce; co web potřebuje, musí mít u sebe.
+
+Než začneš, přečti si `CLAUDE.md` ve složce webu, který měníš. Dál:
+
+- `docs/BRAND.md`: před změnou vzhledu nebo textů
+- `docs/BEZPECNOST.md`: před prací s daty, formuláři, skripty třetích stran, závislostmi nebo backendem
+
+Spuštění z kořene repa, bez instalace a buildu:
+
+```bash
+python3 -m http.server 8001 --bind 127.0.0.1 -d sites/main   # http://localhost:8001
+python3 -m http.server 8002 --bind 127.0.0.1 -d sites/riot   # http://localhost:8002
+python3 -m http.server 8003 --bind 127.0.0.1 -d sites/dev    # http://localhost:8003
+```
 
 ## Jak pracujeme
 
@@ -19,21 +40,15 @@ Spuštění z kořene repa, bez instalace a buildu: `python3 -m http.server 8000
 - Předem se zeptej Adama na novou závislost, externí službu a každé rozhodnutí o produktu, značce nebo textech. Co není rozhodnuté, si nedomýšlej.
 - Když máš něco odebrat, odeber jen to. Všechno ostatní nech ve stejné velikosti a na stejném místě, volné místo nezaplňuj.
 
-## Web
+## Pravidla pro všechny weby
 
 - Čisté HTML, CSS a málo JavaScriptu. Bez domluvy žádný framework, build ani požadavek na cizí server (CDN, Google Fonts, analytika).
-- Fonty jen z `assets/fonts/`.
-- Sémantické a validní HTML, `lang="cs"`, správná diakritika.
+- Fonty jen z `assets/fonts/` daného webu, vždy i s licencemi `OFL-*.txt`.
+- Sémantické a validní HTML, správná diakritika. `lang="cs"` pro main a dev, `lang="en"` pro riot.
 - Přístupnost: kontrast textu aspoň 4,5 : 1 (velký text 3 : 1), ovládání klávesnicí s viditelným fokusem, `alt` u obrázků (dekorativní mají `alt=""`).
 - `prefers-reduced-motion`: jen statický obrázek, video ani animace se nestahují.
-- Načítání nesmí posouvat obsah (CLS 0). Obrázky mají rozměry; náhradní fonty `Fallback …` ve `style.css` drží stejnou šířku textu, proto je nemaž.
-- Váha: vlajka má už teď 6 až 7 MB. Další velké soubory jen po domluvě, obrázky zmenši a ulož jako WebP nebo SVG.
+- Načítání nesmí posouvat obsah (CLS 0). Obrázky mají rozměry, náhradní fonty podobnou šířku jako skutečné.
+- Velké soubory jen po domluvě, obrázky zmenši a ulož jako WebP nebo SVG.
 - Soubory v `assets/` si prohlížeče pamatují rok. Změněný soubor proto musí dostat nový název nebo `?v=2` všude, kde se na něj odkazuje.
 
-Zkontroluj tyto velikosti, nic se nesmí překrývat ani ořezávat (vlajka přes okraj vést smí): 1280×800, 1366×768, 1440×900, 1440×1000, 1920×1080, 2560×1080, 1024×768, 768×1024, 390×844, 390×664, 360×740, 320×568. Vyzkoušej Chrome, Firefox a Safari.
-
-## Vlajka: neměnit bez důvodu
-
-- Video se nikdy nevkládá do stránky. Přehrává se v paměti a kreslí do `<canvas>`, protože Opera a další prohlížeče přidávají přes každé `<video>` vlastní tlačítka.
-- Safari a všechny prohlížeče na iOS dostávají animovaný `flag.webp`. Umí hlásit podporu VP9, ale průhlednost videa nevykreslí a vlajka by měla černý obdélník.
-- Bez JavaScriptu, při reduced motion nebo při odmítnutém přehrání zůstává `flag-still.webp`.
+Zkontroluj tyto velikosti, nic se nesmí překrývat ani ořezávat: 1280×800, 1366×768, 1440×900, 1440×1000, 1920×1080, 2560×1080, 1024×768, 768×1024, 390×844, 390×664, 360×740, 320×568. Vyzkoušej Chrome, Firefox a Safari.
