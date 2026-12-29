@@ -1,0 +1,49 @@
+@font-face{font-family:"CSL Display";font-weight:900;src:url(assets/fonts/CSLDisplay-Black.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/BarlowCondensed-SemiBold-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+
+/* Náhradní písma s podobnou šířkou, aby načtení fontů neposunulo obsah */
+@font-face{font-family:"Fallback Display";font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:71.28%;ascent-override:137.5%;descent-override:30.9%;line-gap-override:0%}
+@font-face{font-family:"Fallback Text";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:73.65%;ascent-override:133.1%;descent-override:29.9%;line-gap-override:0%}
+
+:root{
+  --bk:#0A0504;
+  --iv:#FFF4EA;
+  --cr:#F3E6D8;
+  --mu:#C2A898;
+  --margin:clamp(20px,3.4vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100svh;
+  padding:0 var(--margin);
+  background:var(--bk);
+  color:var(--iv);
+  font:600 20px/1.4 "Barlow Condensed","Fallback Text",sans-serif;
+}
+.brand,h1,h2{font-family:"CSL Display","Fallback Display",sans-serif;font-weight:900;text-transform:uppercase}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-top:28px;
+  font-size:28px;
+  line-height:33px;
+  letter-spacing:.02em;
+}
+.brand svg{width:46px;height:33px}
+main{flex:1;display:flex;flex-direction:column}
+.intro{margin:auto 0;padding:48px 0}
+h1{font-size:min(20vw,22vh);line-height:.88;letter-spacing:-.01em;color:var(--cr)}
+h1 span{display:block}
+footer{padding-bottom:28px;font-size:15px;color:var(--mu)}
+footer p{max-width:56em}
+
+@media (max-width:600px),(max-height:520px){
+  .brand{padding-top:18px;gap:10px;font-size:22px;line-height:26px}
+  .brand svg{width:36px;height:26px}
+  .intro{padding:28px 0}
+  footer{padding-bottom:18px}
+}

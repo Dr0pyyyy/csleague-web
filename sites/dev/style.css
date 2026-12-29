@@ -1,0 +1,49 @@
+@font-face{font-family:"CSL Display";font-weight:900;src:url(assets/fonts/CSLDisplay-Black.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/BarlowCondensed-SemiBold-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/BarlowCondensed-SemiBold-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+
+/* Náhradní písma s podobnou šířkou, aby načtení fontů neposunulo obsah */
+@font-face{font-family:"Fallback Display";font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:71.28%;ascent-override:137.5%;descent-override:30.9%;line-gap-override:0%}
+@font-face{font-family:"Fallback Text";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:72.91%;ascent-override:134.4%;descent-override:30.2%;line-gap-override:0%}
+
+/* Obrácené barvy proti veřejnému webu, aby se vývojová verze nedala splést */
+:root{
+  --bk:#0A0504;
+  --iv:#FFF4EA;
+  --cr:#F3E6D8;
+  --margin:clamp(20px,3.4vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100svh;
+  background:var(--cr);
+  color:var(--bk);
+  font:600 24px/1.4 "Barlow Condensed","Fallback Text",sans-serif;
+}
+.devbar{
+  position:sticky;
+  top:0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px var(--margin);
+  background:var(--bk);
+  color:var(--iv);
+  font-size:20px;
+}
+.devbar svg{width:36px;height:26px}
+.name,h1{font-family:"CSL Display","Fallback Display",sans-serif;font-weight:900;text-transform:uppercase}
+.name{font-size:22px;line-height:26px;letter-spacing:.02em}
+.devbar strong{margin-left:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+main{margin:auto 0;padding:32px var(--margin)}
+h1{margin-bottom:.12em;font-size:min(46vw,52vh);line-height:.82;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:.15em}
+a:focus-visible{outline:3px solid var(--bk);outline-offset:4px}
+
+@media (max-width:600px),(max-height:520px){
+  body{font-size:20px}
+  .devbar{font-size:16px}
+}
