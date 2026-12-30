@@ -1,3 +1,4 @@
+# Ruční nasazení z prosince 2026, od té doby se riot nasazuje sám z main (README.md, „Nasazení“). Zůstává pro návrat.
 # Verze pro Riot na serveru za reverzní proxy. Hodnoty jsou v .env vedle tohoto souboru:
 #   IMAGE_TAG                značka obrazu
 #   PROXY_NETWORK            síť Dockeru, ve které je reverzní proxy

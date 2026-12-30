@@ -12,6 +12,7 @@ Dnes jsou všechny tři weby bez formulářů a cookies; `sites/dev` je aplikace
 
 - Do repa nikdy nepatří hesla, tokeny, API klíče, privátní klíče, obsah `.env` ani údaje o serveru. Platí to i pro issues, pull requesty, screenshoty a logy.
 - Všechno, co je v HTML, CSS nebo JavaScriptu stránky, si může přečíst každý. Klíč k Riot API proto nesmí být v prohlížeči ani jako „dočasné řešení“.
+- Tajné hodnoty na serveru zadává jen Adam. Pro dev a riot jen vývojové, protože je přečte každý kód, který se dostane do `main`.
 - `.env` zůstává jen lokálně. Do repa smí `.env.example` s názvy proměnných a bez hodnot.
 - **Když se tajný údaj do repa dostane:** hned to řekni Adamovi, údaj se musí zneplatnit a vystavit nový. Smazat soubor nebo commit nestačí, údaj už mohl někdo zkopírovat. Historii nepřepisuj.
 - Nepatří sem ani interní poznámky a neoznámené věci (termíny, týmy, partneři), dokud je Adam neschválí ke zveřejnění.
@@ -52,7 +53,7 @@ Technologie, hosting backendu a rozsah údajů: **zatím nerozhodnuto, zeptat se
 
 ## Před pushem
 
-Platí pro každý push, i rovnou do `main`. Nikdo další změny nekontroluje a co je pushnuté, je hned veřejné.
+Platí pro každý push, i rovnou do `main`. Nikdo další změny nekontroluje a co je pushnuté, je hned veřejné. Změna `sites/dev` v `main` se navíc sama nasadí na dev.csleague.cz a na riot.csleague.cz, který je bez hesla a dívá se na něj Riot.
 
 Teď:
 
