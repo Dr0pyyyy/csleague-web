@@ -91,4 +91,4 @@ Proměnné jsou popsané v [.env.example](.env.example). Bez nich je web s `noin
 
 Na vlastním serveru stačí `npm ci`, `npm run build` a `npm start` za reverzní proxy. `-H localhost` ve skriptech neměň na `127.0.0.1`: Next.js 15 by přesměrovával dokola.
 
-Pravidla pro práci na webu jsou v [CLAUDE.md](CLAUDE.md). Na to, co není rozhodnuté, se zeptej Adama.
+Pravidla pro práci na webu jsou v [CLAUDE.md](CLAUDE.md). Na to, co není rozhodnuté, se zeptej Adama nebo Ondřeje.

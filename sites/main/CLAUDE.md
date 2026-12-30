@@ -2,8 +2,8 @@
 
 Ostrý veřejný web. Je na něm jen stránka „coming soon“.
 
-- **Měň ji jen tehdy, když Adam výslovně chce změnu na csleague.cz.** Nový vývoj včetně verze pro Riot patří do `sites/dev`.
-- Na stránce je jen znak s nápisem CSL, 2027, vlajka a COMING SOON. Nic dalšího nepřidávej, ani upozornění pro Riot. Rozhoduje o tom Adam.
+- **Měň ji jen tehdy, když Adam nebo Ondřej výslovně chce změnu na csleague.cz.** Nový vývoj včetně verze pro Riot patří do `sites/dev`.
+- Na stránce je jen znak s nápisem CSL, 2027, vlajka a COMING SOON. Nic dalšího nepřidávej, ani upozornění pro Riot. Rozhoduje o tom Adam nebo Ondřej.
 - `index.html` obsahuje i skript, styly jsou ve `style.css`.
 - Náhradní fonty `Fallback …` ve `style.css` drží stejnou šířku textu, aby se při načítání nic neposunulo. Nemaž je.
 - Tento soubor se na web nepublikuje.

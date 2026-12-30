@@ -1,6 +1,6 @@
 # Brand book CSL
 
-Platí pro všechny tři weby (`sites/main`, `sites/riot`, `sites/dev`). „Dnešní stránka“ znamená csleague.cz, tedy `sites/main`. Sepsáno podle ní, souborů v repu a rozhodnutí Adama. Co tu chybí nebo je označené jako nerozhodnuté, si nedomýšlej a zeptej se Adama.
+Platí pro všechny tři weby (`sites/main`, `sites/riot`, `sites/dev`). „Dnešní stránka“ znamená csleague.cz, tedy `sites/main`. Sepsáno podle ní, souborů v repu a rozhodnutí Adama. Co tu chybí nebo je označené jako nerozhodnuté, si nedomýšlej a zeptej se Adama nebo Ondřeje.
 
 ## Název
 
@@ -97,7 +97,7 @@ Soubory jsou v `sites/main/assets/` a plný web má vlastní v `sites/dev/public
 - `flag.webp`: totéž pro Safari a iOS, 1143×816
 - `flag-still.webp`: statický obrázek, 2286×1632
 - Pozadí je vždy průhledné a záře pod vlajkou zůstává vidět. Vlajka smí překrývat 2027, ne ostatní texty.
-- Na pruhy nepatří jména týmů ani sponzorů bez rozhodnutí Adama.
+- Na pruhy nepatří jména týmů ani sponzorů bez rozhodnutí Adama nebo Ondřeje.
 
 ## Tón a texty
 
@@ -119,7 +119,7 @@ Na starém placeholderu `sites/riot` je v patičce přesné anglické znění z 
 
 Na plném webu (`sites/dev`) jsou v patičce každé stránky dvě upozornění, české a anglické, v obou jazykových verzích. Přesné znění je v `sites/dev/lib/site.ts`, neupravovat.
 
-Na stránce „coming soon“ (`sites/main`) teď upozornění není. **Nepřidávat ho tam**, rozhoduje o tom Adam.
+Na stránce „coming soon“ (`sites/main`) teď upozornění není. **Nepřidávat ho tam**, rozhoduje o tom Adam nebo Ondřej.
 
 ## Co nedělat
 
@@ -130,7 +130,7 @@ Na stránce „coming soon“ (`sites/main`) teď upozornění není. **Nepřid�
 - obecný „AI“ vzhled: mřížky karet, řady ikon, štítky, svítící nebo přechodový text, šum přes obraz
 - cizí fonty a barvy mimo tabulku výše
 
-## Zatím nerozhodnuto, zeptat se Adama
+## Zatím nerozhodnuto, zeptat se Adama nebo Ondřeje
 
 - jestli má mít zářez v C a L i vodorovné logo; soubor v repu ho nemá, písmo na stránce ano
 - nejmenší velikost loga, ochranná zóna a verze pro světlé pozadí

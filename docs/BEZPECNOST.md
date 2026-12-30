@@ -21,11 +21,11 @@ Dnes jsou všechny tři weby bez formulářů a cookies; `sites/dev` je aplikace
 
 - Cizí data (z formuláře, URL, API) nikdy nevkládej přes `innerHTML`, `outerHTML`, `insertAdjacentHTML` ani `document.write`. Použij `textContent`.
 - Žádný `eval` ani skládání kódu z textu.
-- Externí skripty, fonty, vložený obsah a analytika jen po domluvě s Adamem. Cizí skript může na stránce číst a měnit cokoli.
+- Externí skripty, fonty, vložený obsah a analytika jen po domluvě s Adamem nebo Ondřejem. Cizí skript může na stránce číst a měnit cokoli.
 
 ### Závislosti
 
-- Závislosti má jen `sites/dev`. Novou předem navrhni Adamovi s důvodem, proč nestačí pár řádků vlastního kódu, a počkej na jeho souhlas.
+- Závislosti má jen `sites/dev`. Novou předem navrhni Adamovi nebo Ondřejovi s důvodem, proč nestačí pár řádků vlastního kódu, a počkej na souhlas.
 - Do repa patří i lockfile a před pushem se spouští audit (například `npm audit`).
 - Název balíčku ověř na oficiální stránce projektu. Podobně pojmenované balíčky bývají podvržené.
 
@@ -37,7 +37,7 @@ Dnes jsou všechny tři weby bez formulářů a cookies; `sites/dev` je aplikace
 
 ## Až bude backend (registrace, administrace)
 
-Technologie, hosting backendu a rozsah údajů: **zatím nerozhodnuto, zeptat se Adama.**
+Technologie, hosting backendu a rozsah údajů: **zatím nerozhodnuto, zeptat se Adama nebo Ondřeje.**
 
 - **Oprávnění:** každý požadavek kontroluje server: kdo ho posílá a jestli na danou akci a daný záznam má právo. Skryté tlačítko není ochrana.
 - **Vstupy:** server ověřuje typ, délku a povolené hodnoty, i když je už zkontroloval prohlížeč. Při výpisu se text escapuje, hlavně názvy týmů a Riot ID, které píšou cizí lidé.

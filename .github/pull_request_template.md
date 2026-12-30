@@ -4,9 +4,9 @@
 
 Vyber jeden:
 
-- [ ] `sites/main`: csleague.cz (jen na výslovné přání Adama)
+- [ ] `sites/main`: csleague.cz (jen na výslovné přání Adama nebo Ondřeje)
 - [ ] `sites/dev`: nový web, veřejná verze i verze pro Riot (riot.csleague.cz)
-- [ ] `sites/riot`: starý statický placeholder (jen na výslovné přání Adama)
+- [ ] `sites/riot`: starý statický placeholder (jen na výslovné přání Adama nebo Ondřeje)
 - [ ] `[repo]`: jen společné soubory mimo `sites/`
 
 ## Co a proč

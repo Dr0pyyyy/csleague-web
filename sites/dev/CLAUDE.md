@@ -3,16 +3,16 @@
 Nový plný web CSL, veřejná verze i verze pro Riot z jednoho kódu: Next.js 15 (App Router), TypeScript, Tailwind CSS 4, next-intl. Vzniká po fázích, hotová je fáze 1 (kostra, texty, právní stránky). Pravidlo „čisté HTML bez frameworku“ tady neplatí.
 
 - Kde co běží: riot.csleague.cz je sestavený odsud s `SITE_VARIANT=riot`. Na dev.csleague.cz je zatím stará zástupná stránka, která už v téhle složce není. Push ani merge nic nepublikuje, nasazuje jen Adam, takže na webu může být starší verze než v repu.
-- Verze pro Riot patří sem, ne do `sites/riot`; to je jen starý placeholder. Změny csleague.cz (`sites/main`) sem nepatří. Něco odsud přesunout jinam smíš jen na pokyn Adama.
+- Verze pro Riot patří sem, ne do `sites/riot`; to je jen starý placeholder. Změny csleague.cz (`sites/main`) sem nepatří. Něco odsud přesunout jinam smíš jen na pokyn Adama nebo Ondřeje.
 - „Dev“ neznamená soukromé. Kód je veřejný na GitHubu, takže sem nepatří tajné údaje, osobní data ani neoznámené věci.
 - Na nasazené vývojové verzi musí být pruh „Vývojová verze“ (`SITE_DEV_BAR=1`) a noindex. Noindex vypne jen `SITE_ENV=production`. V `robots.txt` web nezakazuj, vyhledávač by pak noindex nepřečetl.
-- Co chybí nebo si odporuje, nerozhoduj tiše: zvol nejopatrnější variantu a zeptej se Adama.
+- Co chybí nebo si odporuje, nerozhoduj tiše: zvol nejopatrnější variantu a zeptej se Adama nebo Ondřeje.
 - „Zadání“ v komentářích je Adamův interní dokument, v repu není. Když z něj něco potřebuješ, zeptej se.
 
 ## Česky i anglicky
 
 - Všechno na webu existuje v obou jazycích. Každou novou stránku, text, chybu formuláře i e-mail udělej česky a anglicky v jedné změně, včetně titulku, popisu, `alt`, `aria-label` a dat.
-- Zdrojem je čeština, angličtina je věrný překlad bez přidávání. Anglické texty schvaluje Adam; nové a změněné mu pošli.
+- Zdrojem je čeština, angličtina je věrný překlad bez přidávání. Anglické texty schvaluje Adam nebo Ondřej; nové a změněné jednomu z nich pošli.
 - Nic nespadne na češtinu. Chybějící nebo zkopírovaný český text shodí testy. Novou stránku přidej do `ROUTES` v `i18n/routes.ts`, ať ji testy projdou.
 - Adresy a kotvy pod `/en` jsou anglicky (`/en/contact#where-to-write`), bez českých slov. Jediná tabulka je `i18n/routes.ts`, jsou v ní i adresy náhledů pro Riot. V kódu piš českou adresu přes `localePath()` a id přes `anchorId()`. Složky v `app/[locale]` mají české názvy. Číselné kotvy (`#3-2`) jsou stejné.
 - Beze změny zůstávají názvy (CSL, First Blood, Split 1, jména, kanály na Discordu) a obě upozornění Riotu, která jsou všude v obou jazycích.
@@ -64,13 +64,13 @@ Pro další fáze: přihlášení a role do `lib/auth/`, klient Riot API do `lib
 
 ## Co nedělat
 
-- Nepřidávej sekce, karty ani texty, které Adam neschválil.
+- Nepřidávej sekce, karty ani texty, které neschválil Adam nebo Ondřej.
 - Nevymýšlej ceny VIP, odměny ani názvy partnerů.
 - Nezobrazuj jiné organizace a nesrovnávej se s nimi.
 - Liga se jmenuje jen CSL. Slovo „Czechoslovak“ nepoužívej nikde.
 - Žádné slogany. Kde chybí text, stačí jedna konkrétní věta: věcně, přímo, bez vykřičníků.
 - Žádné popisky verzálkami nad nadpisy, ozdobné číslování, tři stejné karty v řadě ani zástupné texty. Bez dat ukaž jednu konkrétní větu.
-- Právní texty a pravidla neměň. Test hlídá jejich otisk; nový otisk patří jen k textu, který schválil Adam.
+- Právní texty a pravidla neměň. Test hlídá jejich otisk; nový otisk patří jen k textu, který schválil Adam nebo Ondřej.
 
 ## Hlavička
 
