@@ -69,7 +69,7 @@ Pro další fáze: přihlášení a role do `lib/auth/`, klient Riot API do `lib
 - `/riot.txt` se servíruje z kořene jako `text/plain`.
 - Loga týmů: kontroluj typ a rozměr, z SVG odstraň `script`, `foreignObject` a `on*`.
 - Každou změnu dat zapisuj do `AuditLog`.
-- Z Riot Games nic nekopíruj (loga, ikony šampionů, obrázky). Jediná výjimka je pěst na přihlašovacím tlačítku Riotu, rozhodl Ondřej 30. 12. 2026.
+- Z Riot Games nic nekopíruj (loga, ikony šampionů, obrázky). Platí to i pro přihlašovací tlačítko Riotu, má jen text.
 
 ## Co nedělat
 
