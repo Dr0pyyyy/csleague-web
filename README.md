@@ -33,4 +33,6 @@ python3 -m http.server 8001 --bind 127.0.0.1 -d sites/main   # http://localhost:
 - [docs/BRAND.md](docs/BRAND.md): název, barvy, písmo, logo, texty
 - [docs/BEZPECNOST.md](docs/BEZPECNOST.md): bezpečnostní pravidla
 
-Změny jdou přes větev a pull request, schvaluje je Adam. Merge nic nepublikuje. Fonty mají licenci SIL OFL 1.1, texty licencí jsou u fontů v `assets/fonts/` každého webu.
+Menší změny můžou jít rovnou do `main`, větev a pull request jsou dobrovolné a schválení není potřeba. Před pushem si stáhni aktuální `main` a spusť kontroly, postup je v [CLAUDE.md](CLAUDE.md#jak-pracujeme). Repo je veřejné, tajné údaje do něj nepatří. Push ani merge nic nepublikuje, nasazuje jen Adam.
+
+Fonty mají licenci SIL OFL 1.1, texty licencí jsou u fontů v `assets/fonts/` každého webu.

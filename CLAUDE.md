@@ -15,8 +15,8 @@ CSL je nová liga v League of Legends pro Česko a Slovensko, start v roce 2027.
 - **Před každou změnou urči, kterého webu se týká.** Když to ze zadání není jasné, zeptej se. Nehádej.
 - `sites/main` měň jen tehdy, když Adam výslovně chce změnu na csleague.cz.
 - Nový vývoj patří do `sites/dev`, a to i všechno pro Riot. `sites/riot` neměň, pokud o to Adam výslovně nepožádá. Z `sites/dev` do `sites/main` se něco přesouvá jen na pokyn Adama.
-- Jeden pull request mění jeden web a jeho název webem začíná: `[main] …`, `[riot] …`, `[dev] …`. Úpravy společných souborů mimo `sites/` mají `[repo] …`. Verze pro Riot je taky `[dev]`.
-- Merge nic nepublikuje. O zveřejnění rozhoduje Adam, na webu proto může běžet starší verze než v `main`.
+- Jeden commit nebo pull request mění jeden web a jeho název webem začíná: `[main] …`, `[riot] …`, `[dev] …`. Úpravy společných souborů mimo `sites/` mají `[repo] …`. Verze pro Riot je taky `[dev]`.
+- Push ani merge do `main` nic nepublikuje. O zveřejnění rozhoduje a nasazuje jen Adam, na webu proto může běžet starší verze než v `main`.
 - Všechno ve všech třech složkách je veřejně čitelné na GitHubu, i to, co je na dev. Totéž platí pro commity, větve, pull requesty a screenshoty.
 - Každá složka je celý web a zveřejňuje se samostatně. Neodkazuj z ní na soubory v jiné složce; co web potřebuje, musí mít u sebe.
 
@@ -34,15 +34,19 @@ python3 -m http.server 8002 --bind 127.0.0.1 -d sites/riot   # http://localhost:
 cd sites/dev && npm ci
 npm run dev         # veřejná verze, http://localhost:4330
 npm run dev:riot    # verze pro Riot, http://localhost:4331
-npm run check       # před pull requestem: lint, typy, testy, build obou verzí, Playwright
+npm run check       # kompletní kontrola: lint, typy, testy, build obou verzí, Playwright
 ```
 
 ## Jak pracujeme
 
-- Nikdy necommituj ani nepushuj do `main`. Jedna změna = jedna větev = jeden pull request.
-- Do pull requestu napiš, co se mění a proč, a přidej screenshot na počítači (1440×900) i na mobilu (390×844).
-- Schvaluje, merguje a nasazuje jen Adam.
-- Žádný force push. Neměň nastavení repa, pravidla větví ani `.github/CODEOWNERS`.
+- Menší změny můžou jít rovnou do `main`. Claude tam pushuje, když ho o to požádá člověk, se kterým pracuje.
+- Větev a pull request jsou dobrovolné. Hodí se na větší změny, nebo když chceš, aby se na to podíval někdo další. Schválení není potřeba, mergovat může každý, kdo má právo zápisu. Do pull requestu napiš, co se mění a proč, a u změny vzhledu přidej screenshot na počítači (1440×900) i na mobilu (390×844).
+- Před `main` změny nikdo další nekontroluje, zkontroluj je proto sám:
+  1. Začni s aktuálním `main`: `git pull --rebase`.
+  2. Po změně v `sites/dev` spusť `npm run lint`, `npm run typecheck`, `npm test` a build verze, které se změna týká: `npm run build` (veřejná), `npm run build:riot` (pro Riot), u společného kódu obě. U větší změny celé `npm run check`. Co neprojde, nepushuj.
+  3. Projdi `git diff`. Repo je veřejné: tajné ani osobní údaje do něj nikdy nepatří, viz `docs/BEZPECNOST.md`.
+- Žádný force push. Když push neprojde, protože je v `main` něco nového, dej `git pull --rebase` a zkus to znovu.
+- Neměň nastavení repa ani pravidla větví.
 - Předem se zeptej Adama na novou závislost, externí službu a každé rozhodnutí o produktu, značce nebo textech. Co není rozhodnuté, si nedomýšlej.
 - Když máš něco odebrat, odeber jen to. Všechno ostatní nech ve stejné velikosti a na stejném místě, volné místo nezaplňuj.
 

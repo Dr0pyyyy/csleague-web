@@ -9,7 +9,7 @@ Z jednoho kódu jsou dvě verze:
 | veřejná | http://localhost:4330 | zatím nikde; na dev.csleague.cz je stará zástupná stránka |
 | pro Riot (`SITE_VARIANT=riot`) | http://localhost:4331 | riot.csleague.cz, starší build bez stránek hráče (`/potvrzeni/test` a `/souhlas/test`) |
 
-Merge nic nepublikuje, nasazuje jen Adam.
+Push ani merge nic nepublikuje, nasazuje jen Adam.
 
 ## Spuštění
 
@@ -81,7 +81,7 @@ npm run build && npm run build:riot && npm run test:e2e   # obě verze, 1440, 10
 npm audit
 ```
 
-`npm run check` spustí všechno kromě auditu.
+`npm run check` spustí všechno kromě auditu. Před pushem spusť aspoň lint, typecheck, testy a build verze, které se změna týká.
 
 Testy verze pro Riot jdou pustit i proti běžící adrese, třeba kontejneru: `RIOT_URL=http://127.0.0.1:4360 npm run test:e2e`. Když vedle běží testy z jiné složky, zvol jiné porty: `E2E_PORT=4351`.
 
@@ -91,4 +91,4 @@ Proměnné jsou popsané v [.env.example](.env.example). Bez nich je web s `noin
 
 Na vlastním serveru stačí `npm ci`, `npm run build` a `npm start` za reverzní proxy. `-H localhost` ve skriptech neměň na `127.0.0.1`: Next.js 15 by přesměrovával dokola.
 
-Pravidla pro práci na webu jsou v [CLAUDE.md](CLAUDE.md). Co není rozhodnuté, napiš do pull requestu jako otázku pro Adama.
+Pravidla pro práci na webu jsou v [CLAUDE.md](CLAUDE.md). Na to, co není rozhodnuté, se zeptej Adama.

@@ -2,17 +2,17 @@
 
 Nový plný web CSL, veřejná verze i verze pro Riot z jednoho kódu: Next.js 15 (App Router), TypeScript, Tailwind CSS 4, next-intl. Vzniká po fázích, hotová je fáze 1 (kostra, texty, právní stránky). Pravidlo „čisté HTML bez frameworku“ tady neplatí.
 
-- Kde co běží: riot.csleague.cz je sestavený odsud s `SITE_VARIANT=riot`. Na dev.csleague.cz je zatím stará zástupná stránka, která už v téhle složce není. Merge nic nepublikuje, nasazuje jen Adam, takže na webu může být starší verze než v repu.
+- Kde co běží: riot.csleague.cz je sestavený odsud s `SITE_VARIANT=riot`. Na dev.csleague.cz je zatím stará zástupná stránka, která už v téhle složce není. Push ani merge nic nepublikuje, nasazuje jen Adam, takže na webu může být starší verze než v repu.
 - Verze pro Riot patří sem, ne do `sites/riot`; to je jen starý placeholder. Změny csleague.cz (`sites/main`) sem nepatří. Něco odsud přesunout jinam smíš jen na pokyn Adama.
 - „Dev“ neznamená soukromé. Kód je veřejný na GitHubu, takže sem nepatří tajné údaje, osobní data ani neoznámené věci.
 - Na nasazené vývojové verzi musí být pruh „Vývojová verze“ (`SITE_DEV_BAR=1`) a noindex. Noindex vypne jen `SITE_ENV=production`. V `robots.txt` web nezakazuj, vyhledávač by pak noindex nepřečetl.
-- Co chybí nebo si odporuje, nerozhoduj tiše: zvol nejopatrnější variantu a napiš to do pull requestu jako otázku pro Adama.
+- Co chybí nebo si odporuje, nerozhoduj tiše: zvol nejopatrnější variantu a zeptej se Adama.
 - „Zadání“ v komentářích je Adamův interní dokument, v repu není. Když z něj něco potřebuješ, zeptej se.
 
 ## Česky i anglicky
 
 - Všechno na webu existuje v obou jazycích. Každou novou stránku, text, chybu formuláře i e-mail udělej česky a anglicky v jedné změně, včetně titulku, popisu, `alt`, `aria-label` a dat.
-- Zdrojem je čeština, angličtina je věrný překlad bez přidávání. Anglické texty schvaluje Adam; nové a změněné vypiš v pull requestu.
+- Zdrojem je čeština, angličtina je věrný překlad bez přidávání. Anglické texty schvaluje Adam; nové a změněné mu pošli.
 - Nic nespadne na češtinu. Chybějící nebo zkopírovaný český text shodí testy. Novou stránku přidej do `ROUTES` v `i18n/routes.ts`, ať ji testy projdou.
 - Adresy a kotvy pod `/en` jsou anglicky (`/en/contact#where-to-write`), bez českých slov. Jediná tabulka je `i18n/routes.ts`, jsou v ní i adresy náhledů pro Riot. V kódu piš českou adresu přes `localePath()` a id přes `anchorId()`. Složky v `app/[locale]` mají české názvy. Číselné kotvy (`#3-2`) jsou stejné.
 - Beze změny zůstávají názvy (CSL, First Blood, Split 1, jména, kanály na Discordu) a obě upozornění Riotu, která jsou všude v obou jazycích.
@@ -30,7 +30,7 @@ Nový plný web CSL, veřejná verze i verze pro Riot z jednoho kódu: Next.js 1
 
 ## Spuštění a testy
 
-Ve složce `sites/dev`: `npm ci`, pak `npm run dev` (veřejná verze, http://localhost:4330) nebo `npm run dev:riot` (verze pro Riot, http://localhost:4331). Změnu zkontroluj v obou. Před commitem `npm run check`: lint, typecheck, testy, build a Playwright. Podrobnosti jsou v `README.md`. Vzhled zkontroluj na 1440, 1024 a 390 px.
+Ve složce `sites/dev`: `npm ci`, pak `npm run dev` (veřejná verze, http://localhost:4330) nebo `npm run dev:riot` (verze pro Riot, http://localhost:4331). Změnu zkontroluj v obou. Před pushem aspoň `npm run lint`, `npm run typecheck`, `npm test` a build verze, které se změna týká (`npm run build` nebo `npm run build:riot`, u společného kódu obě). U větší změny celé `npm run check`, to přidá i Playwright. Podrobnosti jsou v `README.md`. Vzhled zkontroluj na 1440, 1024 a 390 px.
 
 ## Struktura
 
