@@ -1,0 +1,117 @@
+/* Cookie lišta. Vzhled je stejný jako v sites/dev (components/consent, app/globals.css), při změně uprav obojí. */
+@font-face{font-family:"Barlow";font-weight:400;src:url(assets/fonts/Barlow-Regular-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;src:url(assets/fonts/Barlow-Regular-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:"Barlow";font-weight:600;src:url(assets/fonts/Barlow-SemiBold-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;font-display:swap}
+@font-face{font-family:"Barlow";font-weight:600;src:url(assets/fonts/Barlow-SemiBold-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/BarlowCondensed-SemiBold-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/BarlowCondensed-SemiBold-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(assets/fonts/BarlowCondensed-Bold-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(assets/fonts/BarlowCondensed-Bold-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+
+:root{
+  --bk2:#110A08;
+  --mu:#C2A898;
+  --dm:#8A776C;
+  --or:#FF7A2F;
+  --line:rgba(255,244,234,.12);
+  --line2:rgba(255,244,234,.22);
+}
+
+.consent[hidden],.consent-open[hidden]{display:none}
+.consent,.consent-open{font-family:"Barlow",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.consent button,.consent-open{border:0;border-radius:0;background:none;color:inherit;cursor:pointer}
+.consent :focus-visible,.consent-open:focus-visible{outline:2px solid var(--iv);outline-offset:3px}
+
+/* Odkaz „Cookies“: na šířku vpravo dole v řádku s COMING SOON, na výšku vpravo nahoře v řádku se znakem. */
+.consent-open{
+  right:calc(var(--margin) - 8px);
+  bottom:calc(var(--margin) - 8px);
+  padding:8px;
+  font-size:14px;
+  line-height:20px;
+  color:var(--mu);
+}
+.consent-open:hover{color:var(--iv)}
+@media (max-aspect-ratio:1/1){
+  .consent-open{top:13px;bottom:auto}
+}
+
+.consent{
+  position:fixed;
+  right:0;
+  bottom:0;
+  left:0;
+  z-index:1;
+  max-height:85vh;
+  padding:24px 20px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  border-top:1px solid rgba(255,244,234,.14);
+  background:var(--bk2);
+  animation:consent-in .15s ease-out;
+}
+.consent:focus{outline:none}
+@keyframes consent-in{from{opacity:0}}
+.consent h2{font-family:"CSL Display","Fallback Display",sans-serif;font-size:26px;font-weight:900;line-height:1;text-transform:uppercase}
+.consent h3{font-size:16px;font-weight:600;line-height:24px}
+.consent-text{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mu)}
+.consent-note{margin:12px 0 20px;font-size:14px;line-height:1.55;color:var(--dm)}
+
+.consent-actions{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.consent-settings .consent-actions{margin-top:0;padding-top:20px;border-top:1px solid var(--line)}
+.consent .consent-primary,.consent .consent-ghost{
+  height:48px;
+  padding:0 25px;
+  font:700 15px/1 "Barlow Condensed",sans-serif;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.consent .consent-primary{position:relative;isolation:isolate;color:var(--bk)}
+/* Zkosení je na pozadí, aby neořízlo rámeček při fokusu. */
+.consent-primary::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--or);
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+}
+.consent-primary:hover::before{background:#FF8F4F}
+.consent .consent-ghost{padding:0 22px;border:1px solid var(--line2);color:var(--iv)}
+.consent .consent-ghost:hover{border-color:var(--iv)}
+.consent .consent-more{
+  align-self:flex-start;
+  padding:4px 0;
+  border-bottom:1px solid currentColor;
+  font:600 14px/20px "Barlow Condensed",sans-serif;
+  text-transform:uppercase;
+  color:var(--mu);
+}
+.consent .consent-more:hover{color:var(--iv)}
+
+.consent-row{display:grid;grid-template-columns:1fr 56px;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.consent-row p{margin-top:4px;font-size:14px;line-height:1.5;color:var(--mu)}
+.consent-row p+p{margin-top:6px;font-size:13px;line-height:20px;color:var(--dm)}
+.consent .consent-switch{display:flex;align-items:center;width:52px;height:28px;margin-top:2px;padding:0 4px;border:1px solid var(--line2)}
+.consent-switch::before{content:"";width:18px;height:18px;background:var(--dm)}
+.consent .consent-switch[aria-checked=true]{justify-content:flex-end;background:var(--or)}
+.consent-switch[aria-checked=true]::before{background:var(--bk)}
+.consent .consent-switch[aria-disabled]{opacity:.45;cursor:not-allowed}
+
+@media (min-width:768px){
+  .consent{
+    right:auto;
+    bottom:32px;
+    left:32px;
+    width:520px;
+    max-height:calc(100vh - 64px);
+    padding:28px 28px 24px;
+    border:1px solid rgba(255,244,234,.14);
+  }
+  .consent-settings{width:560px}
+  .consent-actions{flex-direction:row;align-items:center}
+  .consent-settings .consent-actions{justify-content:space-between}
+  .consent .consent-more{align-self:center;margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){.consent{animation:none}}

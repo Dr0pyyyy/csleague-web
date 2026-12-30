@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/CSLDisplay-Black.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="consent.css">
 </head>
 <body>
 <main class="poster">
@@ -26,7 +27,42 @@
     <span>CSL</span>
   </div>
   <h1 class="headline">COMING SOON</h1>
+  <button type="button" class="consent-open" hidden>Cookies</button>
 </main>
+<!-- Cookie lišta a panel nastavení, ukazuje je consent.js. -->
+<section class="consent consent-bar" role="region" aria-label="Nastavení cookies" hidden>
+  <h2>Cookies</h2>
+  <p class="consent-text">Pro běh webu používáme jen nezbytné cookies. Souhlas potřebujeme pro vložené přehrávače Twitch a YouTube.</p>
+  <div class="consent-actions">
+    <button type="button" class="consent-primary" data-save="all">Přijmout vše</button>
+    <button type="button" class="consent-ghost" data-save="necessary">Jen nezbytné</button>
+    <button type="button" class="consent-more">Nastavení</button>
+  </div>
+</section>
+<section class="consent consent-settings" role="dialog" aria-modal="false" aria-labelledby="consent-title" tabindex="-1" hidden>
+  <h2 id="consent-title" tabindex="-1">Nastavení cookies</h2>
+  <p class="consent-note">Volbu můžete kdykoli změnit odkazem Cookies na této stránce.</p>
+  <div class="consent-row">
+    <div>
+      <h3 id="consent-necessary">Nezbytné</h3>
+      <p id="consent-necessary-text">Pamatují si volbu, kterou tu uložíte.</p>
+      <p>Vždy zapnuto · do 12 měsíců</p>
+    </div>
+    <button type="button" class="consent-switch" role="switch" aria-checked="true" aria-disabled="true" aria-labelledby="consent-necessary" aria-describedby="consent-necessary-text"></button>
+  </div>
+  <div class="consent-row">
+    <div>
+      <h3 id="consent-embeds">Vložené přehrávače</h3>
+      <p id="consent-embeds-text">Záznamy zápasů z Twitche a YouTube. Bez souhlasu zobrazíme jen odkaz na záznam.</p>
+      <p>Twitch, YouTube · podle jejich podmínek</p>
+    </div>
+    <button type="button" class="consent-switch" role="switch" aria-checked="false" aria-labelledby="consent-embeds" aria-describedby="consent-embeds-text" data-embeds></button>
+  </div>
+  <div class="consent-actions">
+    <button type="button" class="consent-primary" data-save="choice">Uložit volbu</button>
+    <button type="button" class="consent-ghost" data-save="all">Přijmout vše</button>
+  </div>
+</section>
 <script>
 (function () {
   // Bez JS, s reduced motion nebo když prohlížeč přehrání odmítne, zůstává statický obrázek.
@@ -75,5 +111,6 @@
   sync();
 })();
 </script>
+<script src="consent.js"></script>
 </body>
 </html>
