@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Bez parametrů verze webu pro Riot, postup je v README.md, „Kontejner s verzí pro Riot“.
-# Veřejnou verzi pro dev.csleague.cz staví s parametry .github/workflows/dev.yml.
+# Obrazy pro dev.csleague.cz (veřejná verze) i riot.csleague.cz staví .github/workflows/dev.yml.
 # Verze i otisk obrazu jsou pevné, změna je vždy vědomá.
 ARG NODE_IMAGE=node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 
