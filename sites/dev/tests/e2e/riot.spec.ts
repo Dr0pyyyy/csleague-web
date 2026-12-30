@@ -1,8 +1,9 @@
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { localePath } from '../../i18n/paths';
 import { FINISHED_PATHS } from '../../i18n/routes';
-import { CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS } from '../../lib/riot-preview/screens';
+import { ADMIN_SECTIONS, CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS } from '../../lib/riot-preview/screens';
 import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
 import cs from '../../messages/riot-preview/cs.json' with { type: 'json' };
 import en from '../../messages/riot-preview/en.json' with { type: 'json' };
@@ -11,6 +12,7 @@ import { expectEnglishOnly, watch } from './helpers';
 
 const LOCALES = ['cs', 'en'] as const;
 const texts = { cs, en };
+const PREVIEWS = new Set([...Object.values(SCREENS), ...Object.values(ADMIN_SECTIONS)]);
 /** localePath tady běží bez SITE_VARIANT=riot, česká úvodní stránka je ale v téhle verzi na /cs. */
 const url = (path: string, locale: 'cs' | 'en') => (path === '/' && locale === 'cs' ? '/cs' : localePath(path, locale));
 const bar = (page: Page) => page.locator('.preview-bar');
@@ -18,7 +20,7 @@ const phone = (name: string) => name.endsWith('-390');
 
 for (const locale of LOCALES) {
   const t = texts[locale];
-  for (const [path, preview] of [...Object.values(SCREENS).map((p) => [p, true] as const), ...FINISHED_PATHS.map((p) => [p, false] as const)]) {
+  for (const [path, preview] of [...[...PREVIEWS].map((p) => [p, true] as const), ...FINISHED_PATHS.map((p) => [p, false] as const)]) {
     test(`${url(path, locale)}`, async ({ page, context }) => {
       const { problems } = watch(page);
       const response = await page.goto(url(path, locale), { waitUntil: 'networkidle' });
@@ -180,15 +182,67 @@ for (const locale of LOCALES) {
       [SCREENS.code, [t.codePage.upload, t.codePage.callAdmin]],
       [SCREENS.match, [t.matchPage.play]],
       [SCREENS.admin, [t.adminPage.newMatch, t.adminPage.forfeit, t.adminPage.newCode, t.adminPage.generateNow, t.adminPage.save, t.adminPage.cancel]],
+      [ADMIN_SECTIONS.allMatches, [t.adminPage.newMatch]],
+      [ADMIN_SECTIONS.codes, [t.adminPage.newCode]],
+      [ADMIN_SECTIONS.results, [t.adminPage.forfeit]],
+      [ADMIN_SECTIONS.api, [t.adminPage.checkApi]],
     ];
     for (const [path, names] of buttons) {
       for (const name of names) {
         await page.goto(url(path, locale), { waitUntil: 'networkidle' });
-        await page.locator('main').getByRole('button', { name, exact: true }).click();
+        await page.locator('main').getByRole('button', { name, exact: true }).first().click();
         await expect(page.locator('[data-toast]'), name).toHaveText(t.preview.noAction);
         await expect(page.locator('[data-toast]')).toBeInViewport({ ratio: 1 });
       }
     }
+  });
+}
+
+for (const locale of LOCALES) {
+  const t = texts[locale].adminPage;
+
+  test(`administrace ${locale}: všech osm částí z menu`, async ({ page }) => {
+    await page.goto(url(SCREENS.admin, locale), { waitUntil: 'networkidle' });
+    const nav = page.getByRole('navigation', { name: t.panel });
+    await expect(nav.getByRole('link')).toHaveCount(8);
+    for (const [section, path] of Object.entries(ADMIN_SECTIONS)) {
+      const name = t[section as keyof typeof ADMIN_SECTIONS];
+      await nav.getByRole('link', { name, exact: true }).click();
+      await expect(page).toHaveURL(url(path, locale));
+      await expect(page.locator('h1')).toHaveText(name);
+      await expect(nav.locator('[aria-current=page]')).toHaveText(name);
+    }
+  });
+
+  test(`zápis hry ${locale}: ze souboru vznikne nový season.json, nic se neodesílá`, async ({ page }) => {
+    const sent: string[] = [];
+    page.on('request', (request) => request.method() !== 'GET' && sent.push(request.url()));
+    await page.goto(url(ADMIN_SECTIONS.results, locale), { waitUntil: 'networkidle' });
+    const input = page.locator('input[type=file]');
+    await input.setInputFiles({ name: 'jiny.json', mimeType: 'application/json', buffer: Buffer.from('{') });
+    await expect(page.locator('[data-import-error]')).toHaveText(t.importErrors.file);
+    await input.setInputFiles('lib/riot-preview/sample-game.json');
+    await expect(page.locator('[data-import-result]')).toContainText('FK 1 : 0 BA');
+    await expect(page.locator('[data-import-result]')).toContainText(t.importNotSaved);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: t.importDownload }).click()]);
+    expect(download.suggestedFilename()).toBe('season.json');
+    const season = JSON.parse(await readFile((await download.path())!, 'utf8'));
+    expect(season.matches.find(({ id }: { id: string }) => id === 'fk-ba')).toMatchObject({ status: 'finished', score: { a: 1, b: 0 } });
+    await page.getByRole('button', { name: t.importDiscard }).click();
+    await expect(page.locator('[data-import-result]')).toHaveCount(0);
+    await page.getByRole('button', { name: t.importSample }).click();
+    await expect(page.locator('[data-import-result]')).toBeVisible();
+    expect(sent).toEqual([]);
+  });
+
+  test(`kódy ${locale} jsou zakryté, dokud je admin neukáže`, async ({ page }) => {
+    await page.goto(url(ADMIN_SECTIONS.codes, locale), { waitUntil: 'networkidle' });
+    const code = page.locator('[data-code]').first();
+    await expect(code).not.toContainText('TEST');
+    await page.getByRole('button', { name: t.showCode }).first().click();
+    await expect(code).toContainText('TEST-CODE');
+    await page.getByRole('button', { name: t.hideCode }).first().click();
+    await expect(code).not.toContainText('TEST');
   });
 }
 
@@ -266,7 +320,7 @@ test('fokus nezajede pod lištu náhledu', async ({ page, browserName }) => {
 
 test('stránky veřejného webu a neznámé adresy tu nejsou', async ({ request }, info) => {
   test.skip(info.project.name !== 'riot-chromium-1440', 'nezávisí na prohlížeči');
-  for (const path of ['/vip', '/en/vip', '/first-blood', '/en/first-blood', '/en/matches/xx', '/en/teams/xx', '/en/zapasy', '/en/confirm/x', '/en/consent/x', '/en/potvrzeni/test']) {
+  for (const path of ['/vip', '/en/vip', '/first-blood', '/en/first-blood', '/en/matches/xx', '/en/teams/xx', '/en/zapasy', '/en/confirm/x', '/en/consent/x', '/en/potvrzeni/test', '/en/admin/xx', '/en/admin/zapasy', '/admin/matches']) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
   const sitemap = await (await request.get('/sitemap.xml')).text();

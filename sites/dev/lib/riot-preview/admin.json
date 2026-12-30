@@ -1,0 +1,124 @@
+{
+  "test": true,
+  "codes": {
+    "vv-dd": { "value": "TEST-CODE-VV-DD-G1", "generatedAt": "18:45" },
+    "nn-tt": { "value": "TEST-CODE-NN-TT-G1", "generatedAt": "18:45" },
+    "fk-ba": { "value": "TEST-CODE-FK-BA-G1", "generatedAt": "17:45" }
+  },
+  "rosters": {
+    "nexus-ninjas": [
+      "Kamenolom#TEST",
+      "Jungle Diff#TEST",
+      "Vltavin#TEST",
+      "Rybar z Brna#TEST",
+      "Wardovac#TEST",
+      "NN Test 6#TEST"
+    ],
+    "brno-blitz": [
+      "BB Test 1#TEST",
+      "BB Test 2#TEST",
+      "BB Test 3#TEST",
+      "BB Test 4#TEST",
+      "BB Test 5#TEST"
+    ],
+    "tatra-titans": [
+      "TT Test 1#TEST",
+      "TT Test 2#TEST",
+      "TT Test 3#TEST",
+      "TT Test 4#TEST",
+      "TT Test 5#TEST",
+      "TT Test 6#TEST",
+      "TT Test 7#TEST"
+    ],
+    "mid-or-feed": [
+      "MF Test 1#TEST",
+      "MF Test 2#TEST",
+      "MF Test 3#TEST",
+      "MF Test 4#TEST",
+      "MF Test 5#TEST"
+    ],
+    "flash-do-kamene": [
+      "FK Test 1#TEST",
+      "FK Test 2#TEST",
+      "FK Test 3#TEST",
+      "FK Test 4#TEST",
+      "FK Test 5#TEST"
+    ],
+    "vltava-vipers": [
+      "VV Test 1#TEST",
+      "VV Test 2#TEST",
+      "VV Test 3#TEST",
+      "VV Test 4#TEST",
+      "VV Test 5#TEST"
+    ],
+    "dunaj-drakes": [
+      "DD Test 1#TEST",
+      "DD Test 2#TEST",
+      "DD Test 3#TEST",
+      "DD Test 4#TEST",
+      "DD Test 5#TEST"
+    ],
+    "baron-bandits": [
+      "BA Test 1#TEST",
+      "BA Test 2#TEST",
+      "BA Test 3#TEST",
+      "BA Test 4#TEST",
+      "BA Test 5#TEST"
+    ]
+  },
+  "guardianConsents": {
+    "tatra-titans": [
+      1
+    ],
+    "dunaj-drakes": [
+      3
+    ]
+  },
+  "log": [
+    {
+      "at": "2027-02-19T18:45:00+01:00",
+      "who": "Ondřej M.",
+      "text": { "cs": "Vygeneroval tournament code pro VV – DD", "en": "Generated the tournament code for VV – DD" }
+    },
+    {
+      "at": "2027-02-19T18:31:00+01:00",
+      "who": "Adam K.",
+      "text": { "cs": "Změna soupisky TT: náhradník 2 přidán, schváleno", "en": "TT roster change: substitute 2 added, approved" }
+    },
+    {
+      "at": "2027-02-19T17:58:00+01:00",
+      "who": "system",
+      "text": { "cs": "Rate limit 80 % (method tournament-v5), zpomaleno", "en": "Rate limit 80 % (method tournament-v5), slowed down" }
+    },
+    {
+      "at": "2027-02-19T17:45:00+01:00",
+      "who": "system",
+      "text": { "cs": "Vygeneroval tournament code pro FK – BA", "en": "Generated the tournament code for FK – BA" }
+    },
+    {
+      "at": "2027-02-19T17:30:00+01:00",
+      "who": "Ondřej M.",
+      "text": { "cs": "Přihlášení do administrace", "en": "Signed in to the administration" }
+    },
+    {
+      "at": "2027-02-19T17:12:00+01:00",
+      "who": "Adam K.",
+      "text": { "cs": "Přihlášení do administrace", "en": "Signed in to the administration" }
+    },
+    {
+      "at": "2027-02-17T19:35:00+01:00",
+      "who": "Ondřej M.",
+      "text": { "cs": "Zapsal výsledek TT – BB 0 : 1", "en": "Entered the result TT – BB 0 : 1" }
+    },
+    {
+      "at": "2027-02-17T18:40:00+01:00",
+      "who": "Ondřej M.",
+      "text": { "cs": "Zapsal výsledek NN – MF 1 : 0 a statistiky hry", "en": "Entered the result NN – MF 1 : 0 and the game statistics" }
+    },
+    {
+      "at": "2027-02-17T17:40:00+01:00",
+      "who": "Ondřej M.",
+      "text": { "cs": "Přihlášení do administrace", "en": "Signed in to the administration" }
+    }
+  ]
+}

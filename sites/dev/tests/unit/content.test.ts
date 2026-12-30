@@ -105,7 +105,7 @@ describe('texty rozhraní', () => {
   const czech = new Map(flat(cs));
   const english = new Map(flat(en));
   // Názvy a slova, která jsou v obou jazycích stejná.
-  const SAME = /^(nav\.(menu|firstBlood|vip|discord|playIns|cookies)|doc\.adminsContact|contact\.(email|seatValue|foundersValue|controllerValue|discord)|simplePages\.first-blood\.title|screens\.(code|admin)|league\.(playins|role|top|jungle|mid|bot|support)|matchesPage\.(tag|diff)|matchPage\.(draft|draftType)|codePage\.title|registrationPage\.(tag|server|email|discord|riotId|riotIdOf|logoUpload)|playerPage\.(role|riotId)|adminPage\.(tournament|log))$/;
+  const SAME = /^(nav\.(menu|firstBlood|vip|discord|playIns|cookies)|doc\.adminsContact|contact\.(email|seatValue|foundersValue|controllerValue|discord)|simplePages\.first-blood\.title|screens\.(code|admin)|league\.(playins|role|top|jungle|mid|bot|support)|matchesPage\.(tag|diff)|matchPage\.(draft|draftType)|codePage\.title|registrationPage\.(tag|server|email|discord|riotId|riotIdOf|logoUpload)|playerPage\.(role|riotId)|adminPage\.(tournament|log|riotId))$/;
 
   test('oba jazyky mají stejné klíče a žádný text není prázdný', () => {
     expect([...english.keys()].sort()).toEqual([...czech.keys()].sort());

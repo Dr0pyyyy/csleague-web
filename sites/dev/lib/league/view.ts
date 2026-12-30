@@ -24,7 +24,7 @@ export async function matchRow(
   const { scheduledAt, status, score, durationSec } = match;
   const [a, b] = [findTeam(match.teamA), findTeam(match.teamB)];
   let text = t('scheduled');
-  if (status === 'live') text = `${t('live')} · ${match.liveClock}`;
+  if (status === 'live') text = [t('live'), match.liveClock].filter(Boolean).join(' · ');
   if (status === 'scheduled' && forTeam) text = `${formatDate(scheduledAt, locale)} · ${formatTime(scheduledAt)}`;
   if (status === 'finished' && score) {
     const won = score.a > score.b === (match.teamA === forTeam);
@@ -32,7 +32,7 @@ export async function matchRow(
   }
   return {
     id: match.id,
-    href: match.game && localePath(`/zapasy/${match.id}`, locale),
+    href: match.games && localePath(`/zapasy/${match.id}`, locale),
     main: forTeam ? `${formatWeekday(scheduledAt, locale)} ${formatDate(scheduledAt, locale, false)}` : formatTime(scheduledAt),
     format: match.format,
     a: { name: a.name, tag: a.tag },

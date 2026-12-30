@@ -23,7 +23,7 @@ Nový plný web CSL, veřejná verze i verze pro Riot z jednoho kódu: Next.js 1
 - Výchozí je veřejný web. `SITE_VARIANT=riot` při buildu sestaví verzi pro recenzenta z Riotu: vlastní menu a patička a náhledy obrazovek s testovacími daty. V kódu se ptej přes `isRiot` z `lib/variant.ts`.
 - `page.tsx` je v obou verzích, `page.public.tsx` jen ve veřejné, `page.riot.tsx` jen ve verzi pro Riot. Náhledy na veřejném webu vracejí 404 a jejich data ani texty se nesmí dostat do jeho buildu, hlídá to test.
 - Každý náhled obal do `PreviewScreen`: přidá lištu, že jde o náhled s testovacími daty, a odkazy Předchozí a Další. Hotové stránky lištu nemají. Pořadí a menu jsou v `lib/riot-preview/screens.ts`.
-- Testovací data jsou jen v `lib/riot-preview/sample.ts`: Riot ID vždy s `#TEST`, kód vždy s `TEST`, žádné hodnocení, komentátoři ani účty na Discordu, žádné tvrzení, že máme produkční klíč.
+- Testovací data jsou jen v `lib/riot-preview/` (`sample.ts`, `season.json`, `admin.json`, `sample-game.json`): Riot ID vždy s `#TEST`, kód vždy s `TEST`, žádné hodnocení, komentátoři ani účty na Discordu, žádné tvrzení, že máme produkční klíč.
 - Tlačítko bez funkce je `PreviewButton` a řekne, že jde o náhled. Nikdy nepředstírej úspěch. Formuláře nic neodesílají a políčka nemají `name`.
 - Komponenty v `components/league` a `components/form` a typy v `lib/league` jsou připravené pro fáze 2 až 4. Až bude stránka hotová, vznikne z ní `page.tsx` se skutečnými daty.
 - Jméno hráče skládej jen přes `publicName()` z `lib/league/view.ts`, den v týdnu vždy počítej z data přes `lib/league/format.ts`.
