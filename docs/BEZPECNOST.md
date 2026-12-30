@@ -4,7 +4,7 @@
 
 Platí to i pro `sites/dev` a `sites/riot`: noindex ani heslo na webu zdrojový kód na GitHubu neskryje. Web dev.csleague.cz je za jedním společným heslem, které dává Adam. To heslo nikdy nepatří do repa, issues, pull requestů ani screenshotů.
 
-Dnes jsou všechny tři weby bez formulářů a cookies; `sites/dev` je aplikace v Next.js, zatím bez databáze a přihlášení. První část platí hned, druhá od chvíle, kdy vznikne registrace, administrace nebo jakýkoli server.
+Žádný z webů dnes neodesílá formuláře. Jediná cookie je `csl_consent` s volbou z cookie lišty, ukládají ji `sites/dev` a `sites/main`. `sites/dev` je aplikace v Next.js, zatím bez databáze a přihlášení. První část platí hned, druhá od chvíle, kdy vznikne registrace, administrace nebo jakýkoli server.
 
 ## Platí teď
 
