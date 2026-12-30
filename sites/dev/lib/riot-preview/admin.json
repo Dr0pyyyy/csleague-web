@@ -4,10 +4,6 @@
     "fk-ba": {
       "value": "TEST-CODE-FK-BA-G2",
       "generatedAt": "18:06"
-    },
-    "pp-vv": {
-      "value": "TEST-CODE-PP-VV-G1",
-      "generatedAt": "18:45"
     }
   },
   "rosters": {
@@ -108,14 +104,6 @@
     ]
   },
   "log": [
-    {
-      "at": "2027-02-27T18:45:00+01:00",
-      "who": "Ondřej M.",
-      "text": {
-        "cs": "Vygeneroval tournament code pro PP – VV, hra 1",
-        "en": "Generated the tournament code for PP – VV, game 1"
-      }
-    },
     {
       "at": "2027-02-27T18:31:00+01:00",
       "who": "Adam K.",

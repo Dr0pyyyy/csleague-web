@@ -2,13 +2,16 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { LiveDot, type MatchSide } from './match-row';
+import { LiveDot } from './live-dot';
+import type { MatchSide } from './match-row';
+import { LobbyStatus, lobbyAction, type LobbyLabels } from '@/components/riot-preview/lobby-status';
+import { useLobby } from '@/lib/riot-preview/test-lobby';
 import { Segmented } from './segmented';
 import { Tag } from './tag';
 import { TeamButton } from './team-panel';
 
 type Row = MatchSide & { score: string; lost: boolean };
-export type BracketNode = { id: string; label: string; rows: [Row, Row]; status: string; live: boolean; detail?: { href: string; label: string; text: string } };
+export type BracketNode = { id: string; label: string; rows: [Row, Row]; status: string; live: boolean; detail?: { href: string; label: string; text: string }; lobby?: LobbyLabels };
 export type BracketRound = { key: string; name: string; format: string; tab: string; nodes: BracketNode[] };
 type Texts = Record<'full' | 'part' | 'region' | 'hint' | 'zoomIn' | 'zoomOut', string>;
 
@@ -243,19 +246,22 @@ export function Bracket({ rounds, texts: t }: { rounds: BracketRound[]; texts: T
 }
 
 function Node({ node, left, top }: { node: BracketNode; left: number; top: number }) {
+  const lobby = useLobby(!!node.lobby);
+  const joining = !!node.lobby && lobby.joining;
+  const action = node.lobby && lobbyAction(lobby, node.lobby);
   return (
     <div role="group" aria-label={node.label} data-node={node.id} className="absolute" style={{ left, top, width: BOX.width }}>
-      <div className={`border bg-bk2 ${node.live ? 'border-or' : 'border-line2'}`} style={{ height: BOX.height }}>
+      <div data-joining={joining} className={`bg-bk2 ${joining ? 'border-2 border-or' : `border ${node.live ? 'border-red' : 'border-line2'}`}`} style={{ height: BOX.height }}>
         {node.rows.map((row, index) => (
           <div key={index} className={`flex h-[43px] items-center justify-between gap-3 pr-4 pl-3 ${index ? 'border-t border-line' : ''}`}>
             <Name row={row} />
-            <span className={`font-display text-[24px] leading-none font-black ${row.lost ? 'text-dm' : 'text-iv'}`}>{row.score}</span>
+            <span className={`font-display text-[24px] leading-none font-black ${row.lost ? 'text-dm' : 'text-iv'}`}>{node.lobby ? lobby.score[index ? 'b' : 'a'] : row.score}</span>
           </div>
         ))}
       </div>
       <p className={`mt-1 flex h-6 items-center justify-between gap-3 text-[14px] whitespace-nowrap ${node.live ? 'text-red-text' : 'text-dm'}`}>
-        <span className="flex items-center gap-2">{node.live && <LiveDot />}{node.status}</span>
-        {node.detail && <Link href={node.detail.href} aria-label={node.detail.label} className="flex h-6 items-center text-iv underline underline-offset-4 hover:text-or">{node.detail.text}</Link>}
+        <span className="flex items-center gap-2">{node.live && <LiveDot />}{node.lobby ? <LobbyStatus texts={node.lobby} /> : node.status}</span>
+        {node.detail && <Link href={node.detail.href} aria-label={action ? node.detail.label.replace(node.detail.text, action) : node.detail.label} className="flex h-6 items-center text-iv underline underline-offset-4 hover:text-or">{action || node.detail.text}</Link>}
       </p>
     </div>
   );

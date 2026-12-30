@@ -1,6 +1,7 @@
 import type { Season } from '../league/import-game';
 import type { Localized, Match, Team } from '../league/types';
 import admin from './admin.json';
+import { LOBBY_MATCH_ID } from './screens';
 import season from './season.json';
 
 /**
@@ -18,7 +19,11 @@ export const seasonData = season as Season;
 export const teams: Team[] = seasonData.teams;
 
 const codes: Record<string, Match['code']> = admin.codes;
-export const matches: Match[] = seasonData.matches.map((match) => (codes[match.id] ? { ...match, code: codes[match.id] } : match));
+export const matches: Match[] = seasonData.matches.map((match) => ({
+  ...match,
+  ...(codes[match.id] && { code: codes[match.id] }),
+  ...(match.id === LOBBY_MATCH_ID && { lobby: true }),
+}));
 
 /** Riot ID celých soupisek ve stejném pořadí jako hráči v season.json. */
 export const rosters: Record<string, string[]> = admin.rosters;

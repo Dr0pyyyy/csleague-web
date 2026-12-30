@@ -1,14 +1,17 @@
-import { getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import type { ComponentProps, ReactNode } from 'react';
 import { VideoEmbed } from '@/components/consent/VideoEmbed';
 import { Games } from '@/components/league/games';
-import { LiveDot } from '@/components/league/match-row';
+import { LiveDot } from '@/components/league/live-dot';
 import { Tag } from '@/components/league/tag';
 import { PreviewButton } from '@/components/riot-preview/actions';
+import { Lobby, type LobbySide } from '@/components/riot-preview/lobby';
+import { LobbyScore, LobbyStatus } from '@/components/riot-preview/lobby-status';
 import { PreviewScreen, previewMetadata } from '@/components/riot-preview/preview-screen';
 import { formatDate, formatDuration, formatGold, formatTime, formatWeekday } from '@/lib/league/format';
 import type { Game, PlayerStats, Team } from '@/lib/league/types';
-import { publicName, stageName } from '@/lib/league/view';
+import { lobbyLabels, publicName, stageName } from '@/lib/league/view';
 import { pageLocale } from '@/lib/page-props';
 import { findTeam, matches } from '@/lib/riot-preview/sample';
 
@@ -17,13 +20,13 @@ const ROLES = ['top', 'jungle', 'mid', 'bot', 'support'] as const;
 type Props = { params: Promise<{ locale: string; id: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => matches.filter((match) => match.games).map(({ id }) => ({ id }));
+export const generateStaticParams = () => matches.filter((match) => match.games || match.lobby).map(({ id }) => ({ id }));
 
 async function load({ params }: Props) {
   const { id } = await params;
   const match = matches.find((item) => item.id === id);
-  if (!match?.score || !match.games || !match.teamA || !match.teamB) notFound();
-  return { match, games: match.games, score: match.score, a: findTeam(match.teamA), b: findTeam(match.teamB) };
+  if (!match?.teamA || !match.teamB) notFound();
+  return { match, a: findTeam(match.teamA), b: findTeam(match.teamB) };
 }
 
 export async function generateMetadata(props: Props) {
@@ -34,11 +37,33 @@ export async function generateMetadata(props: Props) {
 
 export default async function MatchPage(props: Props) {
   const locale = await pageLocale(props);
-  const { match, games, score, a, b } = await load(props);
+  const { match, a, b } = await load(props);
   const t = await getTranslations('matchPage');
   const league = await getTranslations('league');
   const preview = await getTranslations('preview');
   const when = `${formatWeekday(match.scheduledAt, locale)} ${formatDate(match.scheduledAt, locale)} · ${formatTime(match.scheduledAt)} CET`;
+  const note = `${when} · ${match.format} · ${await stageName(match, locale)}`;
+
+  if (match.lobby) {
+    const side = (team: Team): LobbySide => ({
+      name: team.name,
+      tag: team.tag,
+      players: ROLES.map((role, index) => ({ role: league(role), name: publicName(team.players, index, league('player')) })),
+    });
+    const messages = (await getMessages()) as { lobbyPage: ComponentProps<typeof Lobby>['texts'] };
+    return (
+      <PreviewScreen screen="matches" className="md:pt-9!">
+        <div className="wrap">
+          <MatchHeader note={note} a={a} b={b} score={<LobbyScore />} status={<LobbyStatus texts={await lobbyLabels(locale)} />} />
+          <div className="mx-auto mt-10 max-w-[980px] md:mt-14">
+            <Lobby texts={messages.lobbyPage} code={`TEST-CODE-${match.id.toUpperCase()}`} sides={{ a: side(a), b: side(b) }} />
+          </div>
+        </div>
+      </PreviewScreen>
+    );
+  }
+  const { games, score } = match;
+  if (!games || !score) notFound();
 
   /** Draft, statistiky a záznam jedné hry. V sérii je na stránce víc her, id se proto liší číslem. */
   const content = (game: Game, index: number) => {
@@ -135,21 +160,15 @@ export default async function MatchPage(props: Props) {
   return (
     <PreviewScreen screen="match" className="md:pt-9!">
       <div className="wrap">
-        <p className="text-[14px] leading-[22px] text-dm md:text-right">
-          {when} · {match.format} · {await stageName(match, locale)}
-        </p>
-        <h1 className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 gap-y-5 md:mt-4 md:gap-x-10 wide:gap-x-[72px]">
-          <TeamTitle team={a} side="a" />
-          <span className="relative text-center text-[64px] leading-none text-cr md:text-[96px]">
-            {score.a} : {score.b}
-          </span>
-          <TeamTitle team={b} side="b" />
-        </h1>
-        <p className="mt-2 text-center text-[14px] text-dm">
-          {match.status === 'live' ? (
+        <MatchHeader
+          note={note}
+          a={a}
+          b={b}
+          score={`${score.a} : ${score.b}`}
+          status={match.status === 'live' ? (
             <span className="flex items-center justify-center gap-2 text-red-text"><LiveDot />{[league('live'), match.liveClock].filter(Boolean).join(' · ')}</span>
           ) : [league('finished'), match.durationSec && formatDuration(match.durationSec)].filter(Boolean).join(' · ')}
-        </p>
+        />
 
         {games.length === 1 && match.format === 'Bo1' ? content(games[0]!, 0) : (
           <Games
@@ -162,6 +181,20 @@ export default async function MatchPage(props: Props) {
         )}
       </div>
     </PreviewScreen>
+  );
+}
+
+function MatchHeader({ note, a, b, score, status }: { note: string; a: Team; b: Team; score: ReactNode; status: ReactNode }) {
+  return (
+    <>
+      <p className="text-[14px] leading-[22px] text-dm md:text-right">{note}</p>
+      <h1 className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 gap-y-5 md:mt-4 md:gap-x-10 wide:gap-x-[72px]">
+        <TeamTitle team={a} side="a" />
+        <span className="relative text-center text-[48px] leading-none whitespace-nowrap text-cr min-[360px]:text-[64px] md:text-[96px]">{score}</span>
+        <TeamTitle team={b} side="b" />
+      </h1>
+      <div className="mt-2 flex justify-center text-center text-[14px] text-dm">{status}</div>
+    </>
   );
 }
 

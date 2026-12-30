@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { LiveDot } from '@/components/league/match-row';
+import { LiveDot } from '@/components/league/live-dot';
 import { Tag } from '@/components/league/tag';
 import { anchorId, localePath } from '@/i18n/paths';
 import { dayKey, formatDate, formatDuration, formatTime, formatWeekday } from '@/lib/league/format';
@@ -52,8 +52,7 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
         </>
       );
     }
-    const codeAt = new Date(new Date(match.scheduledAt).getTime() - 15 * 60_000).toISOString();
-    return <span className="text-dm">{t('codeAt', { time: formatTime(codeAt) })}</span>;
+    return <span className="text-dm">{t('codeAt', { time: formatTime(match.scheduledAt) })}</span>;
   };
 
   const actions = (match: Match) => {
@@ -121,5 +120,5 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
   );
 }
 
-/** Kód se tvoří 15 minut před začátkem, u zápasů v dalších dnech proto ještě není. */
+/** Kód vzniká až po ready checku, u zápasů v dalších dnech proto ještě není. */
 const hasCode = (match: Match) => !!match.code?.generatedAt && dayKey(match.scheduledAt) <= dayKey(TODAY);

@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { localePath } from '../../i18n/paths';
 import { FINISHED_PATHS } from '../../i18n/routes';
-import { ADMIN_SECTIONS, CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS } from '../../lib/riot-preview/screens';
+import { ADMIN_SECTIONS, CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS, LOBBY_MATCH_ID } from '../../lib/riot-preview/screens';
 import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
 import cs from '../../messages/riot-preview/cs.json' with { type: 'json' };
 import en from '../../messages/riot-preview/en.json' with { type: 'json' };
@@ -185,7 +185,7 @@ for (const locale of LOCALES) {
       [SCREENS.registration1, [t.registrationPage.save, `${t.registrationPage.logo}: ${t.registrationPage.logoUpload}`]],
       [SCREENS.code, [t.codePage.upload, t.codePage.callAdmin]],
       [SCREENS.match, [t.matchPage.play]],
-      [SCREENS.admin, [t.adminPage.newMatch, t.adminPage.forfeit, t.adminPage.newCode, t.adminPage.generateNow, t.adminPage.save, t.adminPage.cancel]],
+      [SCREENS.admin, [t.adminPage.newMatch, t.adminPage.forfeit, t.adminPage.generateNow, t.adminPage.save, t.adminPage.cancel]],
       [ADMIN_SECTIONS.allMatches, [t.adminPage.newMatch]],
       [ADMIN_SECTIONS.codes, [t.adminPage.newCode]],
       [ADMIN_SECTIONS.results, [t.adminPage.forfeit]],
@@ -492,7 +492,7 @@ test('kód jde zkopírovat', async ({ page, context, browserName }) => {
   await page.goto(url(SCREENS.code, 'en'), { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: en.codePage.copy, exact: true }).click();
   await expect(page.locator('[data-toast]')).toHaveText(en.codePage.copied);
-  if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('TEST-CODE-PP-VV-G1');
+  if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('TEST-CODE-FK-BA-G2');
 });
 
 for (const locale of LOCALES) {
@@ -588,6 +588,89 @@ for (const locale of LOCALES) {
     await games.nth(1).click();
     await expect(page.locator('main table:visible')).toHaveCount(2);
     expect(await page.locator('main table:visible').first().textContent()).not.toBe(first);
+  });
+}
+
+for (const locale of LOCALES) {
+  test(`lobby ${locale}: oranžový rámeček s odpočtem, ready check, kód a návrat do zápasu`, async ({ page, context, browserName }) => {
+    test.setTimeout(90_000);
+    if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const t = texts[locale].lobbyPage;
+    const status = texts[locale].lobbyStatus;
+    const sent: string[] = [];
+    page.on('request', (request) => request.method() !== 'GET' && sent.push(request.url()));
+    const list = `${url(SCREENS.matches, locale)}#${locale === 'cs' ? 'playoff' : 'play-offs'}`;
+    const node = page.locator('[data-node=pp-vv]');
+    const row = page.locator('li[data-joining]');
+    const lobby = page.locator('[data-lobby]');
+    const press = (text: string, game = 1) => lobby.getByRole('button', { name: text.replace('#', `${game}`), exact: true }).click();
+    const axe = async () => {
+      const { violations } = await new AxeBuilder({ page }).include('main').analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    };
+
+    // Bez přihlášení je vidět rámeček a odpočet, ale vstoupit nejde. Nic se neukládá.
+    await page.goto(list, { waitUntil: 'networkidle' });
+    await expect(node.locator('[data-joining=true]')).toHaveCount(1);
+    await expect(row).toHaveAttribute('data-joining', 'true');
+    await expect(node).toContainText(/1[45]:\d\d/);
+    await expect(row).toContainText(/1[45]:\d\d/);
+    await expect(node).not.toContainText(status.join);
+    await node.getByRole('link').click();
+    await expect(page).toHaveURL(url(`/zapasy/${LOBBY_MATCH_ID}`, locale));
+    await expect(lobby).toHaveAttribute('data-joining', 'true');
+    await expect(lobby).toHaveCSS('border-top-color', 'rgb(255, 122, 47)');
+    await expect(lobby.locator('[data-timer]')).toHaveText(/^14:\d\d$/);
+    await expect(lobby.getByRole('button', { name: t.join })).toHaveCount(0);
+    expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+    await axe();
+
+    // Hráč týmu vstoupí a na konci odpočtu potvrdí připravenost.
+    await press(t.tryIt);
+    await press(t.join);
+    await expect(lobby.getByRole('heading', { level: 2 })).toHaveText(t.insideTitle);
+    await expect(lobby.getByRole('heading', { level: 2 })).toBeFocused();
+    await expect(lobby.locator('[data-slot=a2]')).toContainText(t.stateIn);
+    await press(t.testSkip);
+    await expect(lobby.locator('[data-timer]')).toHaveText(/^(1:00|0:5\d)$/);
+    await axe();
+    await press(t.ready);
+    await expect(lobby).toContainText(t.confirmedText);
+    await expect(lobby).toHaveAttribute('data-lobby', 'start', { timeout: 15_000 });
+    await expect(lobby).toHaveAttribute('data-joining', 'false');
+
+    // Kód je zakrytý a zkopírovat jde i tak.
+    await press(t.start);
+    const code = lobby.locator('[data-code]');
+    await expect(code).not.toContainText('TEST');
+    await press(t.copy);
+    await expect(page.locator('[data-toast]')).toHaveText(t.copied);
+    if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('TEST-CODE-PP-VV-G1');
+    await press(t.show);
+    await expect(code).toHaveText('TEST-CODE-PP-VV-G1');
+    await axe();
+
+    // Kdo odejde, vrátí se z pavouka. Kód je zase zakrytý.
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(code).toHaveCount(0);
+    await page.goto(list, { waitUntil: 'networkidle' });
+    await expect(node.locator('[data-joining=false]')).toHaveCount(1);
+    await node.getByRole('link', { name: status.again }).click();
+    await press(t.again);
+    await expect(code).not.toContainText('TEST');
+
+    // Bo3: druhá hra má nový kód, po dvou výhrách je konec.
+    const name = 'Praha Phantoms';
+    await press(t.testWin.replace('$', name));
+    await expect(page.locator('h1')).toContainText('1 : 0');
+    await press(t.start, 2);
+    await press(t.show);
+    await expect(code).toHaveText('TEST-CODE-PP-VV-G2');
+    await press(t.testWin.replace('$', name), 2);
+    await expect(lobby.getByRole('heading', { level: 2 })).toHaveText(t.overTitle.replace('#', name));
+    await press(t.testReset);
+    await expect(lobby).toHaveAttribute('data-lobby', 'open');
+    expect(sent).toEqual([]);
   });
 }
 

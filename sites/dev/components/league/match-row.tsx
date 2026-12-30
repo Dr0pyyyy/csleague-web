@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { LobbyRow, LobbyScore, LobbyStatus, type LobbyLabels } from '@/components/riot-preview/lobby-status';
+import { LiveDot } from './live-dot';
 import { Tag } from './tag';
 import { TeamButton } from './team-panel';
 
@@ -15,27 +17,30 @@ export type MatchRowView = {
   score?: string;
   status: string;
   tone: 'muted' | 'plain' | 'live';
+  /** Zápas s otevřeným lobby: stav se mění v prohlížeči. */
+  lobby?: LobbyLabels;
 };
 
 const TONES = { muted: 'text-dm', plain: 'text-iv', live: 'text-red-text' };
 
 /** Řádek zápasu: čas, tým A, skóre, tým B, stav. Na telefonu se složí do dvou řádků. */
 export function MatchRow({ match }: { match: MatchRowView }) {
-  const { href, main, format, a, b, score, status, tone } = match;
+  const { href, main, format, a, b, score, status, tone, lobby } = match;
   const teams = `${a.name} – ${b.name}`;
-  return (
-    <li className="relative grid grid-cols-[1fr_56px_1fr] items-center gap-y-3 border-b border-line py-4 md:h-[76px] md:grid-cols-[84px_1fr_84px_1fr_150px] md:py-0">
+  const className = 'relative grid grid-cols-[1fr_56px_1fr] items-center gap-y-3 border-b border-line py-4 md:h-[76px] md:grid-cols-[84px_1fr_84px_1fr_150px] md:py-0';
+  const content = (
+    <>
       <div>
         <p className="font-display text-[22px] leading-none font-black text-iv uppercase">{main}</p>
         <p className="mt-1.5 text-[12px] leading-3 text-dm">{format}</p>
       </div>
       <p className={`col-span-2 flex items-center justify-end gap-2 text-right text-[14px] md:order-last md:col-span-1 ${TONES[tone]}`}>
         {tone === 'live' && <LiveDot />}
-        {status}
+        {lobby ? <LobbyStatus texts={lobby} /> : status}
       </p>
       <TeamName {...a} side="a" />
-      <p className={`text-center font-display leading-none font-black ${score ? 'text-[24px] text-iv md:text-[28px]' : 'text-[22px] text-dm md:text-[24px]'}`}>
-        {score ?? 'VS'}
+      <p className={`text-center font-display leading-none font-black ${score || lobby ? 'text-[24px] text-iv md:text-[28px]' : 'text-[22px] text-dm md:text-[24px]'}`}>
+        {lobby ? <LobbyScore /> : score ?? 'VS'}
       </p>
       <TeamName {...b} side="b" />
       {href && (
@@ -43,8 +48,9 @@ export function MatchRow({ match }: { match: MatchRowView }) {
           <span className="sr-only">{teams}</span>
         </Link>
       )}
-    </li>
+    </>
   );
+  return lobby ? <LobbyRow className={className}>{content}</LobbyRow> : <li className={className}>{content}</li>;
 }
 
 function TeamName({ slug, name, tag, side }: MatchSide & { side: 'a' | 'b' }) {
@@ -59,8 +65,4 @@ function TeamName({ slug, name, tag, side }: MatchSide & { side: 'a' | 'b' }) {
       </TeamButton>
     </p>
   );
-}
-
-export function LiveDot() {
-  return <span aria-hidden="true" className="size-2 shrink-0 animate-pulse rounded-full bg-red" />;
 }

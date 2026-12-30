@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { MatchRowView, MatchSide } from '@/components/league/match-row';
+import type { LobbyLabels } from '@/components/riot-preview/lobby-status';
 import { localePath } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
 import { formatDate, formatDuration, formatTime, formatWeekday } from './format';
@@ -33,6 +34,12 @@ export async function matchSide(match: Match, side: 'a' | 'b', findTeam: (slug: 
   return { name: from ? t(from.phase === 'quarterfinal' ? 'quarterfinalWinner' : 'semifinalWinner', { slot: from.slot }) : t('undecided') };
 }
 
+/** Stav lobby v rozpisu, pavouku a na stránce zápasu. Znak # nahradí odpočet nebo číslo hry. */
+export async function lobbyLabels(locale: Locale): Promise<LobbyLabels> {
+  const t = await getTranslations({ locale, namespace: 'lobbyStatus' });
+  return { open: t('open'), ready: t('ready'), failed: t('failed'), start: t('start'), live: t('live'), over: t('over'), join: t('join'), back: t('back'), again: t('again') };
+}
+
 /** Řádek zápasu pro rozpis nebo pro stránku týmu, kde je místo času den. */
 export async function matchRow(
   match: Match,
@@ -52,7 +59,7 @@ export async function matchRow(
   }
   return {
     id: match.id,
-    href: match.games && localePath(`/zapasy/${match.id}`, locale),
+    href: match.games || match.lobby ? localePath(`/zapasy/${match.id}`, locale) : undefined,
     main: forTeam ? `${formatWeekday(scheduledAt, locale)} ${formatDate(scheduledAt, locale, false)}` : formatTime(scheduledAt),
     format: match.format,
     a: a!,
@@ -60,5 +67,6 @@ export async function matchRow(
     score: score && `${score.a} : ${score.b}`,
     status: text,
     tone: status === 'live' ? 'live' : status === 'finished' ? 'muted' : 'plain',
+    lobby: match.lobby ? await lobbyLabels(locale) : undefined,
   };
 }

@@ -64,4 +64,6 @@ export type Match = {
   forfeit?: 'a' | 'b';
   /** Kód pro nejbližší hru. V sérii má každá hra svůj. */
   code?: { value: string; generatedAt?: string };
+  /** Lobby zápasu je otevřené. Vstupuje se do něj na stránce zápasu. */
+  lobby?: boolean;
 };

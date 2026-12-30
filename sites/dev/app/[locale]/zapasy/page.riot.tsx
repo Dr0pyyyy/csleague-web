@@ -13,7 +13,7 @@ import { PLAYOFF, winner } from '@/lib/league/bracket';
 import { dayKey, formatDate, formatTime, formatWeekday } from '@/lib/league/format';
 import { standings } from '@/lib/league/standings';
 import type { Match } from '@/lib/league/types';
-import { matchRow, matchSide, stageName } from '@/lib/league/view';
+import { lobbyLabels, matchRow, matchSide, stageName } from '@/lib/league/view';
 import { pageLocale, type PageProps } from '@/lib/page-props';
 import { findTeam, matches, teams } from '@/lib/riot-preview/sample';
 
@@ -109,7 +109,8 @@ async function bracketRounds(locale: Locale): Promise<BracketRound[]> {
               rows: [a, b] as [typeof a, typeof b],
               live: match.status === 'live',
               status: match.status === 'live' ? [league('live'), match.liveClock].filter(Boolean).join(' · ') : match.status === 'finished' ? league('finished') : when,
-              detail: match.games && { href: localePath(`/zapasy/${match.id}`, locale), text: t('detail'), label: `${t('detail')}: ${label}, ${a.name} – ${b.name}` },
+              lobby: match.lobby ? await lobbyLabels(locale) : undefined,
+              detail: match.games || match.lobby ? { href: localePath(`/zapasy/${match.id}`, locale), text: t('detail'), label: `${t('detail')}: ${label}, ${a.name} – ${b.name}` } : undefined,
             };
           }),
         ),
