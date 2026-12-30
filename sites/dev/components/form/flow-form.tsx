@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { getTestSession, saveDraft, setField, submitDraft, useTestSession, type Draft } from '@/lib/riot-preview/test-session';
+import { getTestSession, saveDraft, setField, submitDraft, useTestSession, type Draft, type SubmitResult } from '@/lib/riot-preview/test-session';
 
 /**
  * Formulář náhledu: zkontroluje povinná pole a jde na další krok. Nic neodesílá ani neukládá.
@@ -26,8 +26,8 @@ export function FlowForm({
   next: string;
   /** Výchozí hodnoty pro zkušební účet místo ukázkového týmu. */
   draft?: Draft;
-  /** Odeslání zkušební přihlášky: zpráva, když je hotová, a když v ní něco chybí. */
-  testDone?: { complete: ReactNode; incomplete: ReactNode };
+  /** Zpráva po odeslání zkušební přihlášky podle toho, jak dopadlo. */
+  testDone?: Record<SubmitResult, ReactNode>;
   /** Zpráva místo přechodu dál; u `checkbox` záleží na tom, jestli je políčko s tímhle id zaškrtnuté. */
   done?: ReactNode | { checkbox: string; checked: ReactNode; unchecked: ReactNode };
   className?: string;
@@ -39,7 +39,9 @@ export function FlowForm({
   const form = useRef<HTMLFormElement>(null);
   const filling = useRef(false);
   const initial = useRef(draft);
-  const signedIn = Boolean(useTestSession()) && Boolean(draft);
+  const session = useTestSession();
+  // Každý zkušební účet má svou rozepsanou přihlášku.
+  const account = session && draft ? `${session.discord}-${session.riot}` : '';
   useEffect(() => {
     const session = getTestSession();
     if (!session || !initial.current || !form.current) return;
@@ -47,7 +49,7 @@ export function FlowForm({
     filling.current = true;
     for (const field of fieldsOf(form.current)) if (field.id in values) setField(field, values[field.id]!);
     filling.current = false;
-  }, [signedIn]);
+  }, [account]);
   // Zpráva po odeslání je pod tlačítky, bez posunu by zůstala pod okrajem okna.
   useEffect(() => {
     if (message) result.current?.scrollIntoView({ block: 'end' });
@@ -55,7 +57,7 @@ export function FlowForm({
   return (
     <form
       // Přihlášení i odhlášení začne s čistým formulářem.
-      key={String(signedIn)}
+      key={account}
       ref={form}
       action={next}
       className={className}
@@ -65,9 +67,8 @@ export function FlowForm({
       onSubmit={(event) => {
         event.preventDefault();
         const session = draft && getTestSession();
-        // Odeslaná přihláška zůstane odeslaná, když se kroky jen projdou beze změny.
-        if (session && Object.entries(valuesOf(event.currentTarget)).some(([id, value]) => session.draft[id] !== value)) saveDraft(valuesOf(event.currentTarget));
-        if (session && testDone) return setMessage(submitDraft() ? testDone.complete : testDone.incomplete);
+        if (session) saveDraft(valuesOf(event.currentTarget));
+        if (session && testDone) return setMessage(testDone[submitDraft()]);
         if (!done) return router.push(next);
         if (typeof done === 'object' && 'checkbox' in done) {
           const box = event.currentTarget.querySelector<HTMLInputElement>(`#${done.checkbox}`);

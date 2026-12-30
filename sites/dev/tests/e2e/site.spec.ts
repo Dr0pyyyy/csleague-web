@@ -263,7 +263,7 @@ test('náhledy pro Riot na veřejném webu nejsou', async ({ request }, info) =>
   // Testovací data ani texty náhledů se nedostanou ani do sestaveného kódu.
   const files = (await readdir('.next', { recursive: true })).filter((file) => /^(static|server)\/.*\.(js|html|rsc|json)$/.test(file));
   expect(files.length).toBeGreaterThan(50);
-  for (const file of files) expect(await readFile(`.next/${file}`, 'utf8'), file).not.toMatch(/TEST-CODE|Kamenolom|FK Test 1|login-dialog m-auto|csl:toast|csl:test-session|Náhled s testovacími daty/);
+  for (const file of files) expect(await readFile(`.next/${file}`, 'utf8'), file).not.toMatch(/TEST-CODE|Kamenolom|FK Test 1|login-dialog m-auto|csl:toast|csl:test-account|Náhled s testovacími daty/);
 });
 
 test('adresy mimo stránky', async ({ page, request }, info) => {

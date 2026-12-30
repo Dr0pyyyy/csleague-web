@@ -1,18 +1,29 @@
 'use client';
 
 import { useMemo, useSyncExternalStore } from 'react';
+import type { Role, Server } from '@/lib/league/types';
+import { MAIN_ROLES, TEAM_ROLES } from './test-roles';
 
 /**
- * Zkušební účet v náhledu pro Riot. Není to skutečné přihlášení a nic nechrání: stačí napsat TEST.
- * Účet i rozepsaná přihláška jsou jen v téhle kartě prohlížeče a zmizí odhlášením nebo zavřením karty.
+ * Zkušební účty v náhledu pro Riot. Není to skutečné přihlášení a nic nechrání: stačí napsat TEST, další hráči TEST2 až TEST9.
+ * Účty, týmy i rozepsaná přihláška jsou jen v téhle kartě prohlížeče. Odhlášení je nechá, aby šel kód týmu vyzkoušet jiným hráčem.
  */
-export const TEST_NAME = 'TEST';
-export const TEST_RIOT_ID = 'TEST#TEST';
-
 export type Draft = Record<string, string | boolean>;
-export type TestSession = { draft: Draft; submitted: boolean };
+export type TestTeam = { code: string; name: string; tag: string; server: Server; captain: string; players: { role: Role; riotId: string }[] };
+type Account = {
+  discord?: string;
+  /** Bez Riot účtu se nejde registrovat. */
+  riot?: string;
+  draft: Draft;
+  freeAgent?: Role;
+};
+type Store = { active: number | null; accounts: Account[]; teams: TestTeam[] };
+export type Provider = 'riot' | 'discord';
+export type TestSession = Account & { name: string; riotId?: string; team?: TestTeam; captain: boolean };
 
-const KEY = 'csl:test-session';
+
+const KEY = 'csl:test-account';
+const EMPTY: Store = { active: null, accounts: [], teams: [] };
 const listeners = new Set<() => void>();
 let raw: string | null | undefined;
 
@@ -27,17 +38,17 @@ function read(): string | null {
   return raw;
 }
 
-function parse(value: string | null): TestSession | null {
-  if (!value) return null;
+function parse(value: string | null): Store {
+  if (!value) return EMPTY;
   try {
-    return JSON.parse(value) as TestSession;
+    return JSON.parse(value) as Store;
   } catch {
-    return null;
+    return EMPTY;
   }
 }
 
-function write(session: TestSession | null) {
-  raw = session && JSON.stringify(session);
+function write(store: Store | null) {
+  raw = store && JSON.stringify(store);
   try {
     if (raw) sessionStorage.setItem(KEY, raw);
     else sessionStorage.removeItem(KEY);
@@ -54,36 +65,118 @@ const subscribe = (listener: () => void) => {
   };
 };
 
-export const getTestSession = () => parse(read());
+function sessionOf(store: Store): TestSession | null {
+  const account = store.active === null ? undefined : store.accounts[store.active];
+  if (!account) return null;
+  const riotId = account.riot && `${account.riot}#TEST`;
+  const team = store.teams.find(({ players }) => players.some((player) => player.riotId === riotId));
+  return { ...account, name: account.riot ?? account.discord ?? '', riotId, team, captain: Boolean(team) && team?.captain === riotId };
+}
+
+export const getTestSession = () => sessionOf(parse(read()));
 
 export function useTestSession(): TestSession | null {
   const value = useSyncExternalStore(subscribe, read, () => null);
-  return useMemo(() => parse(value), [value]);
+  return useMemo(() => sessionOf(parse(value)), [value]);
 }
 
-/** Přihlásí jen slovo TEST, na velikosti písmen nezáleží. */
-export function testSignIn(name: string): boolean {
-  if (name.trim().toUpperCase() !== TEST_NAME) return false;
-  write({ draft: {}, submitted: false });
+function updateAccount(change: Partial<Account>, teams?: TestTeam[]) {
+  const store = parse(read());
+  write({ ...store, teams: teams ?? store.teams, accounts: store.accounts.map((account, index) => (index === store.active ? { ...account, ...change } : account)) });
+}
+
+/** Zkušební jméno, na velikosti písmen nezáleží. Cokoli jiného odmítne. */
+const testName = (input: string) => /^TEST[2-9]?$/.exec(input.trim().toUpperCase())?.[0];
+
+/** Přihlásí účet, který má tenhle Riot nebo Discord připojený, jinak založí nový. */
+export function testSignIn(provider: Provider, input: string): boolean {
+  const name = testName(input);
+  if (!name) return false;
+  const store = parse(read());
+  const found = store.accounts.findIndex((account) => account[provider] === name);
+  write(found >= 0 ? { ...store, active: found } : { ...store, active: store.accounts.length, accounts: [...store.accounts, { [provider]: name, draft: {} }] });
   return true;
 }
 
-export const testSignOut = () => write(null);
+/** Připojí Riot účet k účtu založenému přes Discord. Jeden Riot účet smí mít jen jeden účet. */
+export function connectRiot(input: string): 'ok' | 'wrong' | 'taken' {
+  const name = testName(input);
+  if (!name) return 'wrong';
+  if (parse(read()).accounts.some((account) => account.riot === name)) return 'taken';
+  updateAccount({ riot: name });
+  return 'ok';
+}
 
-/** Uloží políčka přihlášky. Změna po odeslání z ní udělá znovu rozepsanou. */
+export const testSignOut = () => write({ ...parse(read()), active: null });
+export const clearTestData = () => write(null);
+
+export function registerFreeAgent(role: Role) {
+  const session = getTestSession();
+  if (session?.riotId && !session.team) updateAccount({ freeAgent: role });
+}
+export const cancelFreeAgent = () => updateAccount({ freeAgent: undefined });
+
+/** Přidá přihlášeného hráče do týmu s tímhle kódem. */
+export function joinTeam(input: string, role: Role): 'ok' | 'code' | 'role' {
+  const session = getTestSession();
+  const { teams } = parse(read());
+  const team = teams.find(({ code }) => code === input.trim().toUpperCase());
+  if (!session?.riotId || session.team || !team) return 'code';
+  if (team.players.some((player) => player.role === role)) return 'role';
+  const { riotId } = session;
+  updateAccount({ freeAgent: undefined }, teams.map((item) => (item === team ? { ...team, players: [...team.players, { role, riotId }] } : item)));
+  return 'ok';
+}
+
+export function leaveTeam() {
+  const session = getTestSession();
+  if (!session?.team || session.captain) return;
+  updateAccount({}, parse(read()).teams.map((team) => ({ ...team, players: team.players.filter(({ riotId }) => riotId !== session.riotId) })));
+}
+
+/** Doplní volné základní role vymyšlenými hráči, ať jde vidět plný tým. */
+export function fillTeam() {
+  const session = getTestSession();
+  if (!session?.captain) return;
+  updateAccount({}, parse(read()).teams.map((team) => {
+    if (team.code !== session.team!.code) return team;
+    const free = MAIN_ROLES.filter((role) => !team.players.some((player) => player.role === role));
+    return { ...team, players: [...team.players, ...free.map((role) => ({ role, riotId: `Test ${role}#TEST` }))] };
+  }));
+}
+
+/** Uloží políčka přihlášky. */
 export function saveDraft(fields: Draft) {
   const session = getTestSession();
-  if (session) write({ draft: { ...session.draft, ...fields }, submitted: false });
+  if (session) updateAccount({ draft: { ...session.draft, ...fields } });
 }
 
-export const REQUIRED_FIELDS = ['team-name', 'team-tag', 'team-server', ...['top', 'jungle', 'mid', 'bot', 'support'].map((role) => `riot-id-${role}`)];
+// Bez znaků, které se pletou: 0 a O, 1 a I.
+const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newCode(teams: TestTeam[]): string {
+  const code = `TEST-${[...crypto.getRandomValues(new Uint8Array(5))].map((byte) => LETTERS[byte % LETTERS.length]).join('')}`;
+  return teams.some((team) => team.code === code) ? newCode(teams) : code;
+}
 
-/** Vrátí false, když v přihlášce chybí tým nebo některý z pěti hráčů. */
-export function submitDraft(): boolean {
+export type SubmitResult = 'complete' | 'incomplete' | 'riot' | 'member' | 'role';
+
+/** Založí tým a jeho kód. Kapitánovi, který už tým má, ho jen upraví a kód nechá stejný. */
+export function submitDraft(): SubmitResult {
   const session = getTestSession();
-  if (!session || REQUIRED_FIELDS.some((id) => !session.draft[id])) return false;
-  write({ ...session, submitted: true });
-  return true;
+  if (!session?.riotId) return 'riot';
+  const { draft, riotId, team } = session;
+  const name = String(draft['team-name'] || '').trim();
+  const tag = String(draft['team-tag'] || '').trim();
+  const role = TEAM_ROLES.find((item) => item === draft['captain-role']);
+  if (!name || !tag || !role) return 'incomplete';
+  if (team && !session.captain) return 'member';
+  const server: Server = draft['team-server'] === 'EUW' ? 'EUW' : 'EUNE';
+  const { teams } = parse(read());
+  const mates = team?.players.filter((player) => player.riotId !== riotId) ?? [];
+  if (mates.some((player) => player.role === role)) return 'role';
+  const next: TestTeam = { code: team?.code ?? newCode(teams), name, tag, server, captain: riotId, players: [{ role, riotId }, ...mates] };
+  updateAccount({ freeAgent: undefined }, team ? teams.map((item) => (item.code === team.code ? next : item)) : [...teams, next]);
+  return 'complete';
 }
 
 /** Vyplní políčko tak, aby o tom věděl i React. */

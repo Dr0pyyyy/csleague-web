@@ -11,7 +11,7 @@ export function Main({ children, className = '' }: { children: ReactNode; classN
   );
 }
 
-export function PageTitle({ title, lead, leadId }: { title: string; lead: string; leadId?: string }) {
+export function PageTitle({ title, lead, leadId }: { title: string; lead: ReactNode; leadId?: string }) {
   return (
     <div>
       <h1 className="h1">{title}</h1>

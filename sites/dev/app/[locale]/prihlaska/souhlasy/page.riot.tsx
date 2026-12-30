@@ -1,8 +1,9 @@
-import { getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { CheckField } from '@/components/form/field';
 import { FlowForm } from '@/components/form/flow-form';
 import { RegistrationShell } from '@/components/form/registration-shell';
+import { InviteCode } from '@/components/riot-preview/test-registration';
 import { previewMetadata } from '@/components/riot-preview/preview-screen';
 import { localePath } from '@/i18n/paths';
 import { SCREENS } from '@/lib/riot-preview/screens';
@@ -19,6 +20,13 @@ export default async function RegistrationConsentsPage(props: PageProps) {
   const locale = await pageLocale(props);
   const t = await getTranslations('registrationPage');
   const player = localePath(SCREENS.confirm, locale);
+  const login = (await getMessages()).loginDialog;
+  const problem = (key: 'testIncomplete' | 'testNeedsRiot' | 'testMember' | 'testRoleTaken', restart = false) => (
+    <div data-problem className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
+      <p className="leading-[26px] text-iv">{t(key)}</p>
+      {restart && <Link href={localePath('/prihlaska', locale)} className="btn btn-ghost mt-4">{t('testToStart')}</Link>}
+    </div>
+  );
   return (
     <RegistrationShell step={3}>
       <FlowForm
@@ -28,15 +36,13 @@ export default async function RegistrationConsentsPage(props: PageProps) {
           complete: (
             <div data-submitted className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
               <p className="leading-[26px] text-iv">{t('testSubmitted')}</p>
-              <Link href={player} className="btn btn-ghost mt-4">{t('toPlayer')}</Link>
+              <InviteCode texts={login} />
             </div>
           ),
-          incomplete: (
-            <div data-incomplete className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
-              <p className="leading-[26px] text-iv">{t('testIncomplete')}</p>
-              <Link href={localePath('/prihlaska', locale)} className="btn btn-ghost mt-4">{t('testToStart')}</Link>
-            </div>
-          ),
+          incomplete: problem('testIncomplete', true),
+          riot: problem('testNeedsRiot'),
+          member: problem('testMember'),
+          role: problem('testRoleTaken', true),
         }}
         done={
           <div data-submitted className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
