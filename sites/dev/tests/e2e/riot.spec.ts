@@ -263,10 +263,8 @@ for (const locale of LOCALES) {
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     await page.getByRole('button', { name: t.signup }).click();
     const signup = page.getByRole('dialog', { name: t.signup });
-    for (const name of [t.riot, t.discord]) {
-      await signup.getByRole('button', { name }).click();
-      await expect(signup.getByRole('status')).toHaveText(t.noAction);
-    }
+    await signup.getByRole('button', { name: t.discord }).click();
+    await expect(signup.getByRole('status')).toHaveText(t.noAction);
     await signup.getByRole('button', { name: t.login, exact: true }).click();
     await expect(dialog.getByRole('status')).toHaveText('');
     await dialog.getByLabel(t.email).fill('hrac@example.com');
@@ -276,6 +274,87 @@ for (const locale of LOCALES) {
     await expect(dialog).toBeHidden();
     await expect(open).toBeFocused();
     expect(sent).toEqual([]);
+  });
+}
+
+for (const locale of LOCALES) {
+  test(`zkušební účet ${locale}: TEST přihlásí, tým jde přihlásit a odhlášení vše smaže`, async ({ page }, info) => {
+    const t = texts[locale].loginDialog;
+    const r = texts[locale].registrationPage;
+    const sent: string[] = [];
+    page.on('request', (request) => (request.method() !== 'GET' || /Zku%C5%A1ka|Zkuška/.test(request.url())) && sent.push(request.url()));
+    const open = async (name: string) => {
+      if (phone(info.project.name)) await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      await page.getByRole('button', { name, exact: true }).click();
+    };
+    const riotId = (role: string) => page.locator(`#riot-id-${role}`);
+
+    // Přihlášení rovnou na stránce přihlášky: ukázkový tým zmizí.
+    await page.goto(url(SCREENS.registration1, locale), { waitUntil: 'networkidle' });
+    await expect(page.getByLabel(r.name)).not.toHaveValue('');
+    await open(t.open);
+    const dialog = page.getByRole('dialog', { name: t.login });
+    await dialog.getByRole('button', { name: t.riot }).click();
+    await dialog.getByLabel(t.testLabel).fill('nekdo');
+    await dialog.getByRole('button', { name: t.testButton }).click();
+    await expect(dialog.getByRole('alert')).toHaveText(t.testWrong);
+    await dialog.getByLabel(t.testLabel).fill(' test ');
+    await page.keyboard.press('Enter');
+    const account = page.getByRole('dialog', { name: t.account });
+    await expect(account).toContainText('TEST#TEST');
+    await expect(account).toContainText(t.noTeam);
+    await expect(account.getByRole('link', { name: t.register })).toBeFocused();
+    const { violations } = await new AxeBuilder({ page }).include('.login-dialog[open]').analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+    await account.getByRole('link', { name: t.register }).click();
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(page.getByLabel(r.name)).toHaveValue('');
+
+    await page.getByLabel(r.name).fill('Zkuška');
+    await page.locator('#team-tag').fill('ZK');
+    await page.getByLabel(r.server).selectOption('EUW');
+    await page.getByRole('button', { name: r.save }).click();
+    await expect(page.locator('[data-toast]')).toHaveText(r.testSaved);
+    await page.getByRole('button', { name: r.toRoster }).click();
+    await expect(page).toHaveURL(url(SCREENS.registration2, locale));
+    await expect(riotId('top')).toHaveValue('TEST#TEST');
+    await expect(page.locator('#riot-id-top-status')).toHaveText(r.verified);
+    await expect(riotId('mid')).toHaveValue('');
+    await riotId('mid').fill('Kamarad#TEST');
+    await page.getByRole('button', { name: r.testFill }).click();
+    await expect(riotId('mid')).toHaveValue('Kamarad#TEST');
+    await expect(riotId('support')).toHaveValue(/#TEST$/);
+    await page.getByRole('button', { name: r.toConsents }).click();
+    await expect(page).toHaveURL(url(SCREENS.registration3, locale));
+    await expect(page.getByLabel(r.consentRules)).not.toBeChecked();
+    for (const label of [r.consentRules, r.consentData, r.consentAge]) await page.getByLabel(label).check();
+    await page.getByRole('button', { name: r.submit }).click();
+    await expect(page.locator('[data-submitted]')).toContainText(r.testSubmitted);
+
+    // Obnovení stránky účet ani přihlášku nesmaže a projít kroky beze změny ji nevrátí mezi rozepsané.
+    await page.goto(url(SCREENS.registration1, locale), { waitUntil: 'networkidle' });
+    await expect(page.getByLabel(r.name)).toHaveValue('Zkuška');
+    await expect(page.getByLabel(r.server)).toHaveValue('EUW');
+    await page.getByRole('button', { name: r.toRoster }).click();
+    await expect(riotId('mid')).toHaveValue('Kamarad#TEST');
+    await open(t.accountOpen);
+    await expect(account).toContainText('Zkuška [ZK]');
+    await expect(account).toContainText(t.submitted);
+    await account.getByRole('button', { name: t.signOut }).click();
+    await expect(dialog).toBeVisible();
+    expect(await page.evaluate(() => sessionStorage.length + localStorage.length)).toBe(0);
+    await expect(riotId('mid')).not.toHaveValue('Kamarad#TEST');
+    expect(sent).toEqual([]);
+  });
+
+  test(`zkušební přihláška ${locale}: bez týmu a hráčů nejde odeslat`, async ({ page }) => {
+    const r = texts[locale].registrationPage;
+    await page.addInitScript(() => sessionStorage.setItem('csl:test-session', '{"draft":{},"submitted":false}'));
+    await page.goto(url(SCREENS.registration3, locale), { waitUntil: 'networkidle' });
+    for (const label of [r.consentRules, r.consentData, r.consentAge]) await page.getByLabel(label).check();
+    await page.getByRole('button', { name: r.submit }).click();
+    await expect(page.locator('[data-incomplete]')).toContainText(r.testIncomplete);
+    await expect(page.locator('[data-submitted]')).toHaveCount(0);
   });
 }
 

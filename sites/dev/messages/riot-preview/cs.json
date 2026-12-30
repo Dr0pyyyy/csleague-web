@@ -23,7 +23,7 @@
   "preview": {
     "titleSuffix": "náhled",
     "label": "Náhled",
-    "text": "Náhled s testovacími daty. Nic se neukládá a nepoužívají se žádná data z Riot API.",
+    "text": "Náhled s testovacími daty. Na server se nic neukládá a nepoužívají se žádná data z Riot API.",
     "previous": "Předchozí",
     "next": "Další",
     "noAction": "Tohle je náhled. Tlačítko zatím nic nedělá a nic se neuložilo."
@@ -187,7 +187,12 @@
     "submit": "Odeslat přihlášku",
     "submitHint": "Odesláním se soupiska zamyká k uzávěrce.",
     "submitted": "Tohle je náhled, nic se neodeslalo. Ve skutečné přihlášce teď přijde potvrzení kapitánovi a každému hráči odkaz k potvrzení účasti.",
-    "toPlayer": "Pokračovat na stránku hráče"
+    "toPlayer": "Pokračovat na stránku hráče",
+    "testSaved": "Rozepsaná přihláška je uložená jen v téhle kartě prohlížeče.",
+    "testFill": "Doplnit testovacími hráči",
+    "testSubmitted": "Zkušební přihláška je hotová a najdeš ji nahoře pod tlačítkem TEST. Zůstala jen v tvém prohlížeči, lize se nic neodeslalo. Ve skutečné přihlášce teď přijde potvrzení kapitánovi a každému hráči odkaz k potvrzení účasti.",
+    "testIncomplete": "V přihlášce chybí název týmu, tag nebo některý z pěti hráčů. Doplň je v prvních dvou krocích.",
+    "testToStart": "Zpět na první krok"
   },
   "playerPage": {
     "details": "Tvoje údaje",
@@ -328,9 +333,26 @@
     "or": "nebo",
     "discord": "Pokračovat přes Discord",
     "riot": "Pokračovat přes Riot účet",
-    "riotNote": "Přihlášení přes Riot účet zapneme až po schválení od Riot Games.",
-    "preview": "Náhled. Přihlášení zatím nefunguje a nic se neodesílá.",
+    "riotNote": "Skutečné přihlášení přes Riot účet zapneme až po schválení od Riot Games. Zatím funguje jen zkušební.",
+    "preview": "Náhled. Funguje jen zkušební přihlášení přes Riot účet a nic se neodesílá.",
     "noAction": "Tohle je náhled. Nikdo se nepřihlásil a nic se neodeslalo.",
-    "close": "Zavřít přihlášení"
+    "close": "Zavřít přihlášení",
+    "testLabel": "Zkušební Riot účet",
+    "testHint": "Napiš TEST. Heslo k Riot účtu sem nikdy nepiš.",
+    "testButton": "Přihlásit zkušebně",
+    "testWrong": "Zkušební přihlášení funguje jen se slovem TEST.",
+    "account": "Zkušební účet",
+    "accountOpen": "Zkušební účet TEST",
+    "accountText": "Není to skutečné přihlášení přes Riot. Účet i přihláška týmu jsou jen v téhle kartě prohlížeče a po odhlášení zmizí.",
+    "riotAccount": "Riot účet",
+    "team": "Tým",
+    "noTeam": "Zatím žádný",
+    "state": "Přihláška",
+    "draft": "Rozepsaná",
+    "submitted": "Zkušebně odeslaná",
+    "register": "Přihlásit tým",
+    "resume": "Pokračovat v přihlášce",
+    "review": "Zobrazit přihlášku",
+    "signOut": "Odhlásit se"
   }
 }

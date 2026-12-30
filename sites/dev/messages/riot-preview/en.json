@@ -23,7 +23,7 @@
   "preview": {
     "titleSuffix": "preview",
     "label": "Preview",
-    "text": "Preview with test data. Nothing is saved and no Riot API data is used.",
+    "text": "Preview with test data. Nothing is saved on the server and no Riot API data is used.",
     "previous": "Previous",
     "next": "Next",
     "noAction": "This is a preview. The button does nothing yet and nothing was saved."
@@ -187,7 +187,12 @@
     "submit": "Submit registration",
     "submitHint": "On submission, the roster is locked as of the deadline.",
     "submitted": "This is a preview, nothing was sent. In a real registration, the captain would now get a confirmation and every player a link to confirm their participation.",
-    "toPlayer": "Continue to the player's page"
+    "toPlayer": "Continue to the player's page",
+    "testSaved": "The draft registration is saved only in this browser tab.",
+    "testFill": "Fill in with test players",
+    "testSubmitted": "The test registration is complete and you can find it at the top under the TEST button. It stayed in your browser only, nothing was sent to the league. In a real registration, the captain would now get a confirmation and every player a link to confirm their participation.",
+    "testIncomplete": "The registration is missing the team name, the tag or one of the five players. Fill them in in the first two steps.",
+    "testToStart": "Back to the first step"
   },
   "playerPage": {
     "details": "Your details",
@@ -328,9 +333,26 @@
     "or": "or",
     "discord": "Continue with Discord",
     "riot": "Continue with Riot account",
-    "riotNote": "We will switch on sign-in with a Riot account only after approval by Riot Games.",
-    "preview": "Preview. Login does not work yet and nothing is sent.",
+    "riotNote": "We will switch on real sign-in with a Riot account only after approval by Riot Games. For now only the test sign-in works.",
+    "preview": "Preview. Only the test sign-in with a Riot account works and nothing is sent.",
     "noAction": "This is a preview. Nobody was signed in and nothing was sent.",
-    "close": "Close login"
+    "close": "Close login",
+    "testLabel": "Test Riot account",
+    "testHint": "Type TEST. Never enter your Riot account password here.",
+    "testButton": "Sign in as a test",
+    "testWrong": "The test sign-in only works with the word TEST.",
+    "account": "Test account",
+    "accountOpen": "Test account TEST",
+    "accountText": "This is not a real sign-in through Riot. The account and the team registration exist only in this browser tab and disappear when you sign out.",
+    "riotAccount": "Riot account",
+    "team": "Team",
+    "noTeam": "None yet",
+    "state": "Registration",
+    "draft": "Draft",
+    "submitted": "Submitted as a test",
+    "register": "Register a team",
+    "resume": "Continue registration",
+    "review": "View registration",
+    "signOut": "Sign out"
   }
 }

@@ -4,6 +4,7 @@ import { TextField } from '@/components/form/field';
 import { FlowForm } from '@/components/form/flow-form';
 import { RegistrationShell } from '@/components/form/registration-shell';
 import { RiotIdField } from '@/components/form/riot-id-field';
+import { FillTestPlayers } from '@/components/riot-preview/test-registration';
 import { previewMetadata } from '@/components/riot-preview/preview-screen';
 import { localePath } from '@/i18n/paths';
 import { pageLocale, type PageProps } from '@/lib/page-props';
@@ -28,9 +29,12 @@ export default async function RegistrationRosterPage(props: PageProps) {
     { role: 'sub2' as const, riotId: '', status: undefined, required: false },
   ];
   const required = t('required');
+  // Zkušební účet začíná s prázdnou soupiskou a sám sebou na prvním místě.
+  const empty = Object.fromEntries(players.map(({ role }) => [`riot-id-${role}`, role === 'top' ? 'TEST#TEST' : '']));
+  const testPlayers = Object.fromEntries(roster.map(({ role, riotId }) => [`riot-id-${role}`, riotId]));
   return (
     <RegistrationShell step={2}>
-      <FlowForm next={localePath('/prihlaska/souhlasy', locale)}>
+      <FlowForm next={localePath('/prihlaska/souhlasy', locale)} draft={empty}>
         <h2 className="h2">{t('captain')}</h2>
         <div className="mt-4 grid gap-5 md:grid-cols-3">
           <TextField id="captain-name" label={t('fullName')} requiredLabel={required} required autoComplete="off" defaultValue={captain.name[locale]} />
@@ -63,6 +67,7 @@ export default async function RegistrationRosterPage(props: PageProps) {
             </li>
           ))}
         </ul>
+        <FillTestPlayers players={testPlayers}>{t('testFill')}</FillTestPlayers>
         <p className="mt-4 max-w-[700px] text-[14px] leading-[21px] text-dm">{t('rosterNote')}</p>
         <div className="mt-12 flex flex-wrap items-center gap-5">
           <Link href={localePath('/prihlaska', locale)} className="btn btn-ghost h-[52px] text-[17px]">{t('back')}</Link>

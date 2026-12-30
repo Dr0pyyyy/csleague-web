@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { TEST_RIOT_ID, useTestSession } from '@/lib/riot-preview/test-session';
 
 /** Riot ID hráče se stavem ověření. Upravené ID už ověřené není, dokud ho neověří server. */
 export function RiotIdField({
@@ -14,7 +15,9 @@ export function RiotIdField({
   labels: { verified: string; pending: string };
 }) {
   const [value, setValue] = useState(defaultValue);
-  const current = !value ? undefined : value === defaultValue ? status : 'pending';
+  const session = useTestSession();
+  // Účet, kterým se hráč zkušebně přihlásil, už ověřovat nepotřebuje.
+  const current = !value ? undefined : session && value === TEST_RIOT_ID ? 'verified' : value === defaultValue ? status : 'pending';
   return (
     <>
       <input

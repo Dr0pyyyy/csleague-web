@@ -23,6 +23,21 @@ export default async function RegistrationConsentsPage(props: PageProps) {
     <RegistrationShell step={3}>
       <FlowForm
         next={player}
+        draft={{ 'consent-rules': false, 'consent-data': false, 'consent-age': false }}
+        testDone={{
+          complete: (
+            <div data-submitted className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
+              <p className="leading-[26px] text-iv">{t('testSubmitted')}</p>
+              <Link href={player} className="btn btn-ghost mt-4">{t('toPlayer')}</Link>
+            </div>
+          ),
+          incomplete: (
+            <div data-incomplete className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
+              <p className="leading-[26px] text-iv">{t('testIncomplete')}</p>
+              <Link href={localePath('/prihlaska', locale)} className="btn btn-ghost mt-4">{t('testToStart')}</Link>
+            </div>
+          ),
+        }}
         done={
           <div data-submitted className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
             <p className="leading-[26px] text-iv">{t('submitted')}</p>

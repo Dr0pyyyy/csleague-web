@@ -41,7 +41,7 @@ export async function Header({ locale }: { locale: Locale }) {
           <ul className={`flex font-cond text-[14px] leading-6 font-semibold tracking-[.06em] uppercase ${isRiot ? 'gap-4.5 xl:gap-7' : 'gap-5 wide:gap-8'}`}>{links}</ul>
         </nav>
         <div className={`site-header-end hidden items-center nav:flex ${isRiot ? 'gap-3 wide:gap-6' : 'gap-5 wide:gap-7'}`}>
-          {Login && login && <Login texts={login} compact />}
+          {Login && login && <Login texts={login} locale={locale} compact />}
           <LanguageSwitch locale={locale} label={t('language')} divider className="font-cond text-[14px] font-bold tracking-[.06em]" />
           {!isRiot && (
             <Link href={register} className="btn btn-primary">
@@ -57,7 +57,7 @@ export async function Header({ locale }: { locale: Locale }) {
             </Link>
           )}
           <div className="mt-6 flex items-center gap-6">
-            {Login && login && <Login texts={login} />}
+            {Login && login && <Login texts={login} locale={locale} />}
             <LanguageSwitch locale={locale} label={t('language')} divider className="font-cond text-[17px] font-bold tracking-[.06em]" />
           </div>
         </MobileMenu>
