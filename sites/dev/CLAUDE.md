@@ -2,7 +2,7 @@
 
 Nový plný web CSL, veřejná verze i verze pro Riot z jednoho kódu: Next.js 15 (App Router), TypeScript, Tailwind CSS 4, next-intl. Vzniká po fázích, hotová je fáze 1 (kostra, texty, právní stránky). Pravidlo „čisté HTML bez frameworku“ tady neplatí.
 
-- Kde co běží: riot.csleague.cz je sestavený odsud s `SITE_VARIANT=riot`. Na dev.csleague.cz je zatím stará zástupná stránka, která už v téhle složce není. Push ani merge nic nepublikuje, nasazuje jen Adam, takže na webu může být starší verze než v repu.
+- Kde co běží: dev.csleague.cz je veřejná verze odsud a **nasazuje se sama po pushi do `main`**, když projdou testy, viz `README.md`, „Nasazení na dev“. riot.csleague.cz je sestavený odsud s `SITE_VARIANT=riot`, nasazuje ho jen Adam, takže na něm může být starší verze než v repu.
 - Verze pro Riot patří sem, ne do `sites/riot`; to je jen starý placeholder. Změny csleague.cz (`sites/main`) sem nepatří. Něco odsud přesunout jinam smíš jen na pokyn Adama nebo Ondřeje.
 - „Dev“ neznamená soukromé. Kód je veřejný na GitHubu, takže sem nepatří tajné údaje, osobní data ani neoznámené věci.
 - Na nasazené vývojové verzi musí být pruh „Vývojová verze“ (`SITE_DEV_BAR=1`) a noindex. Noindex vypne jen `SITE_ENV=production`. V `robots.txt` web nezakazuj, vyhledávač by pak noindex nepřečetl.

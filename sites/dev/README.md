@@ -6,10 +6,37 @@ Z jednoho kódu jsou dvě verze:
 
 | Verze | Lokálně | Kde běží |
 |---|---|---|
-| veřejná | http://localhost:4330 | zatím nikde; na dev.csleague.cz je stará zástupná stránka |
+| veřejná | http://localhost:4330 | dev.csleague.cz, nasazuje se sama z `main` |
 | pro Riot (`SITE_VARIANT=riot`) | http://localhost:4331 | riot.csleague.cz, starší build bez stránek hráče (`/potvrzeni/test` a `/souhlas/test`) |
 
-Push ani merge nic nepublikuje, nasazuje jen Adam.
+riot.csleague.cz nasazuje jen Adam, z `main` se tam nic samo nedostane.
+
+## Nasazení na dev
+
+Push do `main`, který mění něco v `sites/dev`, se na https://dev.csleague.cz dostane sám. Přístup na server k tomu nepotřebuješ.
+
+1. GitHub spustí lint, typy, testy, build obou verzí a Playwright. Nasazení popisuje `.github/workflows/dev.yml`.
+2. Když všechno projde, uloží obraz s veřejnou verzí. Když něco neprojde, na dev zůstane předchozí verze.
+3. Server se každé 2 minuty podívá po nové verzi, spustí ji a zkontroluje. Když nenaběhne, vrátí se k předchozí.
+
+Od pushe to trvá asi 5 až 7 minut. U pull requestu běží jen testy, nic se nenasazuje.
+
+- **Co na dev běží:** https://dev.csleague.cz/version.txt ukáže commit a odkaz na něj.
+- **Kde vidět chybu:** záložka [Actions](https://github.com/Dr0pyyyy/csleague-web/actions/workflows/dev.yml), u commitu křížek. Klikni na neúspěšný krok.
+- **Všechno je zelené, ale po 10 minutách je ve `version.txt` pořád starý commit:** nová verze na serveru nenaběhla, nebo ji server nestáhl. Zkus kontejner u sebe (níže), potom napiš Adamovi. Commit, který mění jen soubory mimo `sites/dev`, se nenasazuje a ve `version.txt` být nemá.
+- **Spustit znovu ručně:** Actions, „dev“, Run workflow, větev `main`. Starší commit novější verzi nepřepíše. Vrátit změnu zpátky jde přes `git revert` a push.
+
+Kontejner na dev je schválně omezený: běží bez roota, soubory jen pro čtení (kromě `/tmp`), 384 MB paměti, **bez přístupu na internet** a k ostatním službám na serveru. `/version.txt` a úvodní stránky v obou jazycích musí fungovat, server podle nich pozná, že verze běží.
+
+O tohle požádej Adama: heslo na dev, tajné hodnoty pro dev (databáze, Discord, vývojový klíč k Riot API; názvy jsou v `.env.example`), přístup kontejneru na internet nebo k databázi, vyšší limity, vrácení staršího obrazu a pozastavení nasazování.
+
+Stejný obraz u sebe:
+
+```bash
+docker build --build-arg SITE_VARIANT=public --build-arg SITE_URL=https://dev.csleague.cz \
+  --build-arg SITE_DEV_BAR=1 --build-arg APP_COMMIT=$(git rev-parse HEAD) -t csleague-dev .
+docker run --rm --read-only --tmpfs /tmp --tmpfs /app/.next/cache:uid=1000,gid=1000 -p 127.0.0.1:4350:3000 csleague-dev
+```
 
 ## Spuštění
 
@@ -87,7 +114,7 @@ Testy verze pro Riot jdou pustit i proti běžící adrese, třeba kontejneru: `
 
 ## Nastavení
 
-Proměnné jsou popsané v [.env.example](.env.example). Bez nich je web s `noindex` a bez pruhu „Vývojová verze“. Na nasazeném dev.csleague.cz musí být `SITE_DEV_BAR=1` a `SITE_URL=https://dev.csleague.cz`. `SITE_ENV=production` patří jen na ostrý web. Verze pro Riot má noindex vždy a výchozí adresu `https://riot.csleague.cz`. Všechny `SITE_*` se čtou při buildu, `RIOT_VERIFICATION_TXT` za běhu.
+Proměnné jsou popsané v [.env.example](.env.example). Bez nich je web s `noindex` a bez pruhu „Vývojová verze“. Na nasazeném dev.csleague.cz musí být `SITE_DEV_BAR=1` a `SITE_URL=https://dev.csleague.cz`. `SITE_ENV=production` patří jen na ostrý web. Verze pro Riot má noindex vždy a výchozí adresu `https://riot.csleague.cz`. Všechny `SITE_*` se čtou při buildu, `RIOT_VERIFICATION_TXT` a `APP_COMMIT` za běhu.
 
 Na vlastním serveru stačí `npm ci`, `npm run build` a `npm start` za reverzní proxy. `-H localhost` ve skriptech neměň na `127.0.0.1`: Next.js 15 by přesměrovával dokola.
 
