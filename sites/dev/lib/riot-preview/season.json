@@ -1,22 +1,38 @@
 {
   "test": true,
-  "updated": "2027-02-19T18:45:00+01:00",
+  "updated": "2027-02-27T18:45:00+01:00",
   "teams": [
     {
       "slug": "nexus-ninjas",
       "name": "Nexus Ninjas",
       "tag": "NN",
       "server": "EUNE",
-      "group": "A",
       "registeredAt": "2027-02-03T12:00:00+01:00",
       "hasLogo": true,
       "players": [
-        { "role": "top", "gameName": "Kamenolom" },
-        { "role": "jungle", "gameName": "Jungle Diff" },
-        { "role": "mid", "gameName": "Vltavin" },
-        { "role": "bot", "gameName": "Rybar z Brna" },
-        { "role": "support", "gameName": "Wardovac" },
-        { "role": "sub1" }
+        {
+          "role": "top",
+          "gameName": "Kamenolom"
+        },
+        {
+          "role": "jungle",
+          "gameName": "Jungle Diff"
+        },
+        {
+          "role": "mid",
+          "gameName": "Vltavin"
+        },
+        {
+          "role": "bot",
+          "gameName": "Rybar z Brna"
+        },
+        {
+          "role": "support",
+          "gameName": "Wardovac"
+        },
+        {
+          "role": "sub1"
+        }
       ]
     },
     {
@@ -24,14 +40,23 @@
       "name": "Brno Blitz",
       "tag": "BB",
       "server": "EUNE",
-      "group": "A",
       "registeredAt": "2027-02-04T12:00:00+01:00",
       "players": [
-        { "role": "top" },
-        { "role": "jungle" },
-        { "role": "mid" },
-        { "role": "bot" },
-        { "role": "support" }
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
       ]
     },
     {
@@ -39,16 +64,29 @@
       "name": "Tatra Titans",
       "tag": "TT",
       "server": "EUNE",
-      "group": "A",
       "registeredAt": "2027-02-02T12:00:00+01:00",
       "players": [
-        { "role": "top" },
-        { "role": "jungle" },
-        { "role": "mid" },
-        { "role": "bot" },
-        { "role": "support" },
-        { "role": "sub1" },
-        { "role": "sub2" }
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        },
+        {
+          "role": "sub1"
+        },
+        {
+          "role": "sub2"
+        }
       ]
     },
     {
@@ -56,14 +94,23 @@
       "name": "Mid or Feed",
       "tag": "MF",
       "server": "EUNE",
-      "group": "A",
       "registeredAt": "2027-02-05T12:00:00+01:00",
       "players": [
-        { "role": "top" },
-        { "role": "jungle" },
-        { "role": "mid" },
-        { "role": "bot" },
-        { "role": "support" }
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
       ]
     },
     {
@@ -71,14 +118,23 @@
       "name": "Flash do kamene",
       "tag": "FK",
       "server": "EUNE",
-      "group": "B",
       "registeredAt": "2027-02-01T12:00:00+01:00",
       "players": [
-        { "role": "top" },
-        { "role": "jungle" },
-        { "role": "mid" },
-        { "role": "bot" },
-        { "role": "support" }
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
       ]
     },
     {
@@ -86,14 +142,23 @@
       "name": "Vltava Vipers",
       "tag": "VV",
       "server": "EUNE",
-      "group": "B",
       "registeredAt": "2027-02-06T12:00:00+01:00",
       "players": [
-        { "role": "top" },
-        { "role": "jungle" },
-        { "role": "mid" },
-        { "role": "bot" },
-        { "role": "support" }
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
       ]
     },
     {
@@ -101,14 +166,23 @@
       "name": "Dunaj Drakes",
       "tag": "DD",
       "server": "EUNE",
-      "group": "B",
       "registeredAt": "2027-02-03T12:00:00+01:00",
       "players": [
-        { "role": "top" },
-        { "role": "jungle" },
-        { "role": "mid" },
-        { "role": "bot" },
-        { "role": "support" }
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
       ]
     },
     {
@@ -116,201 +190,3592 @@
       "name": "Baron Bandits",
       "tag": "BA",
       "server": "EUNE",
-      "group": "B",
       "registeredAt": "2027-02-07T12:00:00+01:00",
       "players": [
-        { "role": "top" },
-        { "role": "jungle" },
-        { "role": "mid" },
-        { "role": "bot" },
-        { "role": "support" }
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
+      ]
+    },
+    {
+      "slug": "praha-phantoms",
+      "name": "Praha Phantoms",
+      "tag": "PP",
+      "server": "EUNE",
+      "registeredAt": "2027-02-04T12:00:00+01:00",
+      "players": [
+        {
+          "role": "top",
+          "gameName": "Orlojnik"
+        },
+        {
+          "role": "jungle",
+          "gameName": "Petrinek"
+        },
+        {
+          "role": "mid",
+          "gameName": "Tramvaj 22"
+        },
+        {
+          "role": "bot",
+          "gameName": "Nusle Carry"
+        },
+        {
+          "role": "support",
+          "gameName": "Podoli"
+        }
+      ]
+    },
+    {
+      "slug": "kosice-krakens",
+      "name": "Kosice Krakens",
+      "tag": "KK",
+      "server": "EUNE",
+      "registeredAt": "2027-02-05T12:00:00+01:00",
+      "players": [
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
+      ]
+    },
+    {
+      "slug": "ostrava-owls",
+      "name": "Ostrava Owls",
+      "tag": "OO",
+      "server": "EUNE",
+      "registeredAt": "2027-02-06T12:00:00+01:00",
+      "players": [
+        {
+          "role": "top",
+          "gameName": "Vysoka pec"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid",
+          "gameName": "Haldamash"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
+      ]
+    },
+    {
+      "slug": "zilina-zephyrs",
+      "name": "Zilina Zephyrs",
+      "tag": "ZZ",
+      "server": "EUNE",
+      "registeredAt": "2027-02-07T12:00:00+01:00",
+      "players": [
+        {
+          "role": "top"
+        },
+        {
+          "role": "jungle"
+        },
+        {
+          "role": "mid"
+        },
+        {
+          "role": "bot"
+        },
+        {
+          "role": "support"
+        }
       ]
     }
   ],
   "matches": [
     {
-      "id": "nn-mf",
-      "phase": "groupA",
+      "id": "oo-pp",
+      "phase": "swiss",
+      "round": 1,
+      "scheduledAt": "2027-02-17T17:00:00+01:00",
+      "teamA": "ostrava-owls",
+      "teamB": "praha-phantoms",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 1811,
+      "games": [
+        {
+          "durationSec": 1811,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Aatrox",
+                "k": 3,
+                "d": 7,
+                "a": 4,
+                "gold": 10700
+              },
+              {
+                "champion": "Maokai",
+                "k": 1,
+                "d": 4,
+                "a": 6,
+                "gold": 9900
+              },
+              {
+                "champion": "Taliyah",
+                "k": 3,
+                "d": 2,
+                "a": 3,
+                "gold": 11100
+              },
+              {
+                "champion": "Caitlyn",
+                "k": 2,
+                "d": 1,
+                "a": 4,
+                "gold": 12500
+              },
+              {
+                "champion": "Nautilus",
+                "k": 1,
+                "d": 3,
+                "a": 6,
+                "gold": 7100
+              }
+            ],
+            "b": [
+              {
+                "champion": "Ornn",
+                "k": 3,
+                "d": 1,
+                "a": 8,
+                "gold": 12600
+              },
+              {
+                "champion": "Sejuani",
+                "k": 2,
+                "d": 0,
+                "a": 10,
+                "gold": 11100
+              },
+              {
+                "champion": "Azir",
+                "k": 4,
+                "d": 4,
+                "a": 7,
+                "gold": 12200
+              },
+              {
+                "champion": "Varus",
+                "k": 7,
+                "d": 3,
+                "a": 4,
+                "gold": 13800
+              },
+              {
+                "champion": "Rakan",
+                "k": 1,
+                "d": 2,
+                "a": 9,
+                "gold": 7600
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nn-vv",
+      "phase": "swiss",
+      "round": 1,
       "scheduledAt": "2027-02-17T18:00:00+01:00",
       "teamA": "nexus-ninjas",
+      "teamB": "vltava-vipers",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 2266,
+      "games": [
+        {
+          "durationSec": 2266,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Renekton",
+                "k": 3,
+                "d": 1,
+                "a": 9,
+                "gold": 15600
+              },
+              {
+                "champion": "Nocturne",
+                "k": 5,
+                "d": 0,
+                "a": 11,
+                "gold": 14800
+              },
+              {
+                "champion": "Orianna",
+                "k": 6,
+                "d": 1,
+                "a": 5,
+                "gold": 16000
+              },
+              {
+                "champion": "Jhin",
+                "k": 4,
+                "d": 3,
+                "a": 5,
+                "gold": 17600
+              },
+              {
+                "champion": "Neeko",
+                "k": 1,
+                "d": 1,
+                "a": 10,
+                "gold": 9400
+              }
+            ],
+            "b": [
+              {
+                "champion": "K'Sante",
+                "k": 4,
+                "d": 6,
+                "a": 1,
+                "gold": 12800
+              },
+              {
+                "champion": "Wukong",
+                "k": 2,
+                "d": 6,
+                "a": 3,
+                "gold": 12400
+              },
+              {
+                "champion": "Ahri",
+                "k": 0,
+                "d": 2,
+                "a": 2,
+                "gold": 13800
+              },
+              {
+                "champion": "Corki",
+                "k": 0,
+                "d": 1,
+                "a": 2,
+                "gold": 15000
+              },
+              {
+                "champion": "Leona",
+                "k": 0,
+                "d": 4,
+                "a": 5,
+                "gold": 9100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ba-dd",
+      "phase": "swiss",
+      "round": 1,
+      "scheduledAt": "2027-02-17T19:00:00+01:00",
+      "teamA": "baron-bandits",
+      "teamB": "dunaj-drakes",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 2192,
+      "games": [
+        {
+          "durationSec": 2192,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Jax",
+                "k": 2,
+                "d": 3,
+                "a": 9,
+                "gold": 14500
+              },
+              {
+                "champion": "Viego",
+                "k": 6,
+                "d": 0,
+                "a": 8,
+                "gold": 14500
+              },
+              {
+                "champion": "Hwei",
+                "k": 3,
+                "d": 1,
+                "a": 6,
+                "gold": 15900
+              },
+              {
+                "champion": "Caitlyn",
+                "k": 5,
+                "d": 3,
+                "a": 8,
+                "gold": 16700
+              },
+              {
+                "champion": "Alistar",
+                "k": 3,
+                "d": 5,
+                "a": 11,
+                "gold": 10400
+              }
+            ],
+            "b": [
+              {
+                "champion": "Gnar",
+                "k": 4,
+                "d": 4,
+                "a": 3,
+                "gold": 13200
+              },
+              {
+                "champion": "Lee Sin",
+                "k": 1,
+                "d": 6,
+                "a": 9,
+                "gold": 11800
+              },
+              {
+                "champion": "Sylas",
+                "k": 1,
+                "d": 3,
+                "a": 6,
+                "gold": 13400
+              },
+              {
+                "champion": "Xayah",
+                "k": 5,
+                "d": 1,
+                "a": 3,
+                "gold": 15100
+              },
+              {
+                "champion": "Poppy",
+                "k": 1,
+                "d": 5,
+                "a": 6,
+                "gold": 8500
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-zz",
+      "phase": "swiss",
+      "round": 1,
+      "scheduledAt": "2027-02-17T20:00:00+01:00",
+      "teamA": "brno-blitz",
+      "teamB": "zilina-zephyrs",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 1667,
+      "games": [
+        {
+          "durationSec": 1667,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Gnar",
+                "k": 5,
+                "d": 1,
+                "a": 8,
+                "gold": 11300
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 5,
+                "d": 0,
+                "a": 12,
+                "gold": 10900
+              },
+              {
+                "champion": "Sylas",
+                "k": 7,
+                "d": 1,
+                "a": 7,
+                "gold": 11900
+              },
+              {
+                "champion": "Caitlyn",
+                "k": 6,
+                "d": 0,
+                "a": 7,
+                "gold": 12600
+              },
+              {
+                "champion": "Braum",
+                "k": 1,
+                "d": 2,
+                "a": 18,
+                "gold": 7700
+              }
+            ],
+            "b": [
+              {
+                "champion": "Kennen",
+                "k": 1,
+                "d": 4,
+                "a": 2,
+                "gold": 9200
+              },
+              {
+                "champion": "Wukong",
+                "k": 1,
+                "d": 8,
+                "a": 2,
+                "gold": 9500
+              },
+              {
+                "champion": "Orianna",
+                "k": 1,
+                "d": 4,
+                "a": 1,
+                "gold": 10500
+              },
+              {
+                "champion": "Jinx",
+                "k": 1,
+                "d": 4,
+                "a": 2,
+                "gold": 11600
+              },
+              {
+                "champion": "Neeko",
+                "k": 0,
+                "d": 4,
+                "a": 3,
+                "gold": 6700
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-kk",
+      "phase": "swiss",
+      "round": 1,
+      "scheduledAt": "2027-02-17T21:00:00+01:00",
+      "teamA": "mid-or-feed",
+      "teamB": "kosice-krakens",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 1895,
+      "games": [
+        {
+          "durationSec": 1895,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Camille",
+                "k": 5,
+                "d": 5,
+                "a": 6,
+                "gold": 13000
+              },
+              {
+                "champion": "Viego",
+                "k": 3,
+                "d": 5,
+                "a": 8,
+                "gold": 11800
+              },
+              {
+                "champion": "Viktor",
+                "k": 3,
+                "d": 1,
+                "a": 8,
+                "gold": 12700
+              },
+              {
+                "champion": "Ezreal",
+                "k": 6,
+                "d": 1,
+                "a": 6,
+                "gold": 14700
+              },
+              {
+                "champion": "Rakan",
+                "k": 0,
+                "d": 0,
+                "a": 12,
+                "gold": 8500
+              }
+            ],
+            "b": [
+              {
+                "champion": "Ambessa",
+                "k": 2,
+                "d": 4,
+                "a": 5,
+                "gold": 10800
+              },
+              {
+                "champion": "Sejuani",
+                "k": 2,
+                "d": 5,
+                "a": 8,
+                "gold": 10200
+              },
+              {
+                "champion": "Azir",
+                "k": 3,
+                "d": 2,
+                "a": 4,
+                "gold": 11200
+              },
+              {
+                "champion": "Corki",
+                "k": 4,
+                "d": 2,
+                "a": 3,
+                "gold": 12900
+              },
+              {
+                "champion": "Leona",
+                "k": 1,
+                "d": 4,
+                "a": 8,
+                "gold": 7100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tt-fk",
+      "phase": "swiss",
+      "round": 1,
+      "scheduledAt": "2027-02-17T22:00:00+01:00",
+      "teamA": "tatra-titans",
+      "teamB": "flash-do-kamene",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 1996,
+      "games": [
+        {
+          "durationSec": 1996,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Ornn",
+                "k": 4,
+                "d": 1,
+                "a": 7,
+                "gold": 13700
+              },
+              {
+                "champion": "Sejuani",
+                "k": 1,
+                "d": 0,
+                "a": 22,
+                "gold": 12000
+              },
+              {
+                "champion": "Galio",
+                "k": 7,
+                "d": 0,
+                "a": 9,
+                "gold": 13800
+              },
+              {
+                "champion": "Corki",
+                "k": 14,
+                "d": 2,
+                "a": 4,
+                "gold": 16600
+              },
+              {
+                "champion": "Leona",
+                "k": 1,
+                "d": 1,
+                "a": 16,
+                "gold": 8500
+              }
+            ],
+            "b": [
+              {
+                "champion": "Rumble",
+                "k": 1,
+                "d": 5,
+                "a": 1,
+                "gold": 11200
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 0,
+                "d": 4,
+                "a": 3,
+                "gold": 11000
+              },
+              {
+                "champion": "Azir",
+                "k": 1,
+                "d": 6,
+                "a": 1,
+                "gold": 12200
+              },
+              {
+                "champion": "Jinx",
+                "k": 2,
+                "d": 7,
+                "a": 1,
+                "gold": 14200
+              },
+              {
+                "champion": "Poppy",
+                "k": 0,
+                "d": 5,
+                "a": 3,
+                "gold": 7500
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-pp",
+      "phase": "swiss",
+      "round": 2,
+      "scheduledAt": "2027-02-19T17:00:00+01:00",
+      "teamA": "brno-blitz",
+      "teamB": "praha-phantoms",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 1567,
+      "games": [
+        {
+          "durationSec": 1567,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Rumble",
+                "k": 1,
+                "d": 6,
+                "a": 2,
+                "gold": 9600
+              },
+              {
+                "champion": "Sejuani",
+                "k": 0,
+                "d": 4,
+                "a": 3,
+                "gold": 8300
+              },
+              {
+                "champion": "Akali",
+                "k": 2,
+                "d": 4,
+                "a": 1,
+                "gold": 10300
+              },
+              {
+                "champion": "Corki",
+                "k": 0,
+                "d": 2,
+                "a": 2,
+                "gold": 10200
+              },
+              {
+                "champion": "Alistar",
+                "k": 1,
+                "d": 6,
+                "a": 2,
+                "gold": 6000
+              }
+            ],
+            "b": [
+              {
+                "champion": "Ambessa",
+                "k": 3,
+                "d": 1,
+                "a": 6,
+                "gold": 10500
+              },
+              {
+                "champion": "Maokai",
+                "k": 4,
+                "d": 1,
+                "a": 12,
+                "gold": 9800
+              },
+              {
+                "champion": "Viktor",
+                "k": 4,
+                "d": 0,
+                "a": 9,
+                "gold": 11800
+              },
+              {
+                "champion": "Varus",
+                "k": 9,
+                "d": 1,
+                "a": 5,
+                "gold": 13000
+              },
+              {
+                "champion": "Rakan",
+                "k": 2,
+                "d": 1,
+                "a": 13,
+                "gold": 7100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ba-mf",
+      "phase": "swiss",
+      "round": 2,
+      "scheduledAt": "2027-02-19T18:00:00+01:00",
+      "teamA": "baron-bandits",
       "teamB": "mid-or-feed",
       "format": "Bo1",
       "status": "finished",
       "admin": "Ondřej Martinek",
-      "score": { "a": 1, "b": 0 },
-      "durationSec": 1872,
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 1883,
+      "games": [
+        {
+          "durationSec": 1883,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Gnar",
+                "k": 2,
+                "d": 0,
+                "a": 8,
+                "gold": 11900
+              },
+              {
+                "champion": "Lee Sin",
+                "k": 5,
+                "d": 1,
+                "a": 9,
+                "gold": 11900
+              },
+              {
+                "champion": "Akali",
+                "k": 5,
+                "d": 3,
+                "a": 5,
+                "gold": 13400
+              },
+              {
+                "champion": "Varus",
+                "k": 4,
+                "d": 1,
+                "a": 5,
+                "gold": 15000
+              },
+              {
+                "champion": "Braum",
+                "k": 0,
+                "d": 1,
+                "a": 13,
+                "gold": 7800
+              }
+            ],
+            "b": [
+              {
+                "champion": "Ornn",
+                "k": 1,
+                "d": 3,
+                "a": 2,
+                "gold": 10500
+              },
+              {
+                "champion": "Maokai",
+                "k": 0,
+                "d": 1,
+                "a": 4,
+                "gold": 9500
+              },
+              {
+                "champion": "Hwei",
+                "k": 2,
+                "d": 3,
+                "a": 2,
+                "gold": 12300
+              },
+              {
+                "champion": "Jhin",
+                "k": 2,
+                "d": 1,
+                "a": 2,
+                "gold": 12700
+              },
+              {
+                "champion": "Renata Glasc",
+                "k": 1,
+                "d": 8,
+                "a": 3,
+                "gold": 7600
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tt-nn",
+      "phase": "swiss",
+      "round": 2,
+      "scheduledAt": "2027-02-19T19:00:00+01:00",
+      "teamA": "tatra-titans",
+      "teamB": "nexus-ninjas",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 1581,
+      "games": [
+        {
+          "durationSec": 1581,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Camille",
+                "k": 1,
+                "d": 4,
+                "a": 4,
+                "gold": 8700
+              },
+              {
+                "champion": "Nocturne",
+                "k": 3,
+                "d": 5,
+                "a": 3,
+                "gold": 8500
+              },
+              {
+                "champion": "Syndra",
+                "k": 3,
+                "d": 2,
+                "a": 3,
+                "gold": 9600
+              },
+              {
+                "champion": "Jinx",
+                "k": 1,
+                "d": 4,
+                "a": 3,
+                "gold": 10300
+              },
+              {
+                "champion": "Leona",
+                "k": 0,
+                "d": 1,
+                "a": 7,
+                "gold": 5800
+              }
+            ],
+            "b": [
+              {
+                "champion": "Renekton",
+                "k": 3,
+                "d": 4,
+                "a": 5,
+                "gold": 10900
+              },
+              {
+                "champion": "Xin Zhao",
+                "k": 1,
+                "d": 1,
+                "a": 12,
+                "gold": 10300
+              },
+              {
+                "champion": "Azir",
+                "k": 6,
+                "d": 2,
+                "a": 4,
+                "gold": 11000
+              },
+              {
+                "champion": "Caitlyn",
+                "k": 6,
+                "d": 1,
+                "a": 3,
+                "gold": 11900
+              },
+              {
+                "champion": "Renata Glasc",
+                "k": 0,
+                "d": 0,
+                "a": 11,
+                "gold": 7200
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dd-zz",
+      "phase": "swiss",
+      "round": 2,
+      "scheduledAt": "2027-02-19T20:00:00+01:00",
+      "teamA": "dunaj-drakes",
+      "teamB": "zilina-zephyrs",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 2054,
+      "games": [
+        {
+          "durationSec": 2054,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "K'Sante",
+                "k": 5,
+                "d": 1,
+                "a": 8,
+                "gold": 13800
+              },
+              {
+                "champion": "Xin Zhao",
+                "k": 7,
+                "d": 2,
+                "a": 14,
+                "gold": 13900
+              },
+              {
+                "champion": "Orianna",
+                "k": 3,
+                "d": 1,
+                "a": 9,
+                "gold": 14900
+              },
+              {
+                "champion": "Jhin",
+                "k": 11,
+                "d": 0,
+                "a": 8,
+                "gold": 17200
+              },
+              {
+                "champion": "Braum",
+                "k": 1,
+                "d": 3,
+                "a": 20,
+                "gold": 9100
+              }
+            ],
+            "b": [
+              {
+                "champion": "Jax",
+                "k": 1,
+                "d": 5,
+                "a": 2,
+                "gold": 11600
+              },
+              {
+                "champion": "Nocturne",
+                "k": 3,
+                "d": 7,
+                "a": 2,
+                "gold": 10900
+              },
+              {
+                "champion": "Azir",
+                "k": 1,
+                "d": 4,
+                "a": 3,
+                "gold": 12700
+              },
+              {
+                "champion": "Varus",
+                "k": 2,
+                "d": 6,
+                "a": 2,
+                "gold": 13600
+              },
+              {
+                "champion": "Neeko",
+                "k": 0,
+                "d": 5,
+                "a": 6,
+                "gold": 7900
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-vv",
+      "phase": "swiss",
+      "round": 2,
+      "scheduledAt": "2027-02-19T21:00:00+01:00",
+      "teamA": "ostrava-owls",
+      "teamB": "vltava-vipers",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 1716,
+      "games": [
+        {
+          "durationSec": 1716,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Ambessa",
+                "k": 1,
+                "d": 8,
+                "a": 2,
+                "gold": 9900
+              },
+              {
+                "champion": "Sejuani",
+                "k": 2,
+                "d": 4,
+                "a": 2,
+                "gold": 9600
+              },
+              {
+                "champion": "Akali",
+                "k": 1,
+                "d": 2,
+                "a": 1,
+                "gold": 10600
+              },
+              {
+                "champion": "Jhin",
+                "k": 1,
+                "d": 6,
+                "a": 2,
+                "gold": 11300
+              },
+              {
+                "champion": "Nautilus",
+                "k": 0,
+                "d": 5,
+                "a": 3,
+                "gold": 7000
+              }
+            ],
+            "b": [
+              {
+                "champion": "Aatrox",
+                "k": 8,
+                "d": 1,
+                "a": 6,
+                "gold": 11700
+              },
+              {
+                "champion": "Vi",
+                "k": 0,
+                "d": 1,
+                "a": 14,
+                "gold": 10300
+              },
+              {
+                "champion": "Syndra",
+                "k": 8,
+                "d": 1,
+                "a": 9,
+                "gold": 13100
+              },
+              {
+                "champion": "Xayah",
+                "k": 8,
+                "d": 1,
+                "a": 9,
+                "gold": 13400
+              },
+              {
+                "champion": "Leona",
+                "k": 1,
+                "d": 1,
+                "a": 19,
+                "gold": 7100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kk-fk",
+      "phase": "swiss",
+      "round": 2,
+      "scheduledAt": "2027-02-19T22:00:00+01:00",
+      "teamA": "kosice-krakens",
+      "teamB": "flash-do-kamene",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2414,
+      "games": [
+        {
+          "durationSec": 2414,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Aatrox",
+                "k": 3,
+                "d": 2,
+                "a": 3,
+                "gold": 14800
+              },
+              {
+                "champion": "Sejuani",
+                "k": 2,
+                "d": 6,
+                "a": 5,
+                "gold": 12500
+              },
+              {
+                "champion": "Syndra",
+                "k": 1,
+                "d": 4,
+                "a": 3,
+                "gold": 14500
+              },
+              {
+                "champion": "Sivir",
+                "k": 2,
+                "d": 4,
+                "a": 4,
+                "gold": 16200
+              },
+              {
+                "champion": "Renata Glasc",
+                "k": 1,
+                "d": 6,
+                "a": 6,
+                "gold": 8900
+              }
+            ],
+            "b": [
+              {
+                "champion": "K'Sante",
+                "k": 6,
+                "d": 0,
+                "a": 7,
+                "gold": 16600
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 3,
+                "d": 3,
+                "a": 14,
+                "gold": 14500
+              },
+              {
+                "champion": "Galio",
+                "k": 1,
+                "d": 1,
+                "a": 9,
+                "gold": 16100
+              },
+              {
+                "champion": "Varus",
+                "k": 12,
+                "d": 2,
+                "a": 4,
+                "gold": 19700
+              },
+              {
+                "champion": "Rell",
+                "k": 0,
+                "d": 3,
+                "a": 14,
+                "gold": 10200
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nn-pp",
+      "phase": "swiss",
+      "round": 3,
+      "scheduledAt": "2027-02-21T17:00:00+01:00",
+      "teamA": "nexus-ninjas",
+      "teamB": "praha-phantoms",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 1865,
+      "games": [
+        {
+          "durationSec": 1865,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Ornn",
+                "k": 0,
+                "d": 5,
+                "a": 5,
+                "gold": 10300
+              },
+              {
+                "champion": "Vi",
+                "k": 1,
+                "d": 2,
+                "a": 4,
+                "gold": 10300
+              },
+              {
+                "champion": "Akali",
+                "k": 3,
+                "d": 4,
+                "a": 2,
+                "gold": 11000
+              },
+              {
+                "champion": "Caitlyn",
+                "k": 3,
+                "d": 4,
+                "a": 2,
+                "gold": 12100
+              },
+              {
+                "champion": "Leona",
+                "k": 1,
+                "d": 2,
+                "a": 5,
+                "gold": 7000
+              }
+            ],
+            "b": [
+              {
+                "champion": "Camille",
+                "k": 4,
+                "d": 0,
+                "a": 4,
+                "gold": 12600
+              },
+              {
+                "champion": "Viego",
+                "k": 3,
+                "d": 2,
+                "a": 9,
+                "gold": 11300
+              },
+              {
+                "champion": "Hwei",
+                "k": 4,
+                "d": 2,
+                "a": 4,
+                "gold": 13700
+              },
+              {
+                "champion": "Kai'Sa",
+                "k": 6,
+                "d": 2,
+                "a": 3,
+                "gold": 14700
+              },
+              {
+                "champion": "Neeko",
+                "k": 0,
+                "d": 2,
+                "a": 14,
+                "gold": 7700
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-ba",
+      "phase": "swiss",
+      "round": 3,
+      "scheduledAt": "2027-02-21T18:00:00+01:00",
+      "teamA": "brno-blitz",
+      "teamB": "baron-bandits",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 1684,
+      "games": [
+        {
+          "durationSec": 1684,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Camille",
+                "k": 3,
+                "d": 2,
+                "a": 6,
+                "gold": 10200
+              },
+              {
+                "champion": "Trundle",
+                "k": 3,
+                "d": 7,
+                "a": 8,
+                "gold": 9600
+              },
+              {
+                "champion": "Hwei",
+                "k": 2,
+                "d": 3,
+                "a": 7,
+                "gold": 10400
+              },
+              {
+                "champion": "Kai'Sa",
+                "k": 5,
+                "d": 5,
+                "a": 4,
+                "gold": 12000
+              },
+              {
+                "champion": "Nautilus",
+                "k": 0,
+                "d": 6,
+                "a": 10,
+                "gold": 6400
+              }
+            ],
+            "b": [
+              {
+                "champion": "K'Sante",
+                "k": 8,
+                "d": 5,
+                "a": 8,
+                "gold": 12100
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 3,
+                "d": 0,
+                "a": 13,
+                "gold": 10100
+              },
+              {
+                "champion": "Viktor",
+                "k": 3,
+                "d": 0,
+                "a": 7,
+                "gold": 12200
+              },
+              {
+                "champion": "Ashe",
+                "k": 9,
+                "d": 1,
+                "a": 5,
+                "gold": 13400
+              },
+              {
+                "champion": "Renata Glasc",
+                "k": 0,
+                "d": 7,
+                "a": 16,
+                "gold": 6900
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fk-dd",
+      "phase": "swiss",
+      "round": 3,
+      "scheduledAt": "2027-02-21T19:00:00+01:00",
+      "teamA": "flash-do-kamene",
+      "teamB": "dunaj-drakes",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 1742,
+      "games": [
+        {
+          "durationSec": 1742,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Jax",
+                "k": 4,
+                "d": 0,
+                "a": 9,
+                "gold": 11500
+              },
+              {
+                "champion": "Trundle",
+                "k": 4,
+                "d": 2,
+                "a": 9,
+                "gold": 11300
+              },
+              {
+                "champion": "Akali",
+                "k": 4,
+                "d": 1,
+                "a": 7,
+                "gold": 11800
+              },
+              {
+                "champion": "Sivir",
+                "k": 6,
+                "d": 0,
+                "a": 6,
+                "gold": 13100
+              },
+              {
+                "champion": "Thresh",
+                "k": 1,
+                "d": 1,
+                "a": 14,
+                "gold": 7800
+              }
+            ],
+            "b": [
+              {
+                "champion": "Kennen",
+                "k": 0,
+                "d": 3,
+                "a": 1,
+                "gold": 10400
+              },
+              {
+                "champion": "Maokai",
+                "k": 1,
+                "d": 6,
+                "a": 2,
+                "gold": 9700
+              },
+              {
+                "champion": "Viktor",
+                "k": 1,
+                "d": 3,
+                "a": 1,
+                "gold": 10600
+              },
+              {
+                "champion": "Jinx",
+                "k": 2,
+                "d": 3,
+                "a": 1,
+                "gold": 11800
+              },
+              {
+                "champion": "Nautilus",
+                "k": 0,
+                "d": 4,
+                "a": 2,
+                "gold": 6600
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-vv",
+      "phase": "swiss",
+      "round": 3,
+      "scheduledAt": "2027-02-21T20:00:00+01:00",
+      "teamA": "mid-or-feed",
+      "teamB": "vltava-vipers",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2386,
+      "games": [
+        {
+          "durationSec": 2386,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Camille",
+                "k": 1,
+                "d": 7,
+                "a": 3,
+                "gold": 14400
+              },
+              {
+                "champion": "Xin Zhao",
+                "k": 3,
+                "d": 8,
+                "a": 3,
+                "gold": 13400
+              },
+              {
+                "champion": "Sylas",
+                "k": 0,
+                "d": 3,
+                "a": 4,
+                "gold": 14700
+              },
+              {
+                "champion": "Ezreal",
+                "k": 0,
+                "d": 3,
+                "a": 3,
+                "gold": 15200
+              },
+              {
+                "champion": "Braum",
+                "k": 3,
+                "d": 5,
+                "a": 2,
+                "gold": 9100
+              }
+            ],
+            "b": [
+              {
+                "champion": "Renekton",
+                "k": 4,
+                "d": 2,
+                "a": 9,
+                "gold": 15700
+              },
+              {
+                "champion": "Trundle",
+                "k": 6,
+                "d": 1,
+                "a": 15,
+                "gold": 15100
+              },
+              {
+                "champion": "Ahri",
+                "k": 4,
+                "d": 2,
+                "a": 13,
+                "gold": 16200
+              },
+              {
+                "champion": "Varus",
+                "k": 11,
+                "d": 0,
+                "a": 7,
+                "gold": 20000
+              },
+              {
+                "champion": "Neeko",
+                "k": 1,
+                "d": 2,
+                "a": 19,
+                "gold": 10600
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz-tt",
+      "phase": "swiss",
+      "round": 3,
+      "scheduledAt": "2027-02-21T21:00:00+01:00",
+      "teamA": "zilina-zephyrs",
+      "teamB": "tatra-titans",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2132,
+      "games": [
+        {
+          "durationSec": 2132,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Rumble",
+                "k": 1,
+                "d": 4,
+                "a": 3,
+                "gold": 12800
+              },
+              {
+                "champion": "Nocturne",
+                "k": 1,
+                "d": 1,
+                "a": 5,
+                "gold": 12000
+              },
+              {
+                "champion": "Azir",
+                "k": 2,
+                "d": 0,
+                "a": 2,
+                "gold": 13500
+              },
+              {
+                "champion": "Corki",
+                "k": 0,
+                "d": 4,
+                "a": 4,
+                "gold": 14900
+              },
+              {
+                "champion": "Braum",
+                "k": 4,
+                "d": 6,
+                "a": 3,
+                "gold": 8600
+              }
+            ],
+            "b": [
+              {
+                "champion": "K'Sante",
+                "k": 3,
+                "d": 2,
+                "a": 6,
+                "gold": 14300
+              },
+              {
+                "champion": "Vi",
+                "k": 4,
+                "d": 2,
+                "a": 9,
+                "gold": 12900
+              },
+              {
+                "champion": "Orianna",
+                "k": 3,
+                "d": 2,
+                "a": 5,
+                "gold": 15500
+              },
+              {
+                "champion": "Sivir",
+                "k": 5,
+                "d": 1,
+                "a": 4,
+                "gold": 16300
+              },
+              {
+                "champion": "Leona",
+                "k": 0,
+                "d": 1,
+                "a": 11,
+                "gold": 9400
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-kk",
+      "phase": "swiss",
+      "round": 3,
+      "scheduledAt": "2027-02-21T22:00:00+01:00",
+      "teamA": "ostrava-owls",
+      "teamB": "kosice-krakens",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "forfeit": "a"
+    },
+    {
+      "id": "ba-pp",
+      "phase": "swiss",
+      "round": 4,
+      "scheduledAt": "2027-02-24T17:00:00+01:00",
+      "teamA": "baron-bandits",
+      "teamB": "praha-phantoms",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2184,
+      "games": [
+        {
+          "durationSec": 2184,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Camille",
+                "k": 1,
+                "d": 5,
+                "a": 1,
+                "gold": 12700
+              },
+              {
+                "champion": "Lee Sin",
+                "k": 0,
+                "d": 4,
+                "a": 4,
+                "gold": 11200
+              },
+              {
+                "champion": "Syndra",
+                "k": 3,
+                "d": 5,
+                "a": 1,
+                "gold": 13500
+              },
+              {
+                "champion": "Kai'Sa",
+                "k": 1,
+                "d": 6,
+                "a": 1,
+                "gold": 13800
+              },
+              {
+                "champion": "Rakan",
+                "k": 0,
+                "d": 4,
+                "a": 4,
+                "gold": 8200
+              }
+            ],
+            "b": [
+              {
+                "champion": "Rumble",
+                "k": 4,
+                "d": 1,
+                "a": 6,
+                "gold": 15200
+              },
+              {
+                "champion": "Wukong",
+                "k": 9,
+                "d": 2,
+                "a": 10,
+                "gold": 14800
+              },
+              {
+                "champion": "Hwei",
+                "k": 4,
+                "d": 2,
+                "a": 6,
+                "gold": 15400
+              },
+              {
+                "champion": "Jhin",
+                "k": 4,
+                "d": 0,
+                "a": 9,
+                "gold": 16500
+              },
+              {
+                "champion": "Neeko",
+                "k": 3,
+                "d": 0,
+                "a": 12,
+                "gold": 10000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fk-vv",
+      "phase": "swiss",
+      "round": 4,
+      "scheduledAt": "2027-02-24T18:00:00+01:00",
+      "teamA": "flash-do-kamene",
+      "teamB": "vltava-vipers",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 2185,
+      "games": [
+        {
+          "durationSec": 2185,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Ornn",
+                "k": 4,
+                "d": 7,
+                "a": 11,
+                "gold": 14100
+              },
+              {
+                "champion": "Vi",
+                "k": 3,
+                "d": 1,
+                "a": 12,
+                "gold": 14000
+              },
+              {
+                "champion": "Ahri",
+                "k": 9,
+                "d": 1,
+                "a": 6,
+                "gold": 16500
+              },
+              {
+                "champion": "Ezreal",
+                "k": 8,
+                "d": 2,
+                "a": 6,
+                "gold": 16400
+              },
+              {
+                "champion": "Thresh",
+                "k": 0,
+                "d": 3,
+                "a": 19,
+                "gold": 9700
+              }
+            ],
+            "b": [
+              {
+                "champion": "Renekton",
+                "k": 3,
+                "d": 5,
+                "a": 7,
+                "gold": 13200
+              },
+              {
+                "champion": "Wukong",
+                "k": 1,
+                "d": 6,
+                "a": 10,
+                "gold": 11600
+              },
+              {
+                "champion": "Orianna",
+                "k": 1,
+                "d": 4,
+                "a": 6,
+                "gold": 14100
+              },
+              {
+                "champion": "Jinx",
+                "k": 8,
+                "d": 4,
+                "a": 3,
+                "gold": 15500
+              },
+              {
+                "champion": "Rakan",
+                "k": 1,
+                "d": 5,
+                "a": 8,
+                "gold": 8400
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-nn",
+      "phase": "swiss",
+      "round": 4,
+      "scheduledAt": "2027-02-24T19:00:00+01:00",
+      "teamA": "brno-blitz",
+      "teamB": "nexus-ninjas",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2389,
+      "games": [
+        {
+          "durationSec": 2389,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "K'Sante",
+                "k": 1,
+                "d": 3,
+                "a": 5,
+                "gold": 13800
+              },
+              {
+                "champion": "Trundle",
+                "k": 1,
+                "d": 3,
+                "a": 5,
+                "gold": 13400
+              },
+              {
+                "champion": "Akali",
+                "k": 3,
+                "d": 2,
+                "a": 4,
+                "gold": 14400
+              },
+              {
+                "champion": "Jinx",
+                "k": 5,
+                "d": 5,
+                "a": 2,
+                "gold": 17100
+              },
+              {
+                "champion": "Leona",
+                "k": 0,
+                "d": 5,
+                "a": 8,
+                "gold": 9200
+              }
+            ],
+            "b": [
+              {
+                "champion": "Kennen",
+                "k": 4,
+                "d": 2,
+                "a": 7,
+                "gold": 15900
+              },
+              {
+                "champion": "Lee Sin",
+                "k": 3,
+                "d": 2,
+                "a": 13,
+                "gold": 15300
+              },
+              {
+                "champion": "Viktor",
+                "k": 7,
+                "d": 4,
+                "a": 6,
+                "gold": 18100
+              },
+              {
+                "champion": "Xayah",
+                "k": 3,
+                "d": 0,
+                "a": 6,
+                "gold": 17200
+              },
+              {
+                "champion": "Poppy",
+                "k": 1,
+                "d": 2,
+                "a": 10,
+                "gold": 10100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dd-tt",
+      "phase": "swiss",
+      "round": 4,
+      "scheduledAt": "2027-02-24T20:00:00+01:00",
+      "teamA": "dunaj-drakes",
+      "teamB": "tatra-titans",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 1565,
+      "games": [
+        {
+          "durationSec": 1565,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Aatrox",
+                "k": 0,
+                "d": 3,
+                "a": 2,
+                "gold": 9200
+              },
+              {
+                "champion": "Viego",
+                "k": 1,
+                "d": 4,
+                "a": 3,
+                "gold": 8100
+              },
+              {
+                "champion": "Akali",
+                "k": 1,
+                "d": 1,
+                "a": 1,
+                "gold": 9900
+              },
+              {
+                "champion": "Sivir",
+                "k": 1,
+                "d": 1,
+                "a": 2,
+                "gold": 10700
+              },
+              {
+                "champion": "Rakan",
+                "k": 1,
+                "d": 6,
+                "a": 2,
+                "gold": 6200
+              }
+            ],
+            "b": [
+              {
+                "champion": "Camille",
+                "k": 6,
+                "d": 0,
+                "a": 3,
+                "gold": 10800
+              },
+              {
+                "champion": "Wukong",
+                "k": 4,
+                "d": 1,
+                "a": 6,
+                "gold": 10500
+              },
+              {
+                "champion": "Orianna",
+                "k": 1,
+                "d": 0,
+                "a": 8,
+                "gold": 11000
+              },
+              {
+                "champion": "Corki",
+                "k": 4,
+                "d": 0,
+                "a": 5,
+                "gold": 11900
+              },
+              {
+                "champion": "Poppy",
+                "k": 0,
+                "d": 3,
+                "a": 12,
+                "gold": 6800
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz-kk",
+      "phase": "swiss",
+      "round": 4,
+      "scheduledAt": "2027-02-24T21:00:00+01:00",
+      "teamA": "zilina-zephyrs",
+      "teamB": "kosice-krakens",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2123,
+      "games": [
+        {
+          "durationSec": 2123,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Jax",
+                "k": 1,
+                "d": 3,
+                "a": 2,
+                "gold": 12800
+              },
+              {
+                "champion": "Vi",
+                "k": 2,
+                "d": 6,
+                "a": 3,
+                "gold": 11100
+              },
+              {
+                "champion": "Akali",
+                "k": 2,
+                "d": 5,
+                "a": 2,
+                "gold": 13000
+              },
+              {
+                "champion": "Ezreal",
+                "k": 1,
+                "d": 2,
+                "a": 2,
+                "gold": 14100
+              },
+              {
+                "champion": "Rell",
+                "k": 0,
+                "d": 4,
+                "a": 4,
+                "gold": 8400
+              }
+            ],
+            "b": [
+              {
+                "champion": "Renekton",
+                "k": 4,
+                "d": 2,
+                "a": 9,
+                "gold": 14300
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 4,
+                "d": 1,
+                "a": 10,
+                "gold": 13000
+              },
+              {
+                "champion": "Hwei",
+                "k": 4,
+                "d": 1,
+                "a": 8,
+                "gold": 15800
+              },
+              {
+                "champion": "Jhin",
+                "k": 7,
+                "d": 1,
+                "a": 4,
+                "gold": 16500
+              },
+              {
+                "champion": "Leona",
+                "k": 1,
+                "d": 1,
+                "a": 15,
+                "gold": 8900
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-mf",
+      "phase": "swiss",
+      "round": 4,
+      "scheduledAt": "2027-02-24T22:00:00+01:00",
+      "teamA": "ostrava-owls",
+      "teamB": "mid-or-feed",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2161,
+      "games": [
+        {
+          "durationSec": 2161,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Gnar",
+                "k": 1,
+                "d": 6,
+                "a": 2,
+                "gold": 13000
+              },
+              {
+                "champion": "Vi",
+                "k": 2,
+                "d": 3,
+                "a": 4,
+                "gold": 11800
+              },
+              {
+                "champion": "Taliyah",
+                "k": 0,
+                "d": 3,
+                "a": 3,
+                "gold": 13000
+              },
+              {
+                "champion": "Xayah",
+                "k": 4,
+                "d": 3,
+                "a": 1,
+                "gold": 14000
+              },
+              {
+                "champion": "Renata Glasc",
+                "k": 0,
+                "d": 4,
+                "a": 4,
+                "gold": 8100
+              }
+            ],
+            "b": [
+              {
+                "champion": "Jax",
+                "k": 4,
+                "d": 1,
+                "a": 7,
+                "gold": 15300
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 2,
+                "d": 2,
+                "a": 11,
+                "gold": 13200
+              },
+              {
+                "champion": "Azir",
+                "k": 7,
+                "d": 0,
+                "a": 6,
+                "gold": 15300
+              },
+              {
+                "champion": "Caitlyn",
+                "k": 5,
+                "d": 1,
+                "a": 5,
+                "gold": 17100
+              },
+              {
+                "champion": "Neeko",
+                "k": 1,
+                "d": 3,
+                "a": 12,
+                "gold": 9900
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pp-tt",
+      "phase": "swiss",
+      "round": 5,
+      "scheduledAt": "2027-02-26T17:00:00+01:00",
+      "teamA": "praha-phantoms",
+      "teamB": "tatra-titans",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2159,
+      "games": [
+        {
+          "durationSec": 2159,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Jax",
+                "k": 0,
+                "d": 11,
+                "a": 2,
+                "gold": 13100
+              },
+              {
+                "champion": "Maokai",
+                "k": 1,
+                "d": 2,
+                "a": 2,
+                "gold": 11700
+              },
+              {
+                "champion": "Orianna",
+                "k": 2,
+                "d": 1,
+                "a": 1,
+                "gold": 14000
+              },
+              {
+                "champion": "Corki",
+                "k": 0,
+                "d": 3,
+                "a": 2,
+                "gold": 13800
+              },
+              {
+                "champion": "Neeko",
+                "k": 1,
+                "d": 8,
+                "a": 2,
+                "gold": 8600
+              }
+            ],
+            "b": [
+              {
+                "champion": "Ornn",
+                "k": 2,
+                "d": 2,
+                "a": 9,
+                "gold": 14500
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 9,
+                "d": 0,
+                "a": 11,
+                "gold": 14700
+              },
+              {
+                "champion": "Taliyah",
+                "k": 7,
+                "d": 1,
+                "a": 7,
+                "gold": 16100
+              },
+              {
+                "champion": "Varus",
+                "k": 5,
+                "d": 1,
+                "a": 9,
+                "gold": 17600
+              },
+              {
+                "champion": "Nautilus",
+                "k": 2,
+                "d": 0,
+                "a": 17,
+                "gold": 10100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ba-nn",
+      "phase": "swiss",
+      "round": 5,
+      "scheduledAt": "2027-02-26T18:00:00+01:00",
+      "teamA": "baron-bandits",
+      "teamB": "nexus-ninjas",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 1906,
+      "games": [
+        {
+          "durationSec": 1906,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Jax",
+                "k": 1,
+                "d": 3,
+                "a": 8,
+                "gold": 10700
+              },
+              {
+                "champion": "Lee Sin",
+                "k": 0,
+                "d": 6,
+                "a": 9,
+                "gold": 10700
+              },
+              {
+                "champion": "Hwei",
+                "k": 8,
+                "d": 5,
+                "a": 2,
+                "gold": 11900
+              },
+              {
+                "champion": "Jhin",
+                "k": 4,
+                "d": 1,
+                "a": 5,
+                "gold": 13000
+              },
+              {
+                "champion": "Rell",
+                "k": 1,
+                "d": 5,
+                "a": 11,
+                "gold": 7700
+              }
+            ],
+            "b": [
+              {
+                "champion": "Gnar",
+                "k": 1,
+                "d": 2,
+                "a": 10,
+                "gold": 13200
+              },
+              {
+                "champion": "Xin Zhao",
+                "k": 2,
+                "d": 2,
+                "a": 15,
+                "gold": 11700
+              },
+              {
+                "champion": "Orianna",
+                "k": 11,
+                "d": 3,
+                "a": 3,
+                "gold": 14000
+              },
+              {
+                "champion": "Ashe",
+                "k": 3,
+                "d": 2,
+                "a": 8,
+                "gold": 14600
+              },
+              {
+                "champion": "Thresh",
+                "k": 3,
+                "d": 5,
+                "a": 10,
+                "gold": 8300
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-fk",
+      "phase": "swiss",
+      "round": 5,
+      "scheduledAt": "2027-02-26T19:00:00+01:00",
+      "teamA": "mid-or-feed",
+      "teamB": "flash-do-kamene",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2125,
+      "games": [
+        {
+          "durationSec": 2125,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Ornn",
+                "k": 5,
+                "d": 7,
+                "a": 2,
+                "gold": 12400
+              },
+              {
+                "champion": "Trundle",
+                "k": 1,
+                "d": 2,
+                "a": 8,
+                "gold": 11900
+              },
+              {
+                "champion": "Galio",
+                "k": 3,
+                "d": 6,
+                "a": 3,
+                "gold": 12500
+              },
+              {
+                "champion": "Jinx",
+                "k": 4,
+                "d": 5,
+                "a": 3,
+                "gold": 14000
+              },
+              {
+                "champion": "Neeko",
+                "k": 0,
+                "d": 4,
+                "a": 8,
+                "gold": 8200
+              }
+            ],
+            "b": [
+              {
+                "champion": "Jax",
+                "k": 7,
+                "d": 0,
+                "a": 5,
+                "gold": 15200
+              },
+              {
+                "champion": "Vi",
+                "k": 1,
+                "d": 5,
+                "a": 14,
+                "gold": 12400
+              },
+              {
+                "champion": "Azir",
+                "k": 8,
+                "d": 4,
+                "a": 6,
+                "gold": 15600
+              },
+              {
+                "champion": "Ashe",
+                "k": 7,
+                "d": 1,
+                "a": 9,
+                "gold": 16800
+              },
+              {
+                "champion": "Nautilus",
+                "k": 1,
+                "d": 3,
+                "a": 16,
+                "gold": 9700
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kk-vv",
+      "phase": "swiss",
+      "round": 5,
+      "scheduledAt": "2027-02-26T20:00:00+01:00",
+      "teamA": "kosice-krakens",
+      "teamB": "vltava-vipers",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 1725,
+      "games": [
+        {
+          "durationSec": 1725,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Jax",
+                "k": 2,
+                "d": 2,
+                "a": 7,
+                "gold": 10900
+              },
+              {
+                "champion": "Nocturne",
+                "k": 5,
+                "d": 4,
+                "a": 9,
+                "gold": 10900
+              },
+              {
+                "champion": "Sylas",
+                "k": 6,
+                "d": 1,
+                "a": 5,
+                "gold": 12200
+              },
+              {
+                "champion": "Ashe",
+                "k": 4,
+                "d": 1,
+                "a": 4,
+                "gold": 13000
+              },
+              {
+                "champion": "Neeko",
+                "k": 0,
+                "d": 1,
+                "a": 11,
+                "gold": 7100
+              }
+            ],
+            "b": [
+              {
+                "champion": "Renekton",
+                "k": 1,
+                "d": 4,
+                "a": 2,
+                "gold": 9600
+              },
+              {
+                "champion": "Trundle",
+                "k": 2,
+                "d": 4,
+                "a": 4,
+                "gold": 9300
+              },
+              {
+                "champion": "Syndra",
+                "k": 1,
+                "d": 0,
+                "a": 3,
+                "gold": 10000
+              },
+              {
+                "champion": "Jhin",
+                "k": 5,
+                "d": 7,
+                "a": 2,
+                "gold": 12200
+              },
+              {
+                "champion": "Alistar",
+                "k": 0,
+                "d": 2,
+                "a": 5,
+                "gold": 6900
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dd-bb",
+      "phase": "swiss",
+      "round": 5,
+      "scheduledAt": "2027-02-26T21:00:00+01:00",
+      "teamA": "dunaj-drakes",
+      "teamB": "brno-blitz",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 0,
+        "b": 1
+      },
+      "durationSec": 2063,
+      "games": [
+        {
+          "durationSec": 2063,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Rumble",
+                "k": 1,
+                "d": 4,
+                "a": 6,
+                "gold": 11600
+              },
+              {
+                "champion": "Trundle",
+                "k": 3,
+                "d": 2,
+                "a": 6,
+                "gold": 12000
+              },
+              {
+                "champion": "Azir",
+                "k": 2,
+                "d": 6,
+                "a": 4,
+                "gold": 12500
+              },
+              {
+                "champion": "Ashe",
+                "k": 4,
+                "d": 4,
+                "a": 3,
+                "gold": 14300
+              },
+              {
+                "champion": "Poppy",
+                "k": 2,
+                "d": 6,
+                "a": 6,
+                "gold": 8300
+              }
+            ],
+            "b": [
+              {
+                "champion": "K'Sante",
+                "k": 5,
+                "d": 4,
+                "a": 7,
+                "gold": 14100
+              },
+              {
+                "champion": "Viego",
+                "k": 2,
+                "d": 2,
+                "a": 11,
+                "gold": 12700
+              },
+              {
+                "champion": "Orianna",
+                "k": 5,
+                "d": 3,
+                "a": 10,
+                "gold": 14700
+              },
+              {
+                "champion": "Jinx",
+                "k": 8,
+                "d": 1,
+                "a": 7,
+                "gold": 16000
+              },
+              {
+                "champion": "Nautilus",
+                "k": 2,
+                "d": 2,
+                "a": 15,
+                "gold": 8900
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-zz",
+      "phase": "swiss",
+      "round": 5,
+      "scheduledAt": "2027-02-26T22:00:00+01:00",
+      "teamA": "ostrava-owls",
+      "teamB": "zilina-zephyrs",
+      "format": "Bo1",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "durationSec": 2140,
+      "games": [
+        {
+          "durationSec": 2140,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Ambessa",
+                "k": 5,
+                "d": 4,
+                "a": 9,
+                "gold": 15300
+              },
+              {
+                "champion": "Maokai",
+                "k": 3,
+                "d": 2,
+                "a": 14,
+                "gold": 13500
+              },
+              {
+                "champion": "Azir",
+                "k": 5,
+                "d": 1,
+                "a": 6,
+                "gold": 14800
+              },
+              {
+                "champion": "Kai'Sa",
+                "k": 8,
+                "d": 0,
+                "a": 5,
+                "gold": 17200
+              },
+              {
+                "champion": "Poppy",
+                "k": 1,
+                "d": 3,
+                "a": 14,
+                "gold": 9900
+              }
+            ],
+            "b": [
+              {
+                "champion": "Renekton",
+                "k": 3,
+                "d": 6,
+                "a": 2,
+                "gold": 13100
+              },
+              {
+                "champion": "Viego",
+                "k": 1,
+                "d": 2,
+                "a": 7,
+                "gold": 11400
+              },
+              {
+                "champion": "Taliyah",
+                "k": 4,
+                "d": 6,
+                "a": 3,
+                "gold": 13500
+              },
+              {
+                "champion": "Ashe",
+                "k": 2,
+                "d": 5,
+                "a": 3,
+                "gold": 14100
+              },
+              {
+                "champion": "Leona",
+                "k": 0,
+                "d": 3,
+                "a": 7,
+                "gold": 7800
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nn-mf",
+      "phase": "quarterfinal",
+      "slot": 1,
+      "scheduledAt": "2027-02-27T14:00:00+01:00",
+      "teamA": "nexus-ninjas",
+      "teamB": "mid-or-feed",
+      "format": "Bo3",
+      "status": "finished",
+      "admin": "Ondřej Martinek",
+      "score": {
+        "a": 2,
+        "b": 1
+      },
       "games": [
         {
           "durationSec": 1872,
           "winner": "a",
-          "bans": { "a": 5, "b": 5 },
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
           "stats": {
             "a": [
-              { "champion": "K'Sante", "k": 3, "d": 1, "a": 7, "gold": 12400 },
-              { "champion": "Vi", "k": 4, "d": 2, "a": 9, "gold": 11800 },
-              { "champion": "Azir", "k": 6, "d": 1, "a": 5, "gold": 14100 },
-              { "champion": "Jinx", "k": 7, "d": 0, "a": 6, "gold": 15200 },
-              { "champion": "Nautilus", "k": 1, "d": 2, "a": 15, "gold": 8900 }
+              {
+                "champion": "K'Sante",
+                "k": 3,
+                "d": 1,
+                "a": 7,
+                "gold": 12400
+              },
+              {
+                "champion": "Vi",
+                "k": 4,
+                "d": 2,
+                "a": 9,
+                "gold": 11800
+              },
+              {
+                "champion": "Azir",
+                "k": 6,
+                "d": 1,
+                "a": 5,
+                "gold": 14100
+              },
+              {
+                "champion": "Jinx",
+                "k": 7,
+                "d": 0,
+                "a": 6,
+                "gold": 15200
+              },
+              {
+                "champion": "Nautilus",
+                "k": 1,
+                "d": 2,
+                "a": 15,
+                "gold": 8900
+              }
             ],
             "b": [
-              { "champion": "Gnar", "k": 1, "d": 5, "a": 3, "gold": 10100 },
-              { "champion": "Lee Sin", "k": 2, "d": 4, "a": 2, "gold": 9700 },
-              { "champion": "Syndra", "k": 2, "d": 4, "a": 1, "gold": 11000 },
-              { "champion": "Kai'Sa", "k": 1, "d": 5, "a": 3, "gold": 11600 },
-              { "champion": "Rakan", "k": 0, "d": 3, "a": 5, "gold": 7200 }
+              {
+                "champion": "Gnar",
+                "k": 1,
+                "d": 5,
+                "a": 3,
+                "gold": 10100
+              },
+              {
+                "champion": "Lee Sin",
+                "k": 2,
+                "d": 4,
+                "a": 2,
+                "gold": 9700
+              },
+              {
+                "champion": "Syndra",
+                "k": 2,
+                "d": 4,
+                "a": 1,
+                "gold": 11000
+              },
+              {
+                "champion": "Kai'Sa",
+                "k": 1,
+                "d": 5,
+                "a": 3,
+                "gold": 11600
+              },
+              {
+                "champion": "Rakan",
+                "k": 0,
+                "d": 3,
+                "a": 5,
+                "gold": 7200
+              }
             ]
           },
           "events": [
             {
               "time": "31:12",
               "key": true,
-              "text": { "cs": "Nexus padá. Nexus Ninjas vítězí 1 : 0.", "en": "The Nexus falls. Nexus Ninjas win 1 : 0." }
+              "text": {
+                "cs": "Nexus padá. Nexus Ninjas vítězí 1 : 0.",
+                "en": "The Nexus falls. Nexus Ninjas win 1 : 0."
+              }
             },
             {
               "time": "29:40",
-              "text": { "cs": "NN zakládají Baron Nashor, MF to nestíhá kontrovat.", "en": "NN start Baron Nashor, MF cannot contest it in time." }
+              "text": {
+                "cs": "NN zakládají Baron Nashor, MF to nestíhá kontrovat.",
+                "en": "NN start Baron Nashor, MF cannot contest it in time."
+              }
             },
             {
               "time": "24:05",
               "key": true,
-              "text": { "cs": "Teamfight u draka: 4 : 1 pro NN, Vltavin na Aziru triple kill.", "en": "Teamfight at the dragon: 4 : 1 for NN, triple kill for Vltavin on Azir." }
+              "text": {
+                "cs": "Teamfight u draka: 4 : 1 pro NN, Vltavin na Aziru triple kill.",
+                "en": "Teamfight at the dragon: 4 : 1 for NN, triple kill for Vltavin on Azir."
+              }
             },
             {
               "time": "21:30",
-              "text": { "cs": "MF berou Heralda a boří první věž na topu.", "en": "MF take the Herald and destroy the first tower in the top lane." }
+              "text": {
+                "cs": "MF berou Heralda a boří první věž na topu.",
+                "en": "MF take the Herald and destroy the first tower in the top lane."
+              }
             },
             {
               "time": "14:02",
-              "text": { "cs": "Pauza 2:40 na straně MF, výpadek připojení. Povoleno adminem.", "en": "Pause of 2:40 on the MF side, connection loss. Approved by an admin." }
+              "text": {
+                "cs": "Pauza 2:40 na straně MF, výpadek připojení. Povoleno adminem.",
+                "en": "Pause of 2:40 on the MF side, connection loss. Approved by an admin."
+              }
             },
             {
               "time": "8:40",
-              "text": { "cs": "První drak (Infernal) pro NN.", "en": "First dragon (Infernal) for NN." }
+              "text": {
+                "cs": "První drak (Infernal) pro NN.",
+                "en": "First dragon (Infernal) for NN."
+              }
             },
             {
               "time": "3:12",
               "key": true,
-              "text": { "cs": "First Blood: Jungle Diff gankuje mid, Vltavin zabíjí Syndru.", "en": "First Blood: Jungle Diff ganks mid, Vltavin kills Syndra." }
+              "text": {
+                "cs": "First Blood: Jungle Diff gankuje mid, Vltavin zabíjí Syndru.",
+                "en": "First Blood: Jungle Diff ganks mid, Vltavin kills Syndra."
+              }
             },
             {
               "time": "0:00",
-              "text": { "cs": "Hra začíná. Draft: NN na modré straně.", "en": "The game starts. Draft: NN on the blue side." }
+              "text": {
+                "cs": "Hra začíná. Draft: NN na modré straně.",
+                "en": "The game starts. Draft: NN on the blue side."
+              }
             }
           ],
-          "adminNote": { "cs": "pauza 2:40 (MF, výpadek připojení) povolena", "en": "pause of 2:40 (MF, connection loss) approved" }
+          "adminNote": {
+            "cs": "pauza 2:40 (MF, výpadek připojení) povolena",
+            "en": "pause of 2:40 (MF, connection loss) approved"
+          }
+        },
+        {
+          "durationSec": 2204,
+          "winner": "b",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Aatrox",
+                "k": 0,
+                "d": 1,
+                "a": 5,
+                "gold": 13000
+              },
+              {
+                "champion": "Lee Sin",
+                "k": 6,
+                "d": 1,
+                "a": 4,
+                "gold": 13200
+              },
+              {
+                "champion": "Orianna",
+                "k": 2,
+                "d": 6,
+                "a": 4,
+                "gold": 13500
+              },
+              {
+                "champion": "Sivir",
+                "k": 3,
+                "d": 6,
+                "a": 3,
+                "gold": 14700
+              },
+              {
+                "champion": "Neeko",
+                "k": 1,
+                "d": 6,
+                "a": 8,
+                "gold": 8500
+              }
+            ],
+            "b": [
+              {
+                "champion": "Renekton",
+                "k": 7,
+                "d": 1,
+                "a": 5,
+                "gold": 14900
+              },
+              {
+                "champion": "Wukong",
+                "k": 3,
+                "d": 5,
+                "a": 13,
+                "gold": 13000
+              },
+              {
+                "champion": "Ahri",
+                "k": 2,
+                "d": 3,
+                "a": 11,
+                "gold": 15200
+              },
+              {
+                "champion": "Xayah",
+                "k": 6,
+                "d": 1,
+                "a": 8,
+                "gold": 17100
+              },
+              {
+                "champion": "Thresh",
+                "k": 2,
+                "d": 2,
+                "a": 10,
+                "gold": 9500
+              }
+            ]
+          }
+        },
+        {
+          "durationSec": 1748,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "Rumble",
+                "k": 2,
+                "d": 2,
+                "a": 7,
+                "gold": 11200
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 1,
+                "d": 4,
+                "a": 10,
+                "gold": 11200
+              },
+              {
+                "champion": "Hwei",
+                "k": 6,
+                "d": 2,
+                "a": 5,
+                "gold": 12900
+              },
+              {
+                "champion": "Jhin",
+                "k": 5,
+                "d": 2,
+                "a": 6,
+                "gold": 13100
+              },
+              {
+                "champion": "Nautilus",
+                "k": 3,
+                "d": 2,
+                "a": 9,
+                "gold": 7500
+              }
+            ],
+            "b": [
+              {
+                "champion": "K'Sante",
+                "k": 2,
+                "d": 3,
+                "a": 6,
+                "gold": 10600
+              },
+              {
+                "champion": "Xin Zhao",
+                "k": 2,
+                "d": 5,
+                "a": 7,
+                "gold": 10100
+              },
+              {
+                "champion": "Viktor",
+                "k": 4,
+                "d": 0,
+                "a": 4,
+                "gold": 11700
+              },
+              {
+                "champion": "Jinx",
+                "k": 3,
+                "d": 3,
+                "a": 3,
+                "gold": 11500
+              },
+              {
+                "champion": "Braum",
+                "k": 1,
+                "d": 6,
+                "a": 9,
+                "gold": 7000
+              }
+            ]
+          }
         }
       ]
     },
     {
-      "id": "tt-bb",
-      "phase": "groupA",
-      "scheduledAt": "2027-02-17T19:00:00+01:00",
-      "teamA": "tatra-titans",
-      "teamB": "brno-blitz",
-      "format": "Bo1",
-      "status": "finished",
-      "admin": "Ondřej Martinek",
-      "score": { "a": 0, "b": 1 },
-      "durationSec": 1727
-    },
-    {
       "id": "fk-ba",
-      "phase": "groupB",
-      "scheduledAt": "2027-02-19T18:00:00+01:00",
+      "phase": "quarterfinal",
+      "slot": 2,
+      "scheduledAt": "2027-02-27T17:00:00+01:00",
       "teamA": "flash-do-kamene",
       "teamB": "baron-bandits",
-      "format": "Bo1",
+      "format": "Bo3",
       "status": "live",
       "admin": "Ondřej Martinek",
-      "liveClock": "23:41"
+      "score": {
+        "a": 1,
+        "b": 0
+      },
+      "liveClock": "23:41",
+      "games": [
+        {
+          "durationSec": 1986,
+          "winner": "a",
+          "bans": {
+            "a": 5,
+            "b": 5
+          },
+          "stats": {
+            "a": [
+              {
+                "champion": "K'Sante",
+                "k": 2,
+                "d": 6,
+                "a": 6,
+                "gold": 13600
+              },
+              {
+                "champion": "Jarvan IV",
+                "k": 5,
+                "d": 2,
+                "a": 12,
+                "gold": 13000
+              },
+              {
+                "champion": "Ahri",
+                "k": 3,
+                "d": 2,
+                "a": 5,
+                "gold": 13600
+              },
+              {
+                "champion": "Ashe",
+                "k": 9,
+                "d": 0,
+                "a": 6,
+                "gold": 15000
+              },
+              {
+                "champion": "Poppy",
+                "k": 2,
+                "d": 1,
+                "a": 12,
+                "gold": 8400
+              }
+            ],
+            "b": [
+              {
+                "champion": "Rumble",
+                "k": 3,
+                "d": 4,
+                "a": 4,
+                "gold": 11300
+              },
+              {
+                "champion": "Sejuani",
+                "k": 1,
+                "d": 7,
+                "a": 8,
+                "gold": 10900
+              },
+              {
+                "champion": "Viktor",
+                "k": 3,
+                "d": 1,
+                "a": 3,
+                "gold": 12600
+              },
+              {
+                "champion": "Sivir",
+                "k": 4,
+                "d": 3,
+                "a": 4,
+                "gold": 13500
+              },
+              {
+                "champion": "Neeko",
+                "k": 0,
+                "d": 6,
+                "a": 6,
+                "gold": 7700
+              }
+            ]
+          }
+        }
+      ]
     },
     {
-      "id": "vv-dd",
-      "phase": "groupB",
-      "scheduledAt": "2027-02-19T19:00:00+01:00",
-      "teamA": "vltava-vipers",
-      "teamB": "dunaj-drakes",
-      "format": "Bo1",
-      "status": "scheduled",
-      "admin": "Ondřej Martinek"
-    },
-    {
-      "id": "mf-tt",
-      "phase": "groupA",
-      "scheduledAt": "2027-02-19T20:00:00+01:00",
-      "teamA": "mid-or-feed",
-      "teamB": "tatra-titans",
-      "format": "Bo1",
-      "status": "scheduled",
-      "admin": "Ondřej Martinek"
-    },
-    {
-      "id": "fk-vv",
-      "phase": "groupB",
-      "scheduledAt": "2027-02-21T17:00:00+01:00",
-      "teamA": "flash-do-kamene",
+      "id": "pp-vv",
+      "phase": "quarterfinal",
+      "slot": 3,
+      "scheduledAt": "2027-02-27T19:00:00+01:00",
+      "teamA": "praha-phantoms",
       "teamB": "vltava-vipers",
-      "format": "Bo1",
+      "format": "Bo3",
       "status": "scheduled",
       "admin": "Ondřej Martinek"
     },
     {
-      "id": "bb-mf",
-      "phase": "groupA",
-      "scheduledAt": "2027-02-21T18:00:00+01:00",
-      "teamA": "brno-blitz",
-      "teamB": "mid-or-feed",
-      "format": "Bo1",
+      "id": "tt-kk",
+      "phase": "quarterfinal",
+      "slot": 4,
+      "scheduledAt": "2027-02-27T21:00:00+01:00",
+      "teamA": "tatra-titans",
+      "teamB": "kosice-krakens",
+      "format": "Bo3",
       "status": "scheduled",
       "admin": "Ondřej Martinek"
     },
     {
-      "id": "nn-tt",
-      "phase": "groupA",
-      "scheduledAt": "2027-02-21T19:00:00+01:00",
+      "id": "sf-1",
+      "phase": "semifinal",
+      "slot": 1,
+      "scheduledAt": "2027-02-28T16:00:00+01:00",
       "teamA": "nexus-ninjas",
-      "teamB": "tatra-titans",
-      "format": "Bo1",
+      "teamB": null,
+      "format": "Bo3",
       "status": "scheduled",
       "admin": "Ondřej Martinek"
     },
     {
-      "id": "ba-dd",
-      "phase": "groupB",
-      "scheduledAt": "2027-02-24T18:00:00+01:00",
-      "teamA": "baron-bandits",
-      "teamB": "dunaj-drakes",
-      "format": "Bo1",
+      "id": "sf-2",
+      "phase": "semifinal",
+      "slot": 2,
+      "scheduledAt": "2027-02-28T19:00:00+01:00",
+      "teamA": null,
+      "teamB": null,
+      "format": "Bo3",
       "status": "scheduled",
       "admin": "Ondřej Martinek"
     },
     {
-      "id": "dd-fk",
-      "phase": "groupB",
-      "scheduledAt": "2027-02-26T18:00:00+01:00",
-      "teamA": "dunaj-drakes",
-      "teamB": "flash-do-kamene",
-      "format": "Bo1",
-      "status": "scheduled",
-      "admin": "Ondřej Martinek"
-    },
-    {
-      "id": "ba-vv",
-      "phase": "groupB",
-      "scheduledAt": "2027-02-26T19:00:00+01:00",
-      "teamA": "baron-bandits",
-      "teamB": "vltava-vipers",
-      "format": "Bo1",
-      "status": "scheduled",
-      "admin": "Ondřej Martinek"
-    },
-    {
-      "id": "bb-nn",
-      "phase": "groupA",
-      "scheduledAt": "2027-02-26T20:00:00+01:00",
-      "teamA": "brno-blitz",
-      "teamB": "nexus-ninjas",
-      "format": "Bo1",
+      "id": "final",
+      "phase": "final",
+      "slot": 1,
+      "scheduledAt": "2027-03-01T18:00:00+01:00",
+      "teamA": null,
+      "teamB": null,
+      "format": "Bo5",
       "status": "scheduled",
       "admin": "Ondřej Martinek"
     }

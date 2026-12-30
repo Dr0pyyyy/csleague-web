@@ -3,8 +3,7 @@ import type { Video } from '../video';
 /** Datové typy ligy podle kapitoly 6 zadání. Fáze 2 až 4 je naplní z databáze. */
 export type Role = 'top' | 'jungle' | 'mid' | 'bot' | 'support' | 'sub1' | 'sub2';
 export type Server = 'EUNE' | 'EUW';
-export type GroupId = 'A' | 'B';
-export type Phase = 'playins' | 'groupA' | 'groupB' | 'playoff';
+export type Phase = 'swiss' | 'quarterfinal' | 'semifinal' | 'final';
 export type Localized = { cs: string; en: string };
 
 export type Player = {
@@ -18,7 +17,6 @@ export type Team = {
   name: string;
   tag: string;
   server: Server;
-  group: GroupId;
   registeredAt: string;
   hasLogo?: boolean;
   /** Pořadí je stálé, číslo „Hráč N“ je pozice v tomhle seznamu. První je kapitán. */
@@ -46,10 +44,15 @@ export type Game = {
 export type Match = {
   id: string;
   phase: Phase;
+  /** Kolo Swissu, 1 až 5. */
+  round?: number;
+  /** Pořadí zápasu v kole play-off shora, od 1. Určuje, kam postoupí vítěz (lib/league/bracket.ts). */
+  slot?: number;
   format: 'Bo1' | 'Bo3' | 'Bo5';
   scheduledAt: string;
-  teamA: string;
-  teamB: string;
+  /** null, dokud se neví, kdo do zápasu play-off postoupí. */
+  teamA: string | null;
+  teamB: string | null;
   status: 'scheduled' | 'live' | 'finished';
   score?: { a: number; b: number };
   liveClock?: string;
@@ -59,5 +62,6 @@ export type Match = {
   games?: Game[];
   /** Tým, který zápas kontumoval. Zapisuje se jako výhra soupeře 1 : 0 bez herních dat (pravidlo 5.1). */
   forfeit?: 'a' | 'b';
+  /** Kód pro nejbližší hru. V sérii má každá hra svůj. */
   code?: { value: string; generatedAt?: string };
 };

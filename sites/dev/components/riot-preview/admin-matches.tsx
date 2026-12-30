@@ -5,6 +5,7 @@ import { Tag } from '@/components/league/tag';
 import { anchorId, localePath } from '@/i18n/paths';
 import { dayKey, formatDate, formatDuration, formatTime, formatWeekday } from '@/lib/league/format';
 import type { Match } from '@/lib/league/types';
+import { matchSide, stageName } from '@/lib/league/view';
 import { findTeam, TODAY } from '@/lib/riot-preview/sample';
 import { PreviewButton } from './actions';
 import { SecretCode } from './secret-code';
@@ -18,10 +19,19 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
   const small = 'btn btn-ghost btn-small';
   const [column, head, row] = view === 'today' ? ['w-[72px]', 'pb-9', 'md:h-[131px]'] : ['w-[112px]', 'pb-3', 'md:h-[104px]'];
 
+  const rows = await Promise.all(
+    matches.map(async (match) => ({
+      match,
+      stage: await stageName(match, locale),
+      sides: [await matchSide(match, 'a', findTeam, locale), await matchSide(match, 'b', findTeam, locale)],
+    })),
+  );
+  const pair = ({ teamA, teamB }: Match) => [teamA, teamB].map((slug) => (slug ? findTeam(slug).tag : '?')).join(' – ');
+
   const status = (match: Match) => {
     if (match.status === 'finished' && match.score) {
       const text = [`${match.score.a} : ${match.score.b}`, match.durationSec && formatDuration(match.durationSec)].filter(Boolean).join(' · ');
-      const note = match.forfeit ? t('forfeited', { tag: findTeam(match.forfeit === 'a' ? match.teamA : match.teamB).tag }) : t(match.games ? 'withStats' : 'scoreOnly');
+      const note = match.forfeit ? t('forfeited', { tag: findTeam((match.forfeit === 'a' ? match.teamA : match.teamB)!).tag }) : t(match.games ? 'withStats' : 'scoreOnly');
       return (
         <>
           <span className="block text-iv">{league('finished')} · {text}</span>
@@ -30,14 +40,14 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
       );
     }
     if (match.status === 'live' && view !== 'codes') {
-      return <span className="flex items-center gap-2 text-red-text"><LiveDot />{[league('live'), match.liveClock].filter(Boolean).join(' · ')}</span>;
+      return <span className="flex items-center gap-2 text-red-text"><LiveDot />{[league('live'), match.score && `${match.score.a} : ${match.score.b}`, match.liveClock].filter(Boolean).join(' · ')}</span>;
     }
     if (hasCode(match)) {
       return (
         <>
           <span className="block text-ok">{t('codeGenerated', { time: match.code!.generatedAt! })}</span>
           {view === 'codes' && (
-            <SecretCode value={match.code!.value} show={t('showCode')} hide={t('hideCode')} hidden={t('codeHidden')} label={`${findTeam(match.teamA).tag} – ${findTeam(match.teamB).tag}`} />
+            <SecretCode value={match.code!.value} show={t('showCode')} hide={t('hideCode')} hidden={t('codeHidden')} label={pair(match)} />
           )}
         </>
       );
@@ -79,7 +89,7 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
         </tr>
       </thead>
       <tbody className="block md:table-row-group">
-        {matches.map((match) => (
+        {rows.map(({ match, stage, sides }) => (
           <tr key={match.id} className={`grid ${view === 'today' ? 'grid-cols-[72px_1fr]' : 'grid-cols-[96px_1fr]'} gap-y-3 border-b border-line py-4 md:table-row md:py-0 ${row}`}>
             <td className="font-display text-[23px] font-black text-iv">
               {formatTime(match.scheduledAt)}
@@ -90,15 +100,15 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
               )}
             </td>
             <td>
-              {[match.teamA, match.teamB].map(findTeam).map((team) => (
-                <span key={team.slug} className="my-1.5 flex items-center gap-2.5 text-[16px] leading-7 text-iv">
-                  <Tag size={28}>{team.tag}</Tag>
+              {sides.map((team) => (
+                <span key={team.name} className={`my-1.5 flex items-center gap-2.5 text-[16px] leading-7 ${team.tag ? 'text-iv' : 'text-dm'}`}>
+                  {team.tag && <Tag size={28}>{team.tag}</Tag>}
                   {team.name}
                 </span>
               ))}
             </td>
             <td className="col-start-2 text-[14px] leading-[23px]">
-              <span className="block text-dm">{league(match.phase)} · {match.format}</span>
+              <span className="block text-dm">{stage} · {match.format}</span>
               {status(match)}
             </td>
             <td className="col-start-2">

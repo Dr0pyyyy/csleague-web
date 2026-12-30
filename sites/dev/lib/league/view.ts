@@ -1,8 +1,9 @@
 import { getTranslations } from 'next-intl/server';
-import type { MatchRowView } from '@/components/league/match-row';
+import type { MatchRowView, MatchSide } from '@/components/league/match-row';
 import { localePath } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
 import { formatDate, formatDuration, formatTime, formatWeekday } from './format';
+import { feeder } from './bracket';
 import type { Match, Player, Team } from './types';
 
 /**
@@ -11,6 +12,25 @@ import type { Match, Player, Team } from './types';
  */
 export function publicName(players: Player[], index: number, playerLabel: string): string {
   return players[index]?.gameName ?? `${playerLabel} ${index + 1}`;
+}
+
+/** „Swiss, 3. kolo“, „Čtvrtfinále 2“ nebo „Finále“. */
+export async function stageName({ phase, round, slot }: Pick<Match, 'phase' | 'round' | 'slot'>, locale: Locale): Promise<string> {
+  const t = await getTranslations({ locale, namespace: 'league' });
+  if (phase === 'swiss') return t('swissRound', { round: round ?? 1 });
+  return phase === 'final' ? t('final') : `${t(phase)} ${slot}`;
+}
+
+/** Tým v zápase, nebo „Vítěz čtvrtfinále 2“, dokud se neví, kdo postoupí. */
+export async function matchSide(match: Match, side: 'a' | 'b', findTeam: (slug: string) => Team, locale: Locale): Promise<MatchSide> {
+  const slug = side === 'a' ? match.teamA : match.teamB;
+  if (slug) {
+    const { name, tag } = findTeam(slug);
+    return { slug, name, tag };
+  }
+  const t = await getTranslations({ locale, namespace: 'league' });
+  const from = feeder(match.phase, match.slot ?? 1, side);
+  return { name: from ? t(from.phase === 'quarterfinal' ? 'quarterfinalWinner' : 'semifinalWinner', { slot: from.slot }) : t('undecided') };
 }
 
 /** Řádek zápasu pro rozpis nebo pro stránku týmu, kde je místo času den. */
@@ -22,21 +42,21 @@ export async function matchRow(
 ): Promise<MatchRowView> {
   const t = await getTranslations({ locale, namespace: 'league' });
   const { scheduledAt, status, score, durationSec } = match;
-  const [a, b] = [findTeam(match.teamA), findTeam(match.teamB)];
+  const [a, b] = await Promise.all((['a', 'b'] as const).map((side) => matchSide(match, side, findTeam, locale)));
   let text = t('scheduled');
   if (status === 'live') text = [t('live'), match.liveClock].filter(Boolean).join(' · ');
   if (status === 'scheduled' && forTeam) text = `${formatDate(scheduledAt, locale)} · ${formatTime(scheduledAt)}`;
   if (status === 'finished' && score) {
     const won = score.a > score.b === (match.teamA === forTeam);
-    text = `${forTeam ? t(won ? 'win' : 'loss') : t('finished')}${durationSec ? ` · ${formatDuration(durationSec)}` : ''}`;
+    text = `${forTeam ? t(won ? 'win' : 'loss') : t('finished')}${match.forfeit ? ` · ${t('forfeit')}` : durationSec ? ` · ${formatDuration(durationSec)}` : ''}`;
   }
   return {
     id: match.id,
     href: match.games && localePath(`/zapasy/${match.id}`, locale),
     main: forTeam ? `${formatWeekday(scheduledAt, locale)} ${formatDate(scheduledAt, locale, false)}` : formatTime(scheduledAt),
     format: match.format,
-    a: { name: a.name, tag: a.tag },
-    b: { name: b.name, tag: b.tag },
+    a: a!,
+    b: b!,
     score: score && `${score.a} : ${score.b}`,
     status: text,
     tone: status === 'live' ? 'live' : status === 'finished' ? 'muted' : 'plain',

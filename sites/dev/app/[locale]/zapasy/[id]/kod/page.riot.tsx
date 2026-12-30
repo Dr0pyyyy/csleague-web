@@ -25,7 +25,7 @@ export default async function CodePage(props: Props) {
   const locale = await pageLocale(props);
   const { id } = await props.params;
   const match = matches.find((item) => item.id === id);
-  if (!match?.code) notFound();
+  if (!match?.code || !match.teamA || !match.teamB) notFound();
   const t = await getTranslations('codePage');
   const preview = await getTranslations('preview');
   const [a, b] = [findTeam(match.teamA), findTeam(match.teamB)];
@@ -61,7 +61,8 @@ export default async function CodePage(props: Props) {
                 </p>
                 <CopyButton value={match.code.value} label={t('copy')} copied={t('copied')} failed={t('copyFailed')} />
               </div>
-              <p className="mt-4 text-[14px] leading-[21px] text-mu">{t('note')}</p>
+              {match.format !== 'Bo1' && <p className="mt-4 text-[15px] leading-6 text-iv">{t('series', { format: match.format, number: (match.games?.length ?? 0) + 1 })}</p>}
+              <p className="mt-2 text-[14px] leading-[21px] text-mu">{t('note')}</p>
             </section>
 
             <section aria-labelledby="how" className="mt-9">

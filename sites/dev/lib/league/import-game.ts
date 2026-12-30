@@ -1,3 +1,4 @@
+import { advance } from './bracket';
 import type { Game, Match, PlayerStats, Team } from './types';
 
 /** Obsah season.json: všechno, co smí vidět každý návštěvník. Bez kódů a bez Riot ID hráčů, kteří nedali souhlas. */
@@ -114,7 +115,7 @@ function apply(season: Season, rosters: Record<string, string[]>, data: unknown)
     games,
   };
   return {
-    season: { ...season, updated: file.ulozeno, matches: season.matches.map((item) => (item === match ? updated : item)) },
+    season: { ...season, updated: file.ulozeno, matches: advance(season.matches.map((item) => (item === match ? updated : item)), updated) },
     match: updated,
     game,
     number: file.cisloHry,

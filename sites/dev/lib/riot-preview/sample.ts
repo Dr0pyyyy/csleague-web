@@ -6,13 +6,13 @@ import season from './season.json';
 /**
  * TESTOVACÍ DATA pro náhledy obrazovek ve verzi pro Riot. Nic z toho není skutečné a nic nepochází
  * z Riot API. Riot ID mají vždy #TEST, žádné hodnocení, žádní komentátoři ani účty na Discordu.
- * „Teď“ je v náhledu pátek 19. 2. 2027 večer.
+ * „Teď“ je v náhledu sobota 27. 2. 2027 večer, hraje se čtvrtfinále.
  *
  * season.json: týmy, zápasy a výsledky, tedy to, co smí vidět každý. Mění se po každém zápase.
  * admin.json: Riot ID celých soupisek, kódy, souhlasy zástupců a log. Se skutečnými daty nesmí do repa ani na web.
  */
 export const RIOT_TAG = '#TEST';
-export const TODAY = '2027-02-19T18:45:00+01:00';
+export const TODAY = '2027-02-27T18:45:00+01:00';
 
 export const seasonData = season as Season;
 export const teams: Team[] = seasonData.teams;

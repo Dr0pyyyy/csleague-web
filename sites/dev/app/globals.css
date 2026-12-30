@@ -357,5 +357,5 @@ html:has(.site-header :focus) { scroll-padding-top: 0; }
 .toc-scroll { scrollbar-width: none; }
 
 .menu::backdrop { background: var(--color-bk); }
-.login-dialog::backdrop { background: rgba(10, 5, 4, 0.8); }
-html:has(.menu[open], .login-dialog[open]) { overflow: hidden; }
+.login-dialog::backdrop, .team-panel::backdrop { background: rgba(10, 5, 4, 0.8); }
+html:has(.menu[open], .login-dialog[open], .team-panel[open]) { overflow: hidden; }

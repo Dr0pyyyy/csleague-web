@@ -19,18 +19,19 @@ export async function generateMetadata(props: PageProps) {
 export default async function AdminPage(props: PageProps) {
   const locale = await pageLocale(props);
   const t = await getTranslations('adminPage');
+  const league = await getTranslations('league');
   const noAction = (await getTranslations('preview'))('noAction');
   const required = (await getTranslations('registrationPage'))('required');
   const today = matches.filter((match) => dayKey(match.scheduledAt) === dayKey(TODAY));
   // Ručně se zapisuje rozehraný zápas, jinak nejbližší další. Když je dnes všechno odehrané, formulář není.
   const open = today.find((match) => match.status === 'live') ?? today.find((match) => match.status === 'scheduled');
-  const pair = open && [findTeam(open.teamA), findTeam(open.teamB)];
+  const pair = open?.teamA && open.teamB && [findTeam(open.teamA), findTeam(open.teamB)];
   const formId = anchorId('vysledek', locale);
 
   return (
     <AdminShell
       section="today"
-      lead={t('lead', { date: `${formatWeekday(TODAY, locale, 'long')} ${formatDate(TODAY, locale)}`, count: today.length })}
+      lead={t('lead', { date: `${formatWeekday(TODAY, locale, 'long')} ${formatDate(TODAY, locale)}`, stage: league(today[0]!.phase).toLowerCase(), count: today.length })}
       actions={<PreviewButton message={noAction} className="btn btn-ghost">{t('newMatch')}</PreviewButton>}
     >
       <div className="grid gap-x-12 gap-y-14 min-[1360px]:grid-cols-[minmax(0,1fr)_360px]">

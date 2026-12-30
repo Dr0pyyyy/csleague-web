@@ -10,6 +10,7 @@ import { AdminShell } from '@/components/riot-preview/admin-shell';
 import { ImportGame } from '@/components/riot-preview/import-game';
 import { previewMetadata } from '@/components/riot-preview/preview-screen';
 import { dayKey, formatDate, formatWeekday } from '@/lib/league/format';
+import { standings } from '@/lib/league/standings';
 import type { Role, Team } from '@/lib/league/types';
 import { publicName } from '@/lib/league/view';
 import { pageLocale } from '@/lib/page-props';
@@ -47,7 +48,8 @@ export default async function AdminSectionPage(props: Props) {
     <PreviewButton message={noAction} className="btn btn-ghost">{t(key)}</PreviewButton>
   );
   const messages = await getMessages();
-  const finished = matches.filter((match) => match.status === 'finished');
+  const finished = matches.filter((match) => match.status === 'finished').reverse();
+  const places = standings(teams, matches).map(({ team }) => team);
 
   switch (section) {
     case 'allMatches':
@@ -61,7 +63,7 @@ export default async function AdminSectionPage(props: Props) {
         <AdminShell section={section} lead={t('teamsLead')}>
           <TeamGrid>
             {teams.map((team) => (
-              <TeamCard key={team.slug} team={team} note={t('teamNote', { group: team.group, server: team.server, date: formatDate(team.registeredAt, locale) })}>
+              <TeamCard key={team.slug} team={team} note={t('teamNote', { place: places.indexOf(team) + 1, server: team.server, date: formatDate(team.registeredAt, locale) })}>
                 <PlayerRows team={team} by="role" head={[t('riotId'), t('onWeb')]} cells={(index, name) => [rosters[team.slug]![index], name]} />
               </TeamCard>
             ))}
@@ -71,13 +73,13 @@ export default async function AdminSectionPage(props: Props) {
     case 'codes':
       return (
         <AdminShell section={section} lead={t('codesLead')}>
-          <AdminMatches view="codes" matches={matches.filter((match) => match.status !== 'finished')} />
+          <AdminMatches view="codes" matches={matches.filter((match) => match.status !== 'finished' && match.teamA && match.teamB)} />
         </AdminShell>
       );
     case 'results':
       return (
         <AdminShell section={section} lead={t('resultsLead')} actions={button('forfeit')}>
-          <NextIntlClientProvider messages={{ adminPage: messages.adminPage, league: messages.league }}>
+          <NextIntlClientProvider messages={{ adminPage: messages.adminPage }}>
             <ImportGame season={seasonData} rosters={rosters} sample={sampleGame} />
           </NextIntlClientProvider>
           <h2 className="mt-12 mb-5 text-[32px] leading-none text-iv">{t('finishedMatches')}</h2>

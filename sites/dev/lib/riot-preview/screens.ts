@@ -1,6 +1,6 @@
 // Bez importu testovacích dat: tenhle soubor používá i menu, data se nesmí dostat do veřejného webu.
 export const MATCH_ID = 'nn-mf';
-export const CODE_MATCH_ID = 'nn-tt';
+export const CODE_MATCH_ID = 'pp-vv';
 export const TEAM_SLUG = 'nexus-ninjas';
 /** Zjevně testovací token místo podepsaného odkazu z e-mailu. */
 export const PLAYER_TOKEN = 'test';

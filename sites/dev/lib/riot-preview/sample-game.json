@@ -1,15 +1,15 @@
 {
-  "id": "h1803057720000",
+  "id": "h1803748920000",
   "verze": 1,
-  "serie": "s1803057720000",
-  "ulozeno": "2027-02-19T17:55:00.000Z",
-  "cisloHry": 1,
+  "serie": "s1803748920000",
+  "ulozeno": "2027-02-27T17:55:00.000Z",
+  "cisloHry": 2,
   "zapas": {
     "liga": "CSL",
     "sezona": "First Blood",
     "nazev": "FK vs BA",
-    "popisek": "Group B",
-    "format": 1,
+    "popisek": "Quarterfinal 2",
+    "format": 3,
     "tymy": {
       "A": {
         "nazev": "Flash do kamene",
@@ -21,14 +21,14 @@
       }
     },
     "skorePoHre": {
-      "A": 1,
+      "A": 2,
       "B": 0
     }
   },
   "modra": "A",
   "vitez": "A",
   "hra": {
-    "zacatek": "2027-02-19T17:22:00.000Z",
+    "zacatek": "2027-02-27T17:22:00.000Z",
     "delka": 1934,
     "modra": {
       "killy": 19,

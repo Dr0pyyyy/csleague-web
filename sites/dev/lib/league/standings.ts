@@ -1,36 +1,32 @@
-import type { GroupId, Match, Team } from './types';
+import type { Match, Team } from './types';
 
-export type StandingsRow = { team: Team; wins: number; losses: number; scoreFor: number; scoreAgainst: number };
+export type SwissResult = { match: Match; opponent: string; won: boolean };
+export type StandingsRow = { team: Team; wins: number; losses: number; opponentWins: number; results: SwissResult[] };
 
-/** Tabulka skupiny podle pravidla 3.5: výhry, vzájemný zápas, rozdíl skóre. Dodatečný zápas řeší admin. */
-export function standings(group: GroupId, teams: Team[], matches: Match[]): StandingsRow[] {
-  const played = matches.filter((m) => m.phase === `group${group}` && m.status === 'finished' && m.score);
-  const rows = teams
-    .filter((team) => team.group === group)
-    .map((team): StandingsRow => {
-      const row = { team, wins: 0, losses: 0, scoreFor: 0, scoreAgainst: 0 };
-      for (const { teamA, teamB, score } of played) {
-        if (!score || (teamA !== team.slug && teamB !== team.slug)) continue;
-        const [own, other] = teamA === team.slug ? [score.a, score.b] : [score.b, score.a];
-        row.scoreFor += own;
-        row.scoreAgainst += other;
-        if (own > other) row.wins++;
-        else row.losses++;
-      }
-      return row;
+/** Kolik týmů postupuje ze Swissu do play-off. */
+export const PLAYOFF_SPOTS = 8;
+
+/** Tabulka Swissu: výhry, pak součet výher soupeřů, pak vzájemný zápas. Neodehrané zápasy se nepočítají. */
+export function standings(teams: Team[], matches: Match[]): StandingsRow[] {
+  const played = matches.filter((match) => match.phase === 'swiss' && match.status === 'finished' && match.score);
+  const rows = teams.map((team): StandingsRow => {
+    const results = played.flatMap((match): SwissResult[] => {
+      const { teamA, teamB, score } = match;
+      if (teamA !== team.slug && teamB !== team.slug) return [];
+      const first = teamA === team.slug;
+      return [{ match, opponent: (first ? teamB : teamA)!, won: score!.a > score!.b === first }];
     });
-  const headToHead = (x: Team, y: Team) => {
-    const match = played.find((m) => [m.teamA, m.teamB].includes(x.slug) && [m.teamA, m.teamB].includes(y.slug));
-    if (!match?.score) return 0;
-    const diff = match.score.a - match.score.b;
-    return match.teamA === x.slug ? -diff : diff;
-  };
-  return rows.sort((x, y) => {
-    const byWins = y.wins - x.wins;
-    if (byWins) return byWins;
-    // Vzájemný zápas rozhoduje jen mezi dvěma týmy, ve trojici může být do kruhu.
-    const tied = rows.filter((row) => row.wins === x.wins);
-    const direct = tied.length === 2 ? headToHead(x.team, y.team) : 0;
-    return direct || y.scoreFor - y.scoreAgainst - (x.scoreFor - x.scoreAgainst);
+    const wins = results.filter(({ won }) => won).length;
+    return { team, wins, losses: results.length - wins, opponentWins: 0, results };
   });
+  const winsOf = new Map(rows.map(({ team, wins }) => [team.slug, wins]));
+  for (const row of rows) row.opponentWins = row.results.reduce((sum, { opponent }) => sum + (winsOf.get(opponent) ?? 0), 0);
+  const direct = (x: StandingsRow, y: StandingsRow) => {
+    const result = x.results.find(({ opponent }) => opponent === y.team.slug);
+    return result ? (result.won ? -1 : 1) : 0;
+  };
+  const compare = (x: StandingsRow, y: StandingsRow) => y.wins - x.wins || y.opponentWins - x.opponentWins;
+  // Vzájemný zápas rozhoduje jen mezi dvěma týmy, ve trojici může být do kruhu.
+  const pair = (x: StandingsRow) => rows.filter((row) => compare(row, x) === 0).length === 2;
+  return [...rows].sort((x, y) => compare(x, y) || (pair(x) ? direct(x, y) : 0));
 }

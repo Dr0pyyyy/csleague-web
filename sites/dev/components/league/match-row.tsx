@@ -1,13 +1,17 @@
 import Link from 'next/link';
 import { Tag } from './tag';
+import { TeamButton } from './team-panel';
+
+/** Tým v zápase. Bez slug a tagu je to budoucí vítěz jiného zápasu. */
+export type MatchSide = { slug?: string; name: string; tag?: string };
 
 export type MatchRowView = {
   id: string;
   href?: string;
   main: string;
   format: string;
-  a: { name: string; tag: string };
-  b: { name: string; tag: string };
+  a: MatchSide;
+  b: MatchSide;
   score?: string;
   status: string;
   tone: 'muted' | 'plain' | 'live';
@@ -43,11 +47,16 @@ export function MatchRow({ match }: { match: MatchRowView }) {
   );
 }
 
-function TeamName({ name, tag, side }: { name: string; tag: string; side: 'a' | 'b' }) {
+function TeamName({ slug, name, tag, side }: MatchSide & { side: 'a' | 'b' }) {
   return (
-    <p className={`flex items-center gap-2.5 font-display text-[18px] leading-none font-black text-iv uppercase md:text-[22px] ${side === 'a' ? 'justify-end text-right' : 'flex-row-reverse justify-end'}`}>
-      {name}
-      <Tag>{tag}</Tag>
+    <p className={`flex ${side === 'a' ? 'justify-end text-right' : ''}`}>
+      <TeamButton
+        slug={slug}
+        className={`relative z-1 flex min-h-11 items-center gap-2.5 ${tag ? 'font-display text-[18px] leading-none font-black text-iv uppercase md:text-[22px]' : 'text-[15px] leading-5 text-mu'} ${side === 'a' ? '' : 'flex-row-reverse'}`}
+      >
+        {name}
+        {tag && <Tag>{tag}</Tag>}
+      </TeamButton>
     </p>
   );
 }
