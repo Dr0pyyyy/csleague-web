@@ -10,7 +10,7 @@ import { getTestSession, saveDraft, setField, submitDraft, useTestSession, type 
  * Políčka nemají `name`, takže ani bez JavaScriptu se jejich obsah nedostane do adresy.
  */
 const fieldsOf = (form: HTMLFormElement) =>
-  [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[id]:not([readonly]):not([data-test-name]), select[id]')];
+  [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[id]:not([readonly]):not([type=radio]):not([data-test-name]), select[id]')];
 
 const valuesOf = (form: HTMLFormElement): Draft =>
   Object.fromEntries(fieldsOf(form).map((field) => [field.id, field instanceof HTMLInputElement && field.type === 'checkbox' ? field.checked : field.value]));
@@ -31,8 +31,8 @@ export function FlowForm({
   testMissing?: ReactNode;
   /** Zpráva po odeslání zkušební přihlášky podle toho, jak dopadlo. */
   testDone?: Record<SubmitResult, ReactNode>;
-  /** Zpráva místo přechodu dál; u `checkbox` záleží na tom, jestli je políčko s tímhle id zaškrtnuté. */
-  done?: ReactNode | { checkbox: string; checked: ReactNode; unchecked: ReactNode };
+  /** Zpráva místo přechodu dál. */
+  done?: ReactNode;
   className?: string;
   children: ReactNode;
 }) {
@@ -78,10 +78,7 @@ export function FlowForm({
         }
         if (session && testDone) return setMessage(testDone[submitDraft()]);
         if (!done) return router.push(next);
-        if (typeof done === 'object' && 'checkbox' in done) {
-          const box = event.currentTarget.querySelector<HTMLInputElement>(`#${done.checkbox}`);
-          setMessage(box?.checked ? done.checked : done.unchecked);
-        } else setMessage(done);
+        setMessage(done);
       }}
     >
       {children}

@@ -35,7 +35,6 @@ export const FOOTER_COLUMNS = [
     links: [
       { key: 'firstBlood', href: '/first-blood' },
       { key: 'register', href: '/prihlaska' },
-      { key: 'playIns', href: '/first-blood#3-3' },
     ],
   },
   {
@@ -45,13 +44,13 @@ export const FOOTER_COLUMNS = [
       { key: 'terms', href: '/podminky' },
       { key: 'privacy', href: '/ochrana-udaju' },
       { key: 'cookies', href: COOKIE_SETTINGS },
-      { key: 'deletion', href: '/ochrana-udaju#7' },
+      { key: 'deletion', href: '/ochrana-udaju#11' },
     ],
   },
 ] as const;
 
 // Povinné texty z kapitoly 10. Neupravovat a nepřekládat, na každé stránce jsou oba.
 export const RIOT_NOTICE_CS =
-  'CSL není oficiální akcí Riot Games a Riot Games ji nepodporuje ani neschvaluje. League of Legends a Riot Games jsou ochranné známky společnosti Riot Games, Inc. Zveřejňujeme pouze výsledky zápasů ligy a aktuální herní jména hráčů, kteří k tomu dali souhlas.';
+  'CSL není oficiální akcí Riot Games a Riot Games ji nepodporuje ani neschvaluje. League of Legends a Riot Games jsou ochranné známky společnosti Riot Games, Inc.';
 export const RIOT_NOTICE_EN =
   "CSL isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.";

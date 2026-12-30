@@ -222,9 +222,9 @@
  * Lišta náhledu (jen verze pro Riot) je pevně dole, aby bylo na každém místě stránky vidět, že jde
  * o náhled. Stránka si pro ni nechává místo, takže nic nezakryje, ani prvek s fokusem.
  */
-.preview-bar { height: 96px; }
-html:has(.preview-bar) { scroll-padding-bottom: 108px; }
-body:has(.preview-bar) { padding-bottom: 96px; }
+.preview-bar { height: 124px; }
+html:has(.preview-bar) { scroll-padding-bottom: 136px; }
+body:has(.preview-bar) { padding-bottom: 124px; }
 @media (min-width: 64rem) {
   .preview-bar { height: 48px; }
   html:has(.preview-bar) { scroll-padding-bottom: 60px; }
@@ -236,7 +236,7 @@ body:has(.preview-bar) { padding-bottom: 96px; }
  * zprávami; okna <dialog> jsou vždy nahoře. Nic neblokuje: stránka dole dostane stejně velké místo navíc.
  */
 :root { --preview-bar: 0px; --consent-gap: 0px; }
-:root:has(.preview-bar) { --preview-bar: 96px; }
+:root:has(.preview-bar) { --preview-bar: 124px; }
 @media (min-width: 48rem) { :root { --consent-gap: 32px; } }
 @media (min-width: 64rem) { :root:has(.preview-bar) { --preview-bar: 48px; } }
 .consent {

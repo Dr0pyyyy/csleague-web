@@ -4,12 +4,11 @@ import { feeder, PLAYOFF, winner } from '@/lib/league/bracket';
 import { importGame, type ImportResult, type Season } from '@/lib/league/import-game';
 import { standings } from '@/lib/league/standings';
 import type { Match, Team } from '@/lib/league/types';
-import { adminLog, guardianConsents, matches, registration, rosters, seasonData, teams } from '@/lib/riot-preview/sample';
+import { adminLog, exclusions, matches, minors, registration, rosters, seasonData, teams } from '@/lib/riot-preview/sample';
 import sampleGame from '@/lib/riot-preview/sample-game.json';
 import { CHAIN, neighbours, RIOT_MENU, SCREENS } from '@/lib/riot-preview/screens';
 import cs from '@/messages/riot-preview/cs.json';
 import en from '@/messages/riot-preview/en.json';
-import { sourceLines } from '../source';
 
 describe('datum a čas', () => {
   test.each([
@@ -143,7 +142,7 @@ describe('zápis hry z ovládací aplikace', () => {
 });
 
 describe('testovací data pro Riot', () => {
-  const everything = JSON.stringify({ teams, matches, registration, adminLog, rosters, sampleGame, cs, en });
+  const everything = JSON.stringify({ exclusions, minors, teams, matches, registration, adminLog, rosters, sampleGame, cs, en });
 
   test('Riot ID a kódy jsou zjevně testovací', () => {
     expect(registration.roster).toHaveLength(5);
@@ -151,27 +150,41 @@ describe('testovací data pro Riot', () => {
     for (const { code } of matches) if (code) expect(code.value).toContain('TEST');
     // Žádné jiné Riot ID ani e-mail na skutečnou doménu.
     expect(everything.match(/\w#(?!TEST|tagLine)\w+/g)).toBeNull();
-    expect(everything.match(/[\w.]+@[\w.]+/g)).toEqual(['captain@example.com']);
+    expect(new Set(everything.match(/[\w.]+@[\w]+\.\w+/g))).toEqual(new Set(['captain@example.com', 'info@csleague.cz']));
   });
 
-  test('nikde není hodnocení, komentátor ani účet na Discordu', () => {
-    expect(everything).not.toMatch(/\b(MMR|LP|iron|bronze|silver|platinum|emerald|diamond|grandmaster|challenger)\b/i);
+  test('každý hráč má jméno, herní jméno a rank bez LP, nikde není MMR ani průměr týmu', () => {
+    const players = teams.flatMap((team) => team.players);
+    for (const { name, gameName, rank } of players) {
+      expect(name).toMatch(/^[A-Z][a-z]+ [A-Z][a-z]+$/);
+      expect(gameName.trim()).not.toBe('');
+      expect(rank).toMatch(/^(?:(?:Iron|Bronze|Silver|Gold|Platinum|Emerald|Diamond) (?:IV|I{1,3})|Master|Grandmaster|Challenger)$/);
+    }
+    expect(new Set(players.map(({ name }) => name)).size).toBe(players.length);
+    for (const team of teams) expect(Object.keys(team).filter((key) => /rank|average|mmr/i.test(key))).toEqual([]);
+    expect(everything).not.toMatch(/\b(MMR|ELO|LP)\b|průměr|average/i);
+  });
+
+  test('u vyloučení je jen herní jméno a délka a hráč není na žádné soupisce', () => {
+    const names = teams.flatMap((team) => team.players.map(({ gameName }) => gameName));
+    for (const exclusion of exclusions) {
+      expect(Object.keys(exclusion).sort()).toEqual(['from', 'gameName']);
+      expect(names).not.toContain(exclusion.gameName);
+    }
+  });
+
+  test('nikde není komentátor ani účet na Discordu', () => {
     expect(everything).not.toMatch(/komentuj|commentator|@ondra|novotny_jan|production key,|produkční klíč,/i);
   });
 
   test('soupisky v admin.json sedí se season.json', () => {
     for (const team of teams) {
       expect(rosters[team.slug]).toHaveLength(team.players.length);
-      team.players.forEach(({ gameName }, index) => gameName && expect(rosters[team.slug]![index]).toBe(`${gameName}#TEST`));
-      for (const index of guardianConsents[team.slug] ?? []) expect(team.players[index]).toBeDefined();
+      team.players.forEach(({ gameName }, index) => expect(rosters[team.slug]![index]).toBe(`${gameName}#TEST`));
+      for (const { player } of minors[team.slug] ?? []) expect(team.players[player]).toBeDefined();
     }
     // Kódy a Riot ID do veřejného souboru nepatří.
     expect(JSON.stringify(seasonData)).not.toMatch(/#TEST|TEST-CODE/);
-  });
-
-  test('tým bez souhlasu nemá v datech jména', () => {
-    const anonymous = teams.filter((team) => team.players.every((player) => !player.gameName));
-    expect(anonymous.length).toBeGreaterThanOrEqual(1);
   });
 
   test('každý tým hraje v den jen jednou, ve Swissu v každém kole a nikdy dvakrát se stejným soupeřem', () => {
@@ -198,15 +211,9 @@ describe('testovací data pro Riot', () => {
   });
 });
 
-test('věta o odvolání souhlasu je doslova z Ochrany údajů', () => {
-  for (const [text, file] of [[cs.playerPage.withdrawalText, 'ochrana-udaju.md'], [en.playerPage.withdrawalText, 'en/ochrana-udaju.md']] as const) {
-    expect(sourceLines(file).some((line) => line.includes(text)), file).toBe(true);
-  }
-});
-
 test('menu a pořadí obrazovek podle zadání', () => {
   expect(RIOT_MENU.map(({ key }) => en.screens[key])).toEqual(['Matches', 'Match', 'Tournament code', 'Team', 'Registration', 'Admin', 'Rules', 'Terms', 'Privacy', 'Contact']);
-  expect(CHAIN).toEqual(['login', 'registration1', 'registration2', 'registration3', 'confirm', 'consent', 'admin', 'matches', 'code', 'match', 'team']);
+  expect(CHAIN).toEqual(['login', 'registration1', 'registration2', 'registration3', 'confirm', 'admin', 'matches', 'code', 'match', 'team']);
   expect(Object.keys(SCREENS).sort()).toEqual([...CHAIN, 'teams'].sort());
   expect(neighbours('login')).toEqual({ previous: undefined, next: 'registration1' });
   expect(neighbours('team')).toEqual({ previous: 'match', next: undefined });

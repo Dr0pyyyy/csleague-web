@@ -1,12 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { MatchRow } from '@/components/league/match-row';
+import { PlayerName } from '@/components/league/player-name';
 import { TeamLogo } from '@/components/league/tag';
 import { PreviewScreen, previewMetadata } from '@/components/riot-preview/preview-screen';
 import { winner } from '@/lib/league/bracket';
 import { formatDate } from '@/lib/league/format';
 import { standings } from '@/lib/league/standings';
-import { matchRow, publicName } from '@/lib/league/view';
+import { matchRow } from '@/lib/league/view';
 import { pageLocale } from '@/lib/page-props';
 import { findTeam, matches, teams } from '@/lib/riot-preview/sample';
 
@@ -47,7 +48,7 @@ export default async function TeamPage(props: Props) {
             <h1 className="text-[40px] leading-none text-cr md:text-[64px]">{team.name}</h1>
             <p className="mt-4 flex flex-wrap gap-x-7 text-[16px] leading-7 text-iv">
               <span>{team.server}</span>
-              <span>{t('captain', { name: publicName(team.players, 0, league('player')) })}</span>
+              <span>{t('captain', { name: team.players[0]!.gameName })}</span>
               <span>{t('place', { place })}</span>
             </p>
             <p className="mt-2 text-[15px] leading-6 text-mu">{t('registered', { date: formatDate(team.registeredAt, locale) })}</p>
@@ -62,13 +63,10 @@ export default async function TeamPage(props: Props) {
           <section aria-labelledby="roster">
             <h2 id="roster" className="h2 border-b border-line pb-2.5">{t('roster')}</h2>
             <ul>
-              {team.players.map((player, index) => (
-                <li key={player.role} className="grid min-h-[58px] grid-cols-[92px_1fr] items-center gap-x-3 border-b border-line py-2.5 md:grid-cols-[128px_1fr_auto]">
+              {team.players.map((player) => (
+                <li key={player.role} className="grid min-h-[58px] grid-cols-[92px_1fr] items-center gap-x-3 border-b border-line py-2.5 md:grid-cols-[128px_1fr]">
                   <span className="text-[15px] text-mu">{league(player.role === 'sub1' && team.players.length === 6 ? 'sub' : player.role)}</span>
-                  <span className={`font-display text-[24px] leading-none font-black uppercase ${player.gameName ? 'text-iv' : 'text-dm'}`}>
-                    {publicName(team.players, index, league('player'))}
-                  </span>
-                  <span className="col-start-2 text-[13px] leading-5 text-dm md:col-start-3">{t(player.gameName ? 'verified' : 'noConsent')}</span>
+                  <PlayerName player={player} className="font-display text-[24px] leading-none font-black uppercase" />
                 </li>
               ))}
             </ul>

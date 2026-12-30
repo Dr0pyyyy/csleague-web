@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { VideoEmbed } from '@/components/consent/VideoEmbed';
 import { Games } from '@/components/league/games';
 import { LiveDot } from '@/components/league/live-dot';
+import { PlayerName } from '@/components/league/player-name';
 import { Tag } from '@/components/league/tag';
 import { PreviewButton } from '@/components/riot-preview/actions';
 import { Lobby, type LobbySide } from '@/components/riot-preview/lobby';
@@ -12,7 +13,7 @@ import { PreviewScreen, previewMetadata } from '@/components/riot-preview/previe
 import { anchorId, localePath } from '@/i18n/paths';
 import { formatDate, formatDuration, formatGold, formatTime, formatWeekday } from '@/lib/league/format';
 import type { Game, PlayerStats, Team } from '@/lib/league/types';
-import { lobbyLabels, publicName, stageName } from '@/lib/league/view';
+import { lobbyLabels, stageName } from '@/lib/league/view';
 import { feeder } from '@/lib/league/bracket';
 import { pageLocale } from '@/lib/page-props';
 import lobbyGames from '@/lib/riot-preview/lobby-games.json';
@@ -51,7 +52,7 @@ export default async function MatchPage(props: Props) {
     const side = (team: Team): LobbySide => ({
       name: team.name,
       tag: team.tag,
-      players: ROLES.map((role, index) => ({ role: league(role), name: publicName(team.players, index, league('player')) })),
+      players: ROLES.map((role, index) => ({ role: league(role), name: <PlayerName player={team.players[index]!} /> })),
     });
     const next = matches.find((item) => (['a', 'b'] as const).some((key) => {
       const from = feeder(item.phase, item.slot ?? 0, key);
@@ -70,7 +71,7 @@ export default async function MatchPage(props: Props) {
                   <>
                     <Stats team={a} stats={won === 'a' ? game.win : game.lose} locale={locale} win={won === 'a'} />
                     <Stats team={b} stats={won === 'b' ? game.win : game.lose} locale={locale} win={won === 'b'} />
-                    <p className="mt-6 text-[14px] leading-[21px] text-dm">{t('consentNote')}</p>
+                    <p className="mt-6 text-[14px] leading-[21px] text-dm">{t('statsNote')}</p>
                   </>
                 );
                 return { a: { label: label(a), content: stats('a') }, b: { label: label(b), content: stats('b') } };
@@ -129,7 +130,7 @@ export default async function MatchPage(props: Props) {
             <Heading id={id('stats')} title={t('stats')} note={t('source')} />
             <Stats team={a} stats={game.stats.a} locale={locale} win={game.winner === 'a'} />
             <Stats team={b} stats={game.stats.b} locale={locale} win={game.winner === 'b'} />
-            <p className="mt-6 text-[14px] leading-[21px] text-dm">{t('consentNote')}</p>
+            <p className="mt-6 text-[14px] leading-[21px] text-dm">{t('statsNote')}</p>
           </section>
         </div>
 
@@ -264,13 +265,10 @@ async function Stats({ team, stats, locale, win }: { team: Team; stats: PlayerSt
           </thead>
           <tbody>
             {stats.map((row, position) => {
-              const index = row.player ?? position;
-              const player = team.players[index]!;
+              const player = team.players[row.player ?? position]!;
               return (
                 <tr key={position} className="border-b border-line text-mu">
-                  <th scope="row" className={`${cell} text-[16px] font-normal ${player.gameName ? 'text-iv' : 'text-dm'}`}>
-                    {publicName(team.players, index, league('player'))}
-                  </th>
+                  <th scope="row" className={`${cell} font-normal`}><PlayerName player={player} className="text-[16px]" /></th>
                   <td className={cell}>{league(ROLES[position]!)}</td>
                   <td className={`${cell} text-iv`}>{row.champion}</td>
                   <td className={cell}>{row.k} / {row.d} / {row.a}</td>

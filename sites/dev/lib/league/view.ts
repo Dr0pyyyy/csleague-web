@@ -5,15 +5,7 @@ import { localePath } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
 import { formatDate, formatDuration, formatTime, formatWeekday } from './format';
 import { feeder } from './bracket';
-import type { Match, Player, Team } from './types';
-
-/**
- * Jméno hráče pro web. Bez souhlasu se zveřejněním vždy „Hráč N“ podle stálého pořadí v týmu;
- * nikde jinde se jméno hráče skládat nesmí (kapitola 9 zadání).
- */
-export function publicName(players: Player[], index: number, playerLabel: string): string {
-  return players[index]?.gameName ?? `${playerLabel} ${index + 1}`;
-}
+import type { Match, Team } from './types';
 
 /** „Swiss, 3. kolo“, „Čtvrtfinále 2“ nebo „Finále“. */
 export async function stageName({ phase, round, slot }: Pick<Match, 'phase' | 'round' | 'slot'>, locale: Locale): Promise<string> {

@@ -19,7 +19,7 @@ type Texts = Record<
   string
 >;
 type Result = { label: string; content: ReactNode };
-export type LobbySide = { name: string; tag: string; players: { role: string; name: string }[] };
+export type LobbySide = { name: string; tag: string; players: { role: string; name: ReactNode }[] };
 
 /** Lobby přímo na stránce zápasu: vstup, ready check, kód každé hry a návrat do rozehraného zápasu. */
 export function Lobby({ texts: t, code, sides, results, gamesLabel, next, bracket, noAction }: {
@@ -138,9 +138,9 @@ export function Lobby({ texts: t, code, sides, results, gamesLabel, next, bracke
                 return (
                   <li key={slot} data-slot={slot} className="grid grid-cols-[62px_1fr_auto] items-center gap-3 border-b border-line py-2.5 text-[15px] leading-6">
                     <span className="text-[13px] text-dm">{role}</span>
-                    <span className="min-w-0 break-words text-iv">
+                    <span className="flex min-w-0 items-start gap-2">
                       {name}
-                      {slot === seat && <span className="ml-2 text-[13px] text-or">{t.you}</span>}
+                      {slot === seat && <span className="shrink-0 text-[13px] text-or">{t.you}</span>}
                     </span>
                     <span className={`text-right text-[14px] ${good ? 'text-ok' : 'text-dm'}`}>{label}</span>
                   </li>

@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/routing';
 const TABS = [
   { key: 'tabTerms', href: '/podminky' },
   { key: 'tabPrivacy', href: '/ochrana-udaju' },
-  { key: 'tabDeletion', href: '/ochrana-udaju#7' },
+  { key: 'tabDeletion', href: '/ochrana-udaju#11' },
 ] as const;
 
 export async function LegalTabs({ current, locale }: { current: string; locale: Locale }) {

@@ -1,75 +1,111 @@
-# First Blood rules (version 1.0, effective from 15 January 2027)
+# CSL Tournament Rules (version 1.0, effective from 15 January 2027)
 
-## 1. General provisions
+*This is a translation for information only. In the event of any discrepancy, the Czech version prevails.*
 
-1.1 These rules apply to the First Blood tournament and to all competitions organised by CSL. By registering a team, the captain and every player confirm that they have read the rules and agree to them.
+## 1. Introductory provisions
 
-1.2 The organiser is CSL (see About the league). The organiser reserves the right to amend the rules; a change applies from the publication of the new version on this page and is announced on Discord. Matches already in progress are completed under the version that was in force when they began.
+1.1 These rules (the “**Rules**”) apply to all Tournaments. For each Tournament, the Organiser also issues a **tournament sheet**, which sets out in particular the name, dates, game server, Official Start, format, seeding conditions, Entry Fee and prizes. The Organiser publishes the tournament sheet on the Website before registration opens. In the event of any conflict, the tournament sheet prevails over these Rules.
 
-1.3 Participation is free of charge. The entry fee is CZK 0.
+1.2 The Captain and every Player confirm the Rules and the tournament sheet independently in their own Account.
 
-## 2. Participation and rosters
+1.3 The Organiser is Adam Koutný, company ID (IČO) 24416371. After the registration deadline, the Organiser may amend the Rules or the tournament sheet only because of an obvious error, safety, a statutory requirement or a requirement of Riot Games. It publishes the amendment on the Website and notifies the Captains. A Match in progress is completed under the version in force at the time it started.
 
-2.1 A team consists of 5 players and up to 2 substitutes. Each player registers with their Riot ID (gameName#tagLine) on the EUNE or EUW server, as selected for the tournament.
+1.4 Capitalised terms have the meaning set out in the Terms of Use.
 
-2.2 A player must have an account of level 30 or higher, at least 50 ranked games played and an account with no active penalty from Riot Games.
+## 2. Participation and Rosters
 
-2.3 Each player can be on the roster of only one team in a single tournament. An admin or a caster must not play in a tournament they run or commentate on.
+2.1 A Team consists of 5 Players and no more than 2 substitutes. Every Player registers in their own Account and states their own Riot ID in the form gameName#tagLine on the server on which the Tournament is played. Whether an account on the Challengermode Platform connected to the Game Account is also required is set out in the tournament sheet.
 
-2.4 The roster is locked at the registration deadline. After the deadline, a substitute can be changed only with an admin's consent and no later than 24 hours before a match.
+2.2 A Player's Game Account must be at least level 30 and must not be subject to an ongoing penalty imposed by Riot Games. Further conditions, for example the number of games played or a limit based on rank, are set out in the tournament sheet.
 
-2.5 The minimum age is 16. A player under 18 provides the consent of a legal guardian using a form that we send them after registration.
+2.3 A Player may be listed in the Roster of only one Team in a single Tournament. An Admin or a caster must not participate in a Tournament that they run or commentate on.
 
-## 3. Seeding and format
+2.4 The Roster closes at the registration deadline. After the deadline, a substitute may be replaced only with the consent of an Admin and no later than 24 hours before a Match. A new Player must meet all conditions of participation, including clause 2.5, before playing.
 
-3.1 Teams whose five players average Emerald IV or higher receive a direct spot. We calculate the average from the higher of the values for the current and the previous split; an admin verifies the rating after the deadline and we do not publish it to players.
+2.5 A person who has reached the age of 15 may participate in a Tournament. A Player under the age of 18 may participate only with the Guardian's Consent under clause 3.2 of the Terms of Use.
 
-3.2 A team can have at most two players in Master or higher.
+## 3. Seeding of Teams and format
 
-3.3 The other teams play open play-ins for the four remaining spots. The play-ins are played as Bo1 double elimination.
+3.1 The number of Teams, the method of seeding, the format of Matches and the ranking in the event of a tie are set out in the tournament sheet.
 
-3.4 Eight teams are drawn into two groups of four. In the group, everyone plays everyone in Bo1, and the top two advance to the play-offs. The semi-finals are Bo3, the final is Bo5.
+3.2 If seeding depends on the ranks of Players, only the official rank assigned by Riot Games is used. An Admin verifies it. The tournament sheet sets out the method of calculation so that it can be reviewed. The average rank of a Team is not published.
 
-3.5 The order in the group is decided by the number of wins, then the head-to-head match, then the score difference, then an additional Bo1 match.
+## 4. Course of a Match
 
-## 4. Course of a match
+4.1 Matches are played in Tournament Draft mode and are set up through the Challengermode Platform. Players receive the Match code in the lobby on that platform after everyone has confirmed that they are ready. The code is valid only for the relevant game and must not be disclosed to persons who are not taking part in the Match.
 
-4.1 Matches are played in Tournament Draft through a tournament code, which the captain finds on the match page no earlier than 15 minutes before the start. The code is valid only for the given match.
+4.2 The Team must be ready in the lobby no later than 10 minutes after the scheduled start of the Match. If it is not ready within 15 minutes and does not excuse its absence, an Admin declares the Match forfeited.
 
-4.2 A team must be ready in the lobby no later than 10 minutes after the official start. After 15 minutes without an excuse, an admin declares the match forfeited.
+4.3 Each Team may use pauses with a total length of 10 minutes in a single game. The Team announces a pause and the reason for it in the game and to an Admin in the Discord service.
 
-4.3 Each team has 10 minutes of pause in total available in one game. A pause must be announced in the game and to an admin on Discord, with the reason.
+4.4 A game may be replayed (remake) only up to 3:00 of game time and in the event of a proven technical fault on the side of a Player or the server. An Admin decides on a remake.
 
-4.4 A remake is possible up to 3:00 of game time in the event of a demonstrable technical fault on the side of a player or the server. An admin decides on a remake.
+4.5 The Organiser records the result of a Match and the Statistics under clause 9.3 of the Terms of Use. If the result is not published within 10 minutes after the end of the Match, or if it is incorrect, the Captain of the winning Team sends an Admin a screenshot of the results screen. An Admin may also request this screenshot in other cases.
 
-4.5 The result is loaded from the Riot API automatically. If the data does not load within 10 minutes, the captain of the winning team uploads a screenshot of the results screen.
+## 5. Forfeits, penalties and appeals
 
-## 5. Forfeits and penalties
+5.1 A forfeited Match is recorded without game data with a result of 1:0 in the Bo1 format, 2:0 in the Bo3 format and 3:0 in the Bo5 format. Two forfeits in a single Tournament result in the exclusion of the Team.
 
-5.1 A forfeit is recorded as a 1:0 win without game data. Two forfeits in one tournament mean that the team is excluded.
+5.2 Playing on another person's account, deliberate delay and a prearranged result lead to the exclusion of the Player from the current and the following Tournament.
 
-5.2 Playing on someone else's account, deliberate stalling and a fixed result lead to the player's exclusion from the current and the following CSL competition.
+5.3 The following applies to the imposition of penalties and to appeals:
 
-5.3 An admin's decision can be appealed within 24 hours at info@csleague.cz. The appeal is assessed by a different admin from the one who made the decision. We publish the decision and the reasons for it on Discord.
+a) An Admin notifies the Player or the Captain of the penalty, stating the reason and the relevant article of the Rules.
 
-## 6. Conduct
+b) An appeal may be lodged at info@csleague.cz within 24 hours of the notification. It is assessed by a person who did not decide on the penalty.
 
-6.1 Players, casters and admins behave in chat, on Discord and on stream without insults, threats and discrimination. An admin deals with a breach by a warning and, if it is repeated, by exclusion.
+c) Lodging an appeal does not have suspensive effect.
 
-6.2 Betting on CSL matches is prohibited for players, admins and casters.
+d) The reasons are communicated only to the persons concerned by the decision.
 
-6.3 Team names and in-game names must not be vulgar or offensive, nor imitate existing organisations. The organiser can reject a name.
+e) Measures taken by the operator of the Challengermode Platform, for example the blocking of an account, are decided by that operator. An appeal under these Rules does not apply to them.
 
-## 7. Prizes
+5.4 The following applies to the publication of penalties:
 
-7.1 The winner of First Blood receives a direct spot in Split 1 and a trophy. We will announce non-cash prizes from partners before the start of the tournament.
+a) **Forfeits and the exclusion of a Team** are apparent from the results.
 
-7.2 First Blood has no cash prize. If the value of a non-cash prize for one player exceeds CZK 10,000, the organiser pays the withholding tax as required by law and informs the player.
+b) **The exclusion of a Player** is published by the Organiser on the Website after the period for an appeal has expired without an appeal, or after the appeal has been decided. Only the In-game Name and the length of the penalty are published. The Player's real name, the reason and the number of the article of the Rules are not stated.
 
-## 8. Data protection and publication
+c) **A warning** is not published.
 
-8.1 Through registration we process name, e-mail, Discord and Riot ID to organise the competition. Details are in the Privacy policy.
+d) The reason for a penalty, evidence, health reasons and private circumstances are not published.
 
-8.2 On the website and in the stream we display a player's current in-game name, their role and statistics from league matches only with consent, which can be withdrawn at any time in their profile or by e-mail. We do not display MMR or historical in-game names.
+e) Before publication, an Admin assesses whether it is proportionate for the particular Player and gives them the opportunity to comment. If publication is not proportionate, the In-game Name is not stated.
 
-8.3 Matches are streamed and archived. By registering, the player agrees to the publication of the recording.
+f) The Organiser removes the record of a penalty after the penalty ends, no later than 12 months after the decision.
+
+## 6. Rules of conduct
+
+6.1 In chat, in the Discord service and in the Stream, Players, casters and Admins must refrain from insults, threats, harassment and discrimination. An Admin deals with a breach by a warning and, if repeated, by exclusion.
+
+6.2 Players, Admins and casters are prohibited from betting on Matches.
+
+6.3 A Team name or an In-game Name must not be vulgar or offensive or imitate an existing organisation. The Organiser may reject a name.
+
+## 7. Entry Fee and prizes
+
+7.1 The obligation to pay an Entry Fee, its amount, the payer and the method of payment are set out in the tournament sheet and in the registration. The Entry Fee is collected and refunded by the Organiser, not by the Challengermode Platform. If no Entry Fee is stated, participation is free of charge.
+
+7.2 At least 70% of the Entry Fees collected is used for the prizes of the relevant Tournament. The division of prizes is set out in the tournament sheet.
+
+7.3 The Organiser refunds the Entry Fee if the Player or Team that paid it withdraws before the Official Start. **The right to a refund of the Entry Fee expires at the moment of the Official Start.** If the Organiser cancels the Tournament or ends a Player's participation because the Guardian's Consent has not been proven, it always refunds the Entry Fee. The Entry Fee is refunded within the period set in point 2.3 d) of the Terms of Use.
+
+7.4 The ranking and prizes are decided solely by the results of Matches, not by drawing lots or by the amount paid.
+
+7.5 Prizes are set out in the tournament sheet. If a prize is subject to a tax that the Organiser is required by law to withhold, it notifies the winner in advance.
+
+## 8. Stream and publication of data
+
+8.1 The Stream of Matches and the archiving of Recordings are a condition of participation in a Tournament, and every Player confirms it before entering the Tournament. The Player's image captured by a camera and the Player's voice are streamed only with the Player's prior consent in a separate contract or form. Details are set out in Article 5 of the Terms of Use.
+
+8.2 During a Tournament, the Organiser publishes the Player's first name and surname, In-game Name, Team, role, results and Rank. The Rank may differ from the rank used for the seeding of the Team.
+
+8.3 The Rank of all Players is also published outside the duration of a Tournament, in the Profile and in the Player Tables.
+
+8.4 The Statistics of all Players are also published on the Website, including the Player Tables.
+
+8.5 The processing of personal data is described in the Privacy Policy. The Organiser does not create its own ratings such as MMR or ELO and does not publish previous In-game Names.
+
+## 9. Effect
+
+9.1 These Rules take effect on 15 January 2027.

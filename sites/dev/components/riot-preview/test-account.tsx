@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { SelectField, TextField } from '@/components/form/field';
+import { CheckField, SelectField, TextField } from '@/components/form/field';
 import { localePath } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
 import type { Role } from '@/lib/league/types';
 import {
-  cancelFreeAgent, clearTestData, connect, fillTeam, joinTeam, leaveTeam, registerFreeAgent, testSignOut, useTestSession, type Provider, type TestSession,
+  cancelFreeAgent, clearTestData, connect, fillTeam, findInvite, joinTeam, leaveTeam, registerFreeAgent, testSignOut, useTestSession, type Provider, type TestSession, type TestTeam,
 } from '@/lib/riot-preview/test-session';
 import { resetLobby } from '@/lib/riot-preview/test-lobby';
 import { MAIN_ROLES, TEAM_ROLES } from '@/lib/riot-preview/test-roles';
@@ -15,7 +15,7 @@ import { InviteCode, type InviteTexts } from './test-registration';
 
 export type AccountTexts = InviteTexts & Record<
   | 'accountText' | 'riotAccount' | 'riot' | 'discord' | 'notConnected' | 'connectText' | 'connectRiot' | 'connectDiscord' | 'riotTaken' | 'discordTaken' | 'email' | 'testRiot' | 'testDiscord' | 'testHint' | 'testButton' | 'testConnect' | 'testWrong'
-  | 'team' | 'noTeam' | 'status' | 'freeAgent' | 'registerAgent' | 'registerAgentText' | 'register' | 'resume' | 'join' | 'joinText' | 'joinCode' | 'joinCodeHint' | 'joinButton'
+  | 'team' | 'noTeam' | 'status' | 'freeAgent' | 'registerAgent' | 'registerAgentText' | 'register' | 'resume' | 'join' | 'joinText' | 'joinCode' | 'joinCodeHint' | 'joinButton' | 'joinConfirm' | 'participation' | 'fullName' | 'fullNameHint' | 'looking'
   | 'codeUnknown' | 'roleTaken' | 'yourRole' | 'confirm' | 'back' | 'changeRole' | 'cancelAgent' | 'editTeam' | 'leave' | 'players' | 'free' | 'captain' | 'fill' | 'signOut' | 'clear',
   string
 >;
@@ -111,20 +111,23 @@ export function CaptainAccount({ provider, label, requiredLabel, texts }: { prov
 }
 
 /** Zkušební účet: připojení Riotu, volný hráč, založení týmu a vstup do týmu kódem. */
-export function TestAccount({ texts: t, roles, session, locale, close }: { texts: AccountTexts; roles: RoleNames; session: TestSession; locale: Locale; close: () => void }) {
+export function TestAccount({ texts: t, roles, session, locale, boxes, close }: { texts: AccountTexts; roles: RoleNames; session: TestSession; locale: Locale; /** Potvrzení hráče před vstupem do týmu. */ boxes: ReactNode; close: () => void }) {
   const [view, setView] = useState<'home' | 'agent' | 'join'>('home');
   const [error, setError] = useState('');
+  /** Tým a role, do kterých hráč vstupuje, dokud účast nepotvrdí. */
+  const [invite, setInvite] = useState<{ team: TestTeam; role: Role } | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const id = useId();
   const { team, captain, freeAgent, riotId } = session;
   // Obsah okna se po každém kroku vymění, fokus proto přejde na další krok.
-  const step = [view, riotId, team?.code, freeAgent].join();
+  const step = [view, riotId, team?.code, freeAgent, invite?.team.code].join();
   useEffect(() => {
     if (box.current?.closest('dialog')?.open) box.current.querySelector<HTMLElement>('[data-focus]')?.focus();
   }, [step]);
 
   const go = (next: typeof view) => {
     setError('');
+    setInvite(null);
     setView(next);
   };
   const roleOf = (form: HTMLFormElement) => form.querySelector('select')!.value as Role;
@@ -161,8 +164,32 @@ export function TestAccount({ texts: t, roles, session, locale, close }: { texts
           }}
         >
           <SelectField id={`${id}-role`} data-focus label={t.yourRole} defaultValue={freeAgent} options={options(MAIN_ROLES)} />
+          <div className="mt-5"><CheckField id={`${id}-looking`} label={t.looking} required /></div>
           <button type="submit" className={`${primary} mt-6`}>{t.confirm}</button>
           {back}
+        </form>
+      </div>
+    );
+  }
+
+  if (view === 'join' && invite) {
+    return (
+      <div ref={box}>
+        <form
+          className="mt-5 grid gap-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            joinTeam(invite.team.code, invite.role);
+            go('home');
+          }}
+        >
+          <TextField id={`${id}-name`} data-focus label={t.fullName} hint={t.fullNameHint} autoComplete="off" required />
+          <CheckField id={`${id}-participation`} label={t.participation.replace('#', () => invite.team.name).replace('$', () => riotId ?? '')} required />
+          {boxes}
+          <div>
+            <button type="submit" className={primary}>{t.joinConfirm}</button>
+            {back}
+          </div>
         </form>
       </div>
     );
@@ -176,9 +203,10 @@ export function TestAccount({ texts: t, roles, session, locale, close }: { texts
           className="mt-5 grid gap-5"
           onSubmit={(event) => {
             event.preventDefault();
-            const result = joinTeam(event.currentTarget.querySelector('input')!.value, roleOf(event.currentTarget));
-            if (result === 'ok') go('home');
-            else setError(result === 'code' ? t.codeUnknown : t.roleTaken);
+            const role = roleOf(event.currentTarget);
+            const found = findInvite(event.currentTarget.querySelector('input')!.value, role);
+            setError(found === 'code' ? t.codeUnknown : found === 'role' ? t.roleTaken : '');
+            if (typeof found !== 'string') setInvite({ team: found, role });
           }}
         >
           <TextField id={`${id}-code`} data-focus label={t.joinCode} hint={t.joinCodeHint} autoComplete="off" autoCapitalize="characters" spellCheck={false} required />

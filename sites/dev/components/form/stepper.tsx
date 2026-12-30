@@ -5,7 +5,7 @@ import { localePath } from '@/i18n/paths';
 const STEPS = [
   { key: 'step1', href: '/prihlaska' },
   { key: 'step2', href: '/prihlaska/soupiska' },
-  { key: 'step3', href: '/prihlaska/souhlasy' },
+  { key: 'step3', href: '/prihlaska/potvrzeni' },
 ] as const;
 
 export async function Stepper({ current }: { current: 1 | 2 | 3 }) {

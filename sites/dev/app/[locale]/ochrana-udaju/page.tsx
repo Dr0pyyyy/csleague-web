@@ -23,10 +23,10 @@ export default async function PrivacyPage(props: PageProps) {
       lead={t('privacy.lead')}
       actions={<LegalTabs current="/ochrana-udaju" locale={locale} />}
       info={{ label: t('doc.controller'), name: 'Adam Koutný, Brno', contact: t('doc.controllerContact') }}
-      anchors={{ '6': anchorId('cookies', locale) }}
+      anchors={{ '12': anchorId('cookies', locale) }}
       after={{
         // „Smazat účet“ přibude s účty ve fázi 2.
-        '7': (
+        '11': (
           <a href={`mailto:${EMAIL}`} className="btn btn-ghost mt-5">
             {t('doc.writeTo')}
           </a>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useId, useRef, useState, type FormEvent } from 'react';
+import { Fragment, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { TextField } from '@/components/form/field';
 import type { Locale } from '@/i18n/routing';
 import { testSignIn, useTestSession, type Provider } from '@/lib/riot-preview/test-session';
@@ -13,7 +13,7 @@ type Texts = AccountTexts & Record<
 >;
 
 /** Přihlášení a založení účtu v okně nad stránkou. V náhledu funguje jen zkušební účet (lib/riot-preview/test-session.ts) a nic se neodesílá. */
-export function LoginDialog({ texts: t, roles, locale, compact = false }: { texts: Texts; roles: RoleNames; locale: Locale; compact?: boolean }) {
+export function LoginDialog({ texts: t, roles, locale, boxes, compact = false }: { texts: Texts; roles: RoleNames; locale: Locale; boxes: ReactNode; compact?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<Mode>('login');
   const [message, setMessage] = useState('');
@@ -65,7 +65,7 @@ export function LoginDialog({ texts: t, roles, locale, compact = false }: { text
           </div>
 
           {session ? (
-            <TestAccount key={`${opened}-${session.id}`} texts={t} roles={roles} session={session} locale={locale} close={() => dialog.current?.close()} />
+            <TestAccount key={`${opened}-${session.id}`} texts={t} roles={roles} session={session} locale={locale} boxes={boxes} close={() => dialog.current?.close()} />
           ) : (
           <>
           <div role="group" aria-label={t.mode} className="mt-5 grid grid-cols-2 border-b border-line">

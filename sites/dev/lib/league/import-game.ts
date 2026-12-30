@@ -1,7 +1,7 @@
 import { advance } from './bracket';
 import type { Game, Match, PlayerStats, Team } from './types';
 
-/** Obsah season.json: všechno, co smí vidět každý návštěvník. Bez kódů a bez Riot ID hráčů, kteří nedali souhlas. */
+/** Obsah season.json: všechno, co smí vidět každý návštěvník. Bez kódů a bez celých Riot ID. */
 export type Season = { test: boolean; updated: string; teams: Team[]; matches: Match[] };
 
 const ROLES = ['TOP', 'JUNGLE', 'MIDDLE', 'BOTTOM', 'UTILITY'];
