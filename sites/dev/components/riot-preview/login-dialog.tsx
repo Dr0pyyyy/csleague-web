@@ -8,7 +8,7 @@ import { ProviderButton, TestAccount, TestNameForm, type AccountTexts, type Role
 
 type Mode = 'login' | 'signup';
 type Texts = AccountTexts & Record<
-  'open' | 'login' | 'signup' | 'loginText' | 'signupText' | 'mode' | 'email' | 'emailHint' | 'emailButton' | 'or' | 'riotNote' | 'preview' | 'noAction' | 'close' | 'account' | 'accountOpen',
+  'open' | 'login' | 'signup' | 'loginText' | 'signupText' | 'mode' | 'emailHint' | 'emailButton' | 'or' | 'riotNote' | 'preview' | 'close' | 'account' | 'accountOpen',
   string
 >;
 
@@ -22,10 +22,9 @@ export function LoginDialog({ texts: t, roles, locale, compact = false }: { text
   const session = useTestSession();
   const id = useId();
 
-  const answer = () => setMessage(t.noAction);
-  const submit = (event: FormEvent) => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    answer();
+    setMessage(testSignIn('email', event.currentTarget.querySelector('input')!.value) ? '' : t.testWrong);
   };
 
   const label = session ? `${t.accountOpen} ${session.name}` : t.open;
@@ -66,7 +65,7 @@ export function LoginDialog({ texts: t, roles, locale, compact = false }: { text
           </div>
 
           {session ? (
-            <TestAccount key={`${opened}-${session.discord}-${session.name}`} texts={t} roles={roles} session={session} locale={locale} close={() => dialog.current?.close()} />
+            <TestAccount key={`${opened}-${session.id}`} texts={t} roles={roles} session={session} locale={locale} close={() => dialog.current?.close()} />
           ) : (
           <>
           <div role="group" aria-label={t.mode} className="mt-5 grid grid-cols-2 border-b border-line">
@@ -118,7 +117,7 @@ export function LoginDialog({ texts: t, roles, locale, compact = false }: { text
 
           <p className="my-5 flex items-center gap-3 text-[14px] text-dm before:h-px before:grow before:bg-line2 after:h-px after:grow after:bg-line2">{t.or}</p>
           <form onSubmit={submit}>
-            <TextField id={`${id}-email`} label={t.email} hint={t.emailHint} type="email" autoComplete="email" required />
+            <TextField id={`${id}-email`} label={t.email} hint={t.emailHint} inputMode="email" autoComplete="email" required />
             <button type="submit" className="btn btn-ghost mt-4 h-12 w-full cursor-pointer">{t.emailButton}</button>
           </form>
 

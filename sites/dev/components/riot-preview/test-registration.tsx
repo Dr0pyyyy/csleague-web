@@ -19,17 +19,6 @@ export function SaveDraftButton({ saved, noAction, children }: { saved: string; 
   );
 }
 
-/** Riot ID přihlášeného kapitána. Pole jen ukazuje, čím se přihlásil. */
-export function CaptainRiotId({ label, missing }: { label: string; missing: string }) {
-  const session = useTestSession();
-  return (
-    <div>
-      <label htmlFor="captain-riot-id" className="mb-1.5 block text-[14px] leading-6 font-medium text-iv">{label}</label>
-      <input id="captain-riot-id" type="text" readOnly value={session?.riotId ?? missing} className="field" />
-    </div>
-  );
-}
-
 export type InviteTexts = Record<'code' | 'codeHint' | 'copyCode' | 'codeCopied' | 'copyFailed', string>;
 
 /** Kód týmu, který kapitán pošle hráčům. */

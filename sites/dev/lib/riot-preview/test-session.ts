@@ -11,6 +11,8 @@ import { MAIN_ROLES, TEAM_ROLES } from './test-roles';
 export type Draft = Record<string, string | boolean>;
 export type TestTeam = { code: string; name: string; tag: string; server: Server; captain: string; players: { role: Role; riotId: string }[] };
 type Account = {
+  email?: string;
+  /** Potřebuje ho kapitán. */
   discord?: string;
   /** Bez Riot účtu se nejde registrovat. */
   riot?: string;
@@ -19,7 +21,8 @@ type Account = {
 };
 type Store = { active: number | null; accounts: Account[]; teams: TestTeam[] };
 export type Provider = 'riot' | 'discord';
-export type TestSession = Account & { name: string; riotId?: string; team?: TestTeam; captain: boolean };
+export type SignInMethod = Provider | 'email';
+export type TestSession = Account & { id: number; name: string; riotId?: string; team?: TestTeam; captain: boolean };
 
 
 const KEY = 'csl:test-account';
@@ -66,11 +69,12 @@ const subscribe = (listener: () => void) => {
 };
 
 function sessionOf(store: Store): TestSession | null {
-  const account = store.active === null ? undefined : store.accounts[store.active];
+  const id = store.active ?? -1;
+  const account = store.accounts[id];
   if (!account) return null;
   const riotId = account.riot && `${account.riot}#TEST`;
   const team = store.teams.find(({ players }) => players.some((player) => player.riotId === riotId));
-  return { ...account, name: account.riot ?? account.discord ?? '', riotId, team, captain: Boolean(team) && team?.captain === riotId };
+  return { ...account, id, name: account.riot ?? account.discord ?? account.email ?? '', riotId, team, captain: Boolean(team) && team?.captain === riotId };
 }
 
 export const getTestSession = () => sessionOf(parse(read()));
@@ -88,8 +92,8 @@ function updateAccount(change: Partial<Account>, teams?: TestTeam[]) {
 /** Zkušební jméno, na velikosti písmen nezáleží. Cokoli jiného odmítne. */
 const testName = (input: string) => /^TEST[2-9]?$/.exec(input.trim().toUpperCase())?.[0];
 
-/** Přihlásí účet, který má tenhle Riot nebo Discord připojený, jinak založí nový. */
-export function testSignIn(provider: Provider, input: string): boolean {
+/** Přihlásí účet, který má tenhle Riot, Discord nebo e-mail, jinak založí nový. */
+export function testSignIn(provider: SignInMethod, input: string): boolean {
   const name = testName(input);
   if (!name) return false;
   const store = parse(read());
@@ -98,12 +102,12 @@ export function testSignIn(provider: Provider, input: string): boolean {
   return true;
 }
 
-/** Připojí Riot účet k účtu založenému přes Discord. Jeden Riot účet smí mít jen jeden účet. */
-export function connectRiot(input: string): 'ok' | 'wrong' | 'taken' {
+/** Připojí k přihlášenému účtu Riot nebo Discord. Každý z nich smí mít jen jeden účet. */
+export function connect(provider: Provider, input: string): 'ok' | 'wrong' | 'taken' {
   const name = testName(input);
   if (!name) return 'wrong';
-  if (parse(read()).accounts.some((account) => account.riot === name)) return 'taken';
-  updateAccount({ riot: name });
+  if (parse(read()).accounts.some((account) => account[provider] === name)) return 'taken';
+  updateAccount({ [provider]: name });
   return 'ok';
 }
 
@@ -158,12 +162,13 @@ function newCode(teams: TestTeam[]): string {
   return teams.some((team) => team.code === code) ? newCode(teams) : code;
 }
 
-export type SubmitResult = 'complete' | 'incomplete' | 'riot' | 'member' | 'role';
+export type SubmitResult = 'complete' | 'incomplete' | 'riot' | 'discord' | 'member' | 'role';
 
 /** Založí tým a jeho kód. Kapitánovi, který už tým má, ho jen upraví a kód nechá stejný. */
 export function submitDraft(): SubmitResult {
   const session = getTestSession();
   if (!session?.riotId) return 'riot';
+  if (!session.discord) return 'discord';
   const { draft, riotId, team } = session;
   const name = String(draft['team-name'] || '').trim();
   const tag = String(draft['team-tag'] || '').trim();

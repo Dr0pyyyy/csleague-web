@@ -21,10 +21,10 @@ export default async function RegistrationConsentsPage(props: PageProps) {
   const t = await getTranslations('registrationPage');
   const player = localePath(SCREENS.confirm, locale);
   const login = (await getMessages()).loginDialog;
-  const problem = (key: 'testIncomplete' | 'testNeedsRiot' | 'testMember' | 'testRoleTaken', restart = false) => (
+  const problem = (key: 'testIncomplete' | 'testNeedsRiot' | 'testNeedsDiscord' | 'testMember' | 'testRoleTaken', step?: 1 | 2) => (
     <div data-problem className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
       <p className="leading-[26px] text-iv">{t(key)}</p>
-      {restart && <Link href={localePath('/prihlaska', locale)} className="btn btn-ghost mt-4">{t('testToStart')}</Link>}
+      {step && <Link href={localePath(step === 1 ? '/prihlaska' : '/prihlaska/soupiska', locale)} className="btn btn-ghost mt-4">{t(`testToStep${step}`)}</Link>}
     </div>
   );
   return (
@@ -39,10 +39,11 @@ export default async function RegistrationConsentsPage(props: PageProps) {
               <InviteCode texts={login} />
             </div>
           ),
-          incomplete: problem('testIncomplete', true),
-          riot: problem('testNeedsRiot'),
+          incomplete: problem('testIncomplete', 1),
+          riot: problem('testNeedsRiot', 2),
+          discord: problem('testNeedsDiscord', 2),
           member: problem('testMember'),
-          role: problem('testRoleTaken', true),
+          role: problem('testRoleTaken', 2),
         }}
         done={
           <div data-submitted className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">

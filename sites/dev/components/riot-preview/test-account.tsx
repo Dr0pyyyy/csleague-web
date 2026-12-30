@@ -1,19 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { SelectField, TextField } from '@/components/form/field';
 import { localePath } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
 import type { Role } from '@/lib/league/types';
 import {
-  cancelFreeAgent, clearTestData, connectRiot, fillTeam, joinTeam, leaveTeam, registerFreeAgent, testSignOut, type Provider, type TestSession,
+  cancelFreeAgent, clearTestData, connect, fillTeam, joinTeam, leaveTeam, registerFreeAgent, testSignOut, useTestSession, type Provider, type TestSession,
 } from '@/lib/riot-preview/test-session';
 import { MAIN_ROLES, TEAM_ROLES } from '@/lib/riot-preview/test-roles';
 import { InviteCode, type InviteTexts } from './test-registration';
 
 export type AccountTexts = InviteTexts & Record<
-  | 'accountText' | 'riotAccount' | 'riot' | 'discord' | 'notConnected' | 'connectText' | 'connectRiot' | 'riotTaken' | 'testRiot' | 'testDiscord' | 'testHint' | 'testButton' | 'testConnect' | 'testWrong'
+  | 'accountText' | 'riotAccount' | 'riot' | 'discord' | 'notConnected' | 'connectText' | 'connectRiot' | 'connectDiscord' | 'riotTaken' | 'discordTaken' | 'email' | 'testRiot' | 'testDiscord' | 'testHint' | 'testButton' | 'testConnect' | 'testWrong'
   | 'team' | 'noTeam' | 'status' | 'freeAgent' | 'registerAgent' | 'registerAgentText' | 'register' | 'resume' | 'join' | 'joinText' | 'joinCode' | 'joinCodeHint' | 'joinButton'
   | 'codeUnknown' | 'roleTaken' | 'yourRole' | 'confirm' | 'back' | 'changeRole' | 'cancelAgent' | 'editTeam' | 'leave' | 'players' | 'free' | 'captain' | 'fill' | 'signOut' | 'clear',
   string
@@ -34,7 +34,7 @@ export function ProviderButton({ provider, expanded, onClick, children }: { prov
       type="button"
       aria-expanded={expanded}
       onClick={onClick}
-      className={`flex h-[52px] w-full cursor-pointer items-center justify-center gap-3 text-[16px] font-semibold text-white transition-opacity duration-150 hover:opacity-90 ${provider === 'riot' ? 'bg-riot' : 'bg-discord'}`}
+      className={`flex h-[52px] w-full cursor-pointer items-center justify-center gap-3 text-[16px] font-semibold text-white transition-colors duration-150 ${provider === 'riot' ? 'bg-riot hover:bg-[#b92e31]' : 'bg-discord hover:bg-[#4752c4]'}`}
     >
       {ICONS[provider]}
       {children}
@@ -42,27 +42,79 @@ export function ProviderButton({ provider, expanded, onClick, children }: { prov
   );
 }
 
-/** Políčko, do kterého se napíše TEST. `onName` vrátí chybu, nebo nic. */
+/**
+ * Políčko, do kterého se napíše TEST. `onName` vrátí chybu, nebo nic.
+ * Není to <form>, protože je i uvnitř přihlášky týmu. Ta políčko s `data-test-name` neukládá.
+ */
 export function TestNameForm({ label, hint, button, onName }: { label: string; hint: string; button: string; onName: (name: string) => string | undefined }) {
   const id = useId();
+  const box = useRef<HTMLDivElement>(null);
   const [error, setError] = useState('');
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setError(onName(event.currentTarget.querySelector('input')!.value) ?? '');
-  };
+  const submit = () => setError(onName(box.current!.querySelector('input')!.value) ?? '');
   return (
-    <form onSubmit={submit} className="border border-line2 p-4">
-      <TextField id={`${id}-test`} label={label} hint={hint} autoComplete="off" autoCapitalize="characters" spellCheck={false} autoFocus required />
-      <button type="submit" className="btn btn-primary mt-4 h-12 w-full cursor-pointer">{button}</button>
+    <div ref={box} className="border border-line2 p-4">
+      <TextField
+        id={`${id}-test`}
+        data-test-name
+        label={label}
+        hint={hint}
+        autoComplete="off"
+        autoCapitalize="characters"
+        spellCheck={false}
+        autoFocus
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter') return;
+          event.preventDefault();
+          submit();
+        }}
+      />
+      <button type="button" onClick={submit} className="btn btn-primary mt-4 h-12 w-full cursor-pointer">{button}</button>
       {error && <p role="alert" className="mt-3 text-[15px] leading-[22px] text-iv">{error}</p>}
-    </form>
+    </div>
+  );
+}
+
+type ConnectTexts = Pick<AccountTexts, 'connectRiot' | 'connectDiscord' | 'testRiot' | 'testDiscord' | 'testHint' | 'testConnect' | 'testWrong' | 'riotTaken' | 'discordTaken'>;
+
+/** Tlačítko, které k přihlášenému účtu připojí Riot nebo Discord. */
+export function ConnectButton({ provider, texts: t }: { provider: Provider; texts: ConnectTexts }) {
+  const [open, setOpen] = useState(false);
+  const riot = provider === 'riot';
+  return (
+    <div className="grid grid-cols-1 gap-3">
+      <ProviderButton provider={provider} expanded={open} onClick={() => setOpen(!open)}>{riot ? t.connectRiot : t.connectDiscord}</ProviderButton>
+      {open && (
+        <TestNameForm
+          label={riot ? t.testRiot : t.testDiscord}
+          hint={t.testHint}
+          button={t.testConnect}
+          onName={(name) => ({ ok: undefined, wrong: t.testWrong, taken: riot ? t.riotTaken : t.discordTaken })[connect(provider, name)]}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Účet kapitána v přihlášce: připojený se jen ukáže, chybějící jde rovnou připojit. */
+export function CaptainAccount({ provider, label, requiredLabel, texts }: { provider: Provider; label: string; requiredLabel: string; texts: ConnectTexts }) {
+  const session = useTestSession();
+  const value = provider === 'riot' ? session?.riotId : session?.discord;
+  const id = `captain-${provider}`;
+  if (value) return <TextField id={id} label={label} readOnly value={value} />;
+  return (
+    <div role="group" aria-labelledby={`${id}-label`} data-connect className="[&_button[aria-expanded]]:h-12">
+      <p id={`${id}-label`} className="mb-1.5 text-[14px] leading-6 font-medium text-iv">
+        {label} <span aria-hidden="true" className="text-or">*</span>
+        <span className="sr-only">({requiredLabel})</span>
+      </p>
+      <ConnectButton provider={provider} texts={texts} />
+    </div>
   );
 }
 
 /** Zkušební účet: připojení Riotu, volný hráč, založení týmu a vstup do týmu kódem. */
 export function TestAccount({ texts: t, roles, session, locale, close }: { texts: AccountTexts; roles: RoleNames; session: TestSession; locale: Locale; close: () => void }) {
   const [view, setView] = useState<'home' | 'agent' | 'join'>('home');
-  const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState('');
   const box = useRef<HTMLDivElement>(null);
   const id = useId();
@@ -86,6 +138,17 @@ export function TestAccount({ texts: t, roles, session, locale, close }: { texts
     </div>
   );
   const back = <button type="button" onClick={() => go('home')} className={secondary}>{t.back}</button>;
+
+  // Volný hráč ani vstup do týmu nejdou bez Riot účtu. Po jeho připojení okno samo pokračuje.
+  if (view !== 'home' && !riotId) {
+    return (
+      <div ref={box}>
+        <p className="mt-4 mb-5 text-[15px] leading-[22px] text-iv">{t.connectText}</p>
+        <ConnectButton provider="riot" texts={t} />
+        {back}
+      </div>
+    );
+  }
 
   if (view === 'agent') {
     return (
@@ -137,28 +200,14 @@ export function TestAccount({ texts: t, roles, session, locale, close }: { texts
     <div ref={box}>
       <p className="mt-4 text-[15px] leading-[22px] text-mu">{t.accountText}</p>
       <dl className="mt-5 border-t border-line">
-        {session.discord && row('Discord', session.discord)}
+        {session.email && row(t.email, session.email)}
         {row(t.riotAccount, riotId ?? t.notConnected)}
-        {riotId && row(t.team, team ? `${team.name} [${team.tag}]` : t.noTeam)}
+        {row('Discord', session.discord ?? t.notConnected)}
+        {row(t.team, team ? `${team.name} [${team.tag}]` : t.noTeam)}
         {freeAgent && row(t.status, `${t.freeAgent}, ${roles[freeAgent]}`)}
       </dl>
 
-      {!riotId && (
-        <div className="mt-5 grid gap-3">
-          <p className="text-[15px] leading-[22px] text-iv">{t.connectText}</p>
-          <ProviderButton provider="riot" expanded={connecting} onClick={() => setConnecting(!connecting)}>{t.connectRiot}</ProviderButton>
-          {connecting && (
-            <TestNameForm
-              label={t.testRiot}
-              hint={t.testHint}
-              button={t.testConnect}
-              onName={(name) => ({ ok: undefined, wrong: t.testWrong, taken: t.riotTaken })[connectRiot(name)]}
-            />
-          )}
-        </div>
-      )}
-
-      {riotId && !team && (
+      {!team && (
         <div className="mt-6 grid grid-cols-1 gap-3">
           <button type="button" data-focus onClick={() => go('agent')} className={primary}>{freeAgent ? t.changeRole : t.registerAgent}</button>
           <Link href={register} onClick={close} className={primary}>{session.draft['team-name'] ? t.resume : t.register}</Link>

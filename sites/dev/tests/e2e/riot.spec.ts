@@ -269,7 +269,7 @@ for (const locale of LOCALES) {
     await expect(dialog.getByRole('status')).toHaveText('');
     await dialog.getByLabel(t.email).fill('hrac@example.com');
     await dialog.getByRole('button', { name: t.emailButton }).click();
-    await expect(dialog.getByRole('status')).toHaveText(t.noAction);
+    await expect(dialog.getByRole('status')).toHaveText(t.testWrong);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(open).toBeFocused();
@@ -320,7 +320,16 @@ for (const locale of LOCALES) {
     await expect(page.locator('[data-toast]')).toHaveText(r.testSaved);
     await page.getByRole('button', { name: r.toRoster }).click();
     await expect(page).toHaveURL(url(SCREENS.registration2, locale));
-    await expect(page.locator('#captain-riot-id')).toHaveValue('TEST#TEST');
+    // Přes Riot přihlášený kapitán připojuje jen Discord a bez něj dál nejde.
+    await expect(page.locator('#captain-riot')).toHaveValue('TEST#TEST');
+    await expect(page.getByRole('button', { name: t.connectRiot })).toHaveCount(0);
+    await page.getByRole('button', { name: r.toConsents }).click();
+    await expect(page.locator('main form')).toContainText(r.testMissing);
+    await expect(page).toHaveURL(url(SCREENS.registration2, locale));
+    await page.getByRole('button', { name: t.connectDiscord }).click();
+    await page.getByLabel(t.testDiscord).last().fill('TEST');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#captain-discord')).toHaveValue('TEST');
     await expect(page.locator('#riot-id-top')).toHaveCount(0);
     await page.getByLabel(r.testRole).selectOption('mid');
     await page.getByRole('button', { name: r.toConsents }).click();
@@ -385,8 +394,6 @@ for (const locale of LOCALES) {
     await dialog.getByLabel(t.testDiscord).fill('TEST');
     await page.keyboard.press('Enter');
     await expect(account).toContainText(t.notConnected);
-    for (const name of [t.registerAgent, t.join]) await expect(account.getByRole('button', { name })).toHaveCount(0);
-    await expect(account.getByRole('link', { name: t.register })).toHaveCount(0);
     await account.getByRole('button', { name: t.close }).click();
     if (phone(info.project.name)) await page.keyboard.press('Escape');
 
@@ -397,11 +404,15 @@ for (const locale of LOCALES) {
     await expect(page.locator('[data-submitted]')).toHaveCount(0);
 
     await open(`${t.accountOpen} TEST`);
-    await account.getByRole('button', { name: t.connectRiot }).click();
-    await account.getByLabel(t.testRiot).fill('TEST');
-    await account.getByRole('button', { name: t.testConnect }).click();
-    await expect(account).toContainText('TEST#TEST');
+    // Volný hráč i vstup do týmu si nejdřív řeknou o Riot účet a pak samy pokračují.
+    await account.getByRole('button', { name: t.join }).click();
+    await expect(account).toContainText(t.connectText);
+    await expect(account.getByLabel(t.joinCode)).toHaveCount(0);
+    await account.getByRole('button', { name: t.back }).click();
     await account.getByRole('button', { name: t.registerAgent }).click();
+    await account.getByRole('button', { name: t.connectRiot }).click();
+    await account.getByLabel(t.testRiot).last().fill('TEST');
+    await account.getByRole('button', { name: t.testConnect }).click();
     await account.getByLabel(t.yourRole).selectOption('jungle');
     await account.getByRole('button', { name: t.confirm }).click();
     await expect(account).toContainText(`${t.freeAgent}, ${roles.jungle}`);
@@ -414,6 +425,42 @@ for (const locale of LOCALES) {
     await page.getByRole('button', { name: r.submit }).click();
     await expect(page.locator('[data-problem]')).toContainText(r.testIncomplete);
   });
+}
+
+for (const locale of LOCALES) {
+  for (const method of ['email', 'discord'] as const) {
+    test(`kapitán ${locale}: účet přes ${method} si v kroku 2 připojí, co chybí`, async ({ page }, info) => {
+      const t = texts[locale].loginDialog;
+      const r = texts[locale].registrationPage;
+      await page.goto(url(SCREENS.registration2, locale), { waitUntil: 'networkidle' });
+      if (phone(info.project.name)) await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      await page.getByRole('button', { name: t.open, exact: true }).click();
+      const dialog = page.getByRole('dialog', { name: t.login });
+      if (method === 'discord') await dialog.getByRole('button', { name: t.discord }).click();
+      await dialog.getByLabel(method === 'email' ? t.email : t.testDiscord).last().fill('TEST');
+      await page.keyboard.press('Enter');
+      await page.getByRole('dialog', { name: t.account }).getByRole('button', { name: t.close }).click();
+      if (phone(info.project.name)) await page.keyboard.press('Escape');
+
+      const main = page.locator('main');
+      await expect(main.getByRole('button', { name: t.connectRiot })).toBeVisible();
+      await expect(main.getByRole('button', { name: t.connectDiscord })).toHaveCount(method === 'email' ? 1 : 0);
+      await page.locator('#captain-name').fill('Test Osoba');
+      for (const provider of method === 'email' ? (['discord', 'riot'] as const) : (['riot'] as const)) {
+        await main.getByRole('button', { name: provider === 'riot' ? t.connectRiot : t.connectDiscord }).click();
+        const { violations } = await new AxeBuilder({ page }).include('main').analyze();
+        expect(violations.map((v) => v.id)).toEqual([]);
+        await main.locator('[data-test-name]').fill('TEST');
+        await main.getByRole('button', { name: t.testConnect }).click();
+      }
+      await expect(page.locator('#captain-discord')).toHaveValue('TEST');
+      await expect(page.locator('#captain-riot')).toHaveValue('TEST#TEST');
+      // Připojení účtu nesmaže, co už je vyplněné.
+      await expect(page.locator('#captain-name')).toHaveValue('Test Osoba');
+      await page.getByRole('button', { name: r.toConsents }).click();
+      await expect(page).toHaveURL(url(SCREENS.registration3, locale));
+    });
+  }
 }
 
 test('/ vede na angličtinu a čeština je dostupná přepínačem', async ({ page, request }) => {

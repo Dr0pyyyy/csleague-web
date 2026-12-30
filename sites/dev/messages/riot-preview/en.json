@@ -191,15 +191,17 @@
     "testSaved": "The draft registration is saved only in this browser tab.",
     "testSubmitted": "The test team is registered. It stayed in your browser only, nothing was sent to the league. You can find the team and the code at the top under your account button.",
     "testIncomplete": "The registration is missing the team name, the tag or the captain's role. Fill them in in the first two steps.",
-    "testToStart": "Back to the first step",
     "testLead2": "Step 2 of 3. The captain and their role. The other players join by themselves with the team code.",
     "testLead3": "Step 3 of 3. Consents and submission. After submission you get a code that players use to join the team.",
     "testRole": "Captain's role",
-    "testNoRiot": "connect a Riot account first",
     "testRoster": "You do not fill in the players' Riot IDs. After submission you get a team code, players sign in with their Riot account, enter the code and choose their role.",
-    "testNeedsRiot": "A team can only be registered with a connected Riot account. Connect it at the top under your account button.",
+    "testNeedsRiot": "A team can only be registered with a connected Riot account. Connect it in the second step.",
     "testMember": "You are already a player of another team. Leave it first, at the top under your account button.",
-    "testRoleTaken": "Someone in the team already has the role you chose. Choose another one in the second step."
+    "testRoleTaken": "Someone in the team already has the role you chose. Choose another one in the second step.",
+    "testMissing": "Connect both Discord and your Riot account before you continue.",
+    "testNeedsDiscord": "The captain needs a connected Discord. Connect it in the second step.",
+    "testToStep1": "Back to the first step",
+    "testToStep2": "Back to the second step"
   },
   "playerPage": {
     "details": "Your details",
@@ -335,14 +337,13 @@
     "signupText": "Choose how you will sign in. You will be able to connect other accounts later in your profile.",
     "mode": "Login or new account",
     "email": "Email",
-    "emailHint": "We will send you a single-use link, you do not need a password.",
+    "emailHint": "We will send you a single-use link, you do not need a password. For the test, type TEST and you are signed in right away.",
     "emailButton": "Send link",
     "or": "or",
     "discord": "Continue with Discord",
     "riot": "Continue with Riot account",
     "riotNote": "We will switch on real sign-in with a Riot account only after approval by Riot Games. For now only the test sign-in works.",
-    "preview": "Preview. Only the test sign-in with a Riot account or Discord works and nothing is sent.",
-    "noAction": "This is a preview. Nobody was signed in and nothing was sent.",
+    "preview": "Preview. Only the test sign-in works and nothing is sent.",
     "close": "Close login",
     "testHint": "Type TEST, or TEST2 to TEST9 for another player. Never enter a real password here.",
     "testButton": "Sign in as a test",
@@ -360,7 +361,7 @@
     "testDiscord": "Test Discord",
     "testConnect": "Connect as a test",
     "notConnected": "Not connected",
-    "connectText": "Connect your Riot account before you register. That proves it is yours.",
+    "connectText": "Connect your Riot account first. That proves it is yours.",
     "connectRiot": "Connect Riot account",
     "riotTaken": "This Riot account already belongs to another test account.",
     "status": "Registration",
@@ -390,6 +391,8 @@
     "codeHint": "Send it to your players. After signing in, they enter it under “Join a team”.",
     "copyCode": "Copy",
     "codeCopied": "The code has been copied.",
-    "copyFailed": "Copying failed, write the code down by hand."
+    "copyFailed": "Copying failed, write the code down by hand.",
+    "connectDiscord": "Connect Discord",
+    "discordTaken": "This Discord already belongs to another test account."
   }
 }
