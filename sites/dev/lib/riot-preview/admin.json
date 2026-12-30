@@ -1,9 +1,10 @@
 {
   "test": true,
   "codes": {
-    "vv-dd": { "value": "TEST-CODE-VV-DD-G1", "generatedAt": "18:45" },
-    "nn-tt": { "value": "TEST-CODE-NN-TT-G1", "generatedAt": "18:45" },
-    "fk-ba": { "value": "TEST-CODE-FK-BA-G1", "generatedAt": "17:45" }
+    "fk-ba": {
+      "value": "TEST-CODE-FK-BA-G2",
+      "generatedAt": "18:06"
+    }
   },
   "rosters": {
     "nexus-ninjas": [
@@ -64,6 +65,34 @@
       "BA Test 3#TEST",
       "BA Test 4#TEST",
       "BA Test 5#TEST"
+    ],
+    "praha-phantoms": [
+      "Orlojnik#TEST",
+      "Petrinek#TEST",
+      "Tramvaj 22#TEST",
+      "Nusle Carry#TEST",
+      "Podoli#TEST"
+    ],
+    "kosice-krakens": [
+      "KK Test 1#TEST",
+      "KK Test 2#TEST",
+      "KK Test 3#TEST",
+      "KK Test 4#TEST",
+      "KK Test 5#TEST"
+    ],
+    "ostrava-owls": [
+      "Vysoka pec#TEST",
+      "OO Test 2#TEST",
+      "Haldamash#TEST",
+      "OO Test 4#TEST",
+      "OO Test 5#TEST"
+    ],
+    "zilina-zephyrs": [
+      "ZZ Test 1#TEST",
+      "ZZ Test 2#TEST",
+      "ZZ Test 3#TEST",
+      "ZZ Test 4#TEST",
+      "ZZ Test 5#TEST"
     ]
   },
   "guardianConsents": {
@@ -76,49 +105,76 @@
   },
   "log": [
     {
-      "at": "2027-02-19T18:45:00+01:00",
-      "who": "Ondřej M.",
-      "text": { "cs": "Vygeneroval tournament code pro VV – DD", "en": "Generated the tournament code for VV – DD" }
-    },
-    {
-      "at": "2027-02-19T18:31:00+01:00",
+      "at": "2027-02-27T18:31:00+01:00",
       "who": "Adam K.",
-      "text": { "cs": "Změna soupisky TT: náhradník 2 přidán, schváleno", "en": "TT roster change: substitute 2 added, approved" }
+      "text": {
+        "cs": "Změna soupisky TT: náhradník 2 přidán, schváleno",
+        "en": "TT roster change: substitute 2 added, approved"
+      }
     },
     {
-      "at": "2027-02-19T17:58:00+01:00",
+      "at": "2027-02-27T18:06:00+01:00",
       "who": "system",
-      "text": { "cs": "Rate limit 80 % (method tournament-v5), zpomaleno", "en": "Rate limit 80 % (method tournament-v5), slowed down" }
+      "text": {
+        "cs": "Vygeneroval tournament code pro FK – BA, hra 2",
+        "en": "Generated the tournament code for FK – BA, game 2"
+      }
     },
     {
-      "at": "2027-02-19T17:45:00+01:00",
-      "who": "system",
-      "text": { "cs": "Vygeneroval tournament code pro FK – BA", "en": "Generated the tournament code for FK – BA" }
-    },
-    {
-      "at": "2027-02-19T17:30:00+01:00",
+      "at": "2027-02-27T18:02:00+01:00",
       "who": "Ondřej M.",
-      "text": { "cs": "Přihlášení do administrace", "en": "Signed in to the administration" }
+      "text": {
+        "cs": "Zapsal 1. hru FK – BA a její statistiky, stav 1 : 0",
+        "en": "Entered game 1 of FK – BA and its statistics, score 1 : 0"
+      }
     },
     {
-      "at": "2027-02-19T17:12:00+01:00",
+      "at": "2027-02-27T17:58:00+01:00",
+      "who": "system",
+      "text": {
+        "cs": "Rate limit 80 % (method tournament-v5), zpomaleno",
+        "en": "Rate limit 80 % (method tournament-v5), slowed down"
+      }
+    },
+    {
+      "at": "2027-02-27T16:22:00+01:00",
+      "who": "Ondřej M.",
+      "text": {
+        "cs": "Zapsal výsledek NN – MF 2 : 1 a statistiky tří her",
+        "en": "Entered the result NN – MF 2 : 1 and the statistics of three games"
+      }
+    },
+    {
+      "at": "2027-02-27T13:30:00+01:00",
+      "who": "Ondřej M.",
+      "text": {
+        "cs": "Přihlášení do administrace",
+        "en": "Signed in to the administration"
+      }
+    },
+    {
+      "at": "2027-02-27T13:12:00+01:00",
       "who": "Adam K.",
-      "text": { "cs": "Přihlášení do administrace", "en": "Signed in to the administration" }
+      "text": {
+        "cs": "Přihlášení do administrace",
+        "en": "Signed in to the administration"
+      }
     },
     {
-      "at": "2027-02-17T19:35:00+01:00",
+      "at": "2027-02-26T22:50:00+01:00",
       "who": "Ondřej M.",
-      "text": { "cs": "Zapsal výsledek TT – BB 0 : 1", "en": "Entered the result TT – BB 0 : 1" }
+      "text": {
+        "cs": "Zapsal výsledek OO – ZZ 1 : 0 a statistiky hry",
+        "en": "Entered the result OO – ZZ 1 : 0 and the game statistics"
+      }
     },
     {
-      "at": "2027-02-17T18:40:00+01:00",
+      "at": "2027-02-26T16:40:00+01:00",
       "who": "Ondřej M.",
-      "text": { "cs": "Zapsal výsledek NN – MF 1 : 0 a statistiky hry", "en": "Entered the result NN – MF 1 : 0 and the game statistics" }
-    },
-    {
-      "at": "2027-02-17T17:40:00+01:00",
-      "who": "Ondřej M.",
-      "text": { "cs": "Přihlášení do administrace", "en": "Signed in to the administration" }
+      "text": {
+        "cs": "Přihlášení do administrace",
+        "en": "Signed in to the administration"
+      }
     }
   ]
 }

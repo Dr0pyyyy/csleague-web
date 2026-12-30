@@ -67,10 +67,21 @@ export function Toc({ items, label }: { items: Item[]; label: string }) {
     }
   }, [active]);
 
+  // Odkaz s fokusem musí být v seznamu vidět celý. Prohlížeče ho samy posunou jen zčásti, Safari někdy vůbec.
+  const reveal = (link: HTMLElement) => {
+    const box = list.current;
+    if (!box || box.scrollWidth <= box.clientWidth) return;
+    const gap = parseFloat(getComputedStyle(box).paddingLeft);
+    const outer = box.getBoundingClientRect();
+    const inner = link.getBoundingClientRect();
+    if (inner.left < outer.left + gap) box.scrollLeft += inner.left - outer.left - gap;
+    else if (inner.right > outer.right - gap) box.scrollLeft += inner.right - outer.right + gap;
+  };
+
   return (
     <nav aria-label={label} className="sticky top-[74px] z-[5] -mx-5 bg-bk md:-mx-8 wide:static wide:mx-0">
       <p className="mb-[7px] hidden text-[14px] leading-[22px] text-dm wide:block">{label}</p>
-      <ol ref={list} className="toc-scroll flex gap-6 overflow-x-auto px-5 text-[15px] leading-6 md:px-8 wide:block wide:overflow-visible wide:px-0">
+      <ol ref={list} onFocus={(event) => reveal(event.target)} className="toc-scroll flex gap-6 overflow-x-auto px-5 text-[15px] leading-6 md:px-8 wide:block wide:overflow-visible wide:px-0">
         {items.map(({ number, title }) => {
           const current = number === active;
           return (

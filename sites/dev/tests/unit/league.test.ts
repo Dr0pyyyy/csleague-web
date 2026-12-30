@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { formatDate, formatTime, formatWeekday } from '@/lib/league/format';
+import { feeder, PLAYOFF, winner } from '@/lib/league/bracket';
 import { importGame, type ImportResult, type Season } from '@/lib/league/import-game';
 import { standings } from '@/lib/league/standings';
 import type { Match, Team } from '@/lib/league/types';
@@ -26,22 +27,42 @@ describe('datum a čas', () => {
   });
 });
 
-describe('tabulka skupiny', () => {
-  const team = (slug: string): Team => ({ slug, name: slug, tag: slug, server: 'EUNE', group: 'A', registeredAt: '', players: [] });
+describe('tabulka Swissu', () => {
+  const team = (slug: string): Team => ({ slug, name: slug, tag: slug, server: 'EUNE', registeredAt: '', players: [] });
   const game = (teamA: string, teamB: string, a: number, b: number): Match => ({
-    id: `${teamA}-${teamB}`, phase: 'groupA', format: 'Bo1', scheduledAt: '', teamA, teamB, status: 'finished', score: { a, b }, admin: '',
+    id: `${teamA}-${teamB}`, phase: 'swiss', round: 1, format: 'Bo1', scheduledAt: '', teamA, teamB, status: 'finished', score: { a, b }, admin: '',
   });
-  const order = (names: string[], list: Match[]) => standings('A', names.map(team), list).map((row) => row.team.slug);
+  const order = (names: string[], list: Match[]) => standings(names.map(team), list).map((row) => row.team.slug);
 
-  test('rozhodují výhry, pak vzájemný zápas', () => {
-    expect(order(['d', 'b', 'a', 'c'], [game('a', 'b', 0, 1), game('a', 'c', 1, 0), game('d', 'c', 1, 0), game('d', 'a', 0, 1), game('b', 'd', 0, 1), game('b', 'c', 0, 1)])).toEqual(['a', 'd', 'c', 'b']);
+  test('rozhodují výhry, pak výhry soupeřů', () => {
+    // a i b mají jednu výhru, b ale porazil silnějšího c.
+    expect(order(['a', 'b', 'c', 'd'], [game('a', 'd', 1, 0), game('c', 'd', 1, 0), game('b', 'c', 1, 0)])).toEqual(['b', 'c', 'a', 'd']);
   });
-  test('při shodě tří týmů rozhoduje rozdíl skóre', () => {
-    expect(order(['a', 'b', 'c'], [game('a', 'b', 2, 1), game('b', 'c', 2, 0), game('c', 'a', 2, 1)])).toEqual(['b', 'a', 'c']);
+  test('při stejných výhrách soupeřů rozhoduje vzájemný zápas', () => {
+    expect(order(['a', 'b', 'c', 'd', 'e'], [game('a', 'b', 0, 1), game('a', 'c', 1, 0), game('b', 'd', 0, 1), game('c', 'e', 1, 0)])).toEqual(['b', 'a', 'c', 'd', 'e']);
   });
-  test('neodehrané zápasy se nepočítají', () => {
-    const row = standings('A', teams, matches).find(({ team: { tag } }) => tag === 'NN')!;
-    expect(row).toMatchObject({ wins: 1, losses: 0, scoreFor: 1, scoreAgainst: 0 });
+  test('neodehrané zápasy a play-off se nepočítají', () => {
+    const row = standings(teams, matches)[0]!;
+    expect(row).toMatchObject({ team: { tag: 'NN' }, wins: 4, losses: 1 });
+    expect(order(['a', 'b'], [{ ...game('b', 'a', 1, 0), status: 'live' }, { ...game('b', 'a', 1, 0), phase: 'final' }])).toEqual(['a', 'b']);
+  });
+});
+
+describe('pavouk play-off', () => {
+  test('do prvního kola jde osm nejlepších: 1. s 8., 4. s 5., 2. se 7. a 3. se 6.', () => {
+    const seeds = standings(teams, matches).map(({ team }) => team.slug);
+    const first = matches.filter(({ phase }) => phase === 'quarterfinal').map(({ teamA, teamB }) => [seeds.indexOf(teamA!) + 1, seeds.indexOf(teamB!) + 1]);
+    expect(first).toEqual([[1, 8], [4, 5], [2, 7], [3, 6]]);
+  });
+  test('v dalším kole je vítěz, nebo se zatím neví, kdo tam bude', () => {
+    expect(PLAYOFF.map(({ phase, size }) => [phase, matches.filter((match) => match.phase === phase).length === size])).toEqual([['quarterfinal', true], ['semifinal', true], ['final', true]]);
+    for (const match of matches) {
+      for (const side of ['a', 'b'] as const) {
+        const from = feeder(match.phase, match.slot ?? 0, side);
+        const before = from && matches.find(({ phase, slot }) => phase === from.phase && slot === from.slot);
+        if (before) expect(side === 'a' ? match.teamA : match.teamB, match.id).toBe(winner(before));
+      }
+    }
   });
 });
 
@@ -58,12 +79,17 @@ describe('zápis hry z ovládací aplikace', () => {
     return result;
   };
 
-  test('doplní skóre, statistiky i tabulku a původní data nezmění', () => {
+  /** Stejná dvojice ve Swissu: jen Bo1 a zatím bez hry. */
+  const single: Season = { ...seasonData, matches: seasonData.matches.map((m): Match => (m.id === 'fk-ba' ? { ...m, phase: 'swiss', format: 'Bo1', games: undefined, score: undefined } : m)) };
+  const firstGame = (change: (game: File) => void = () => {}) => file((game) => { game.cisloHry = 1; change(game); });
+
+  test('druhá výhra ukončí čtvrtfinále, vítěz postoupí a původní data se nezmění', () => {
     const before = JSON.stringify(seasonData);
     const { season, match } = ok(run(file()));
-    expect(match).toMatchObject({ id: 'fk-ba', status: 'finished', score: { a: 1, b: 0 }, durationSec: 1934 });
-    expect(match.games![0]!.stats.a[0]).toEqual({ champion: 'Ornn', k: 2, d: 2, a: 9, gold: 12200 });
-    expect(standings('B', season.teams, season.matches)[0]).toMatchObject({ team: { tag: 'FK' }, wins: 1, losses: 0 });
+    expect(match).toMatchObject({ id: 'fk-ba', status: 'finished', score: { a: 2, b: 0 } });
+    expect(match.games).toHaveLength(2);
+    expect(match.games![1]!.stats.a[0]).toEqual({ champion: 'Ornn', k: 2, d: 2, a: 9, gold: 12200 });
+    expect(season.matches.find(({ id }) => id === 'sf-1')).toMatchObject({ teamA: 'nexus-ninjas', teamB: 'flash-do-kamene' });
     expect(JSON.stringify(seasonData)).toBe(before);
     // Do veřejného souboru se nedostane žádné Riot ID.
     expect(JSON.stringify(season)).not.toMatch(/#TEST/);
@@ -75,33 +101,36 @@ describe('zápis hry z ovládací aplikace', () => {
       game.zapas.tymy = { A: B, B: A };
       game.modra = game.vitez = 'B';
     })));
-    expect(match.score).toEqual({ a: 1, b: 0 });
-    expect(match.games![0]!.stats.b[0]!.champion).toBe('Camille');
+    expect(match.score).toEqual({ a: 2, b: 0 });
+    expect(match.games![1]!.stats.b[0]!.champion).toBe('Camille');
   });
 
-  test('stejná hra podruhé se jen přepíše', () => {
+  test('výsledek Swissu se započítá do tabulky', () => {
+    const wins = (season: Season) => standings(season.teams, season.matches).find(({ team }) => team.tag === 'FK')!.wins;
+    const { season, match } = ok(run(firstGame(), single));
+    expect(match).toMatchObject({ status: 'finished', score: { a: 1, b: 0 }, durationSec: 1934 });
+    expect(wins(season)).toBe(wins(single) + 1);
+  });
+
+  test('stejná hra podruhé se jen přepíše a vrátí i postup v pavouku', () => {
     const { season } = ok(run(file()));
     const again = ok(run(file((game) => { game.vitez = 'B'; }), season));
     expect(again.replaced).toBe(true);
-    expect(again.match.games).toHaveLength(1);
-    expect(again.match.score).toEqual({ a: 0, b: 1 });
-    expect(run(file((game) => { game.id = 'jina'; }), season)).toEqual({ error: 'match', detail: 'FK – BA' });
+    expect(again.match).toMatchObject({ status: 'live', score: { a: 1, b: 1 } });
+    expect(again.match.games).toHaveLength(2);
+    expect(again.season.matches.find(({ id }) => id === 'sf-1')!.teamB).toBeNull();
+    expect(run(file((game) => { game.id = 'jina'; game.cisloHry = 3; }), season)).toEqual({ error: 'match', detail: 'FK – BA' });
   });
 
-  test('Bo3 skončí až druhou výhrou', () => {
-    const series: Season = { ...seasonData, matches: seasonData.matches.map((m) => (m.id === 'fk-ba' ? { ...m, format: 'Bo3' } : m)) };
-    const first = ok(run(file(), series));
-    expect(first.match).toMatchObject({ status: 'live', score: { a: 1, b: 0 } });
-    const next = (number: number) => file((game) => { game.id = `h${number}`; game.cisloHry = number; });
-    expect(run(next(3), first.season)).toEqual({ error: 'number', detail: '3' });
-    expect(ok(run(next(2), first.season)).match).toMatchObject({ status: 'finished', score: { a: 2, b: 0 } });
+  test('hra se špatným číslem se odmítne', () => {
+    expect(run(file((game) => { game.cisloHry = 3; }))).toEqual({ error: 'number', detail: '3' });
   });
 
   test('náhradník se zapíše pod svým číslem, cizí hráč se odmítne', () => {
     const swap = file((game) => { game.hra.modra.hraci[0]!.riotId = 'FK Sub#TEST'; });
     expect(run(swap)).toEqual({ error: 'player', detail: 'FK Sub#TEST' });
     const withSub = { ...rosters, 'flash-do-kamene': [...rosters['flash-do-kamene']!, 'FK Sub#TEST'] };
-    expect(ok(importGame(seasonData, withSub, swap)).match.games![0]!.stats.a[0]).toMatchObject({ player: 5 });
+    expect(ok(importGame(seasonData, withSub, swap)).match.games![1]!.stats.a[0]).toMatchObject({ player: 5 });
   });
 
   test('cizí, zkušební a neúplný soubor se odmítne', () => {
@@ -145,18 +174,27 @@ describe('testovací data pro Riot', () => {
     expect(anonymous.length).toBeGreaterThanOrEqual(1);
   });
 
-  test('každý tým hraje v den jen jednou a skupina je každý s každým', () => {
-    const perDay = matches.flatMap((m) => [m.teamA, m.teamB].map((slug) => `${m.scheduledAt.slice(0, 10)} ${slug}`));
-    const pairs = matches.map((m) => [m.teamA, m.teamB].sort().join());
+  test('každý tým hraje v den jen jednou, ve Swissu v každém kole a nikdy dvakrát se stejným soupeřem', () => {
+    const perDay = matches.flatMap((m) => [m.teamA, m.teamB].flatMap((slug) => (slug ? `${m.scheduledAt.slice(0, 10)} ${slug}` : [])));
     expect(new Set(perDay).size).toBe(perDay.length);
-    expect(new Set(pairs).size).toBe(12);
+    const swiss = matches.filter((m) => m.phase === 'swiss');
+    const pairs = swiss.map((m) => [m.teamA, m.teamB].sort().join());
+    expect(new Set(pairs).size).toBe(30);
+    for (const round of [1, 2, 3, 4, 5]) expect(new Set(swiss.filter((m) => m.round === round).flatMap((m) => [m.teamA, m.teamB])).size).toBe(12);
+    expect(new Set(matches.map(({ id }) => id)).size).toBe(matches.length);
   });
 
-  test('statistiky zápasu sedí: zabití jedné strany jsou smrti druhé', () => {
-    const { stats } = matches.find((m) => m.games)!.games![0]!;
-    const sum = (side: 'a' | 'b', key: 'k' | 'd') => stats[side].reduce((total, row) => total + row[key], 0);
-    expect(sum('a', 'k')).toBe(sum('b', 'd'));
-    expect(sum('b', 'k')).toBe(sum('a', 'd'));
+  test('statistiky her sedí: skóre, vítěz a zabití jedné strany jsou smrti druhé', () => {
+    for (const { id, games = [], score, status, forfeit } of matches) {
+      if (status === 'finished') expect(!!games.length, id).toBe(!forfeit);
+      if (games.length) expect(score, id).toEqual({ a: games.filter((g) => g.winner === 'a').length, b: games.filter((g) => g.winner === 'b').length });
+      for (const { stats } of games) {
+        const sum = (side: 'a' | 'b', key: 'k' | 'd') => stats[side].reduce((total, row) => total + row[key], 0);
+        expect(sum('a', 'k'), id).toBe(sum('b', 'd'));
+        expect(sum('b', 'k'), id).toBe(sum('a', 'd'));
+        expect(new Set([...stats.a, ...stats.b].map(({ champion }) => champion)).size, id).toBe(10);
+      }
+    }
   });
 });
 

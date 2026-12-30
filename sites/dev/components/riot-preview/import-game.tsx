@@ -12,7 +12,6 @@ import { standings } from '@/lib/league/standings';
  */
 export function ImportGame({ season, rosters, sample }: { season: Season; rosters: Record<string, string[]>; sample: unknown }) {
   const t = useTranslations('adminPage');
-  const league = useTranslations('league');
   const [result, setResult] = useState<ImportResult | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const take = (data: unknown) => setResult(importGame(season, rosters, data));
@@ -41,7 +40,6 @@ export function ImportGame({ season, rosters, sample }: { season: Season; roster
     if ('error' in result) return <p data-import-error className="text-[15px] leading-6 text-red-text">{t(`importErrors.${result.error}`, { detail: result.detail })}</p>;
     const { match, game, number, replaced } = result;
     const [a, b] = [match.teamA, match.teamB].map((slug) => result.season.teams.find((team) => team.slug === slug)!);
-    const group = match.phase === 'groupA' ? 'A' : match.phase === 'groupB' ? 'B' : null;
     return (
       <div data-import-result className="border-t border-line pt-5">
         <p className="font-display text-[26px] leading-none font-black text-iv uppercase">
@@ -50,11 +48,18 @@ export function ImportGame({ season, rosters, sample }: { season: Season; roster
         <p className="mt-2 text-[14px] leading-[21px] text-mu">
           {t(replaced ? 'importReplaced' : 'importAdded', { number, time: formatDuration(game.durationSec) })}
         </p>
-        {group && (
+        {match.phase !== 'swiss' && (
+          <p className="mt-2 text-[14px] leading-[21px] text-iv">
+            {match.status === 'finished'
+              ? t('importThrough', { phase: match.phase, team: (match.score!.a > match.score!.b ? a : b)!.name })
+              : t('importSeries', { format: match.format })}
+          </p>
+        )}
+        {match.phase === 'swiss' && (
           <table className="mt-4 w-full max-w-[420px] text-left text-[15px] leading-6">
-            <caption className="pb-1 text-left text-[13px] text-dm">{t('importStandings', { group: league(`group${group}`) })}</caption>
+            <caption className="pb-1 text-left text-[13px] text-dm">{t('importStandings')}</caption>
             <tbody>
-              {standings(group, result.season.teams, result.season.matches).map(({ team, wins, losses }, index) => (
+              {standings(result.season.teams, result.season.matches).map(({ team, wins, losses }, index) => (
                 <tr key={team.slug} className="border-b border-line text-mu">
                   <td className="w-8 py-1.5 text-dm">{index + 1}</td>
                   <th scope="row" className={`font-normal ${team === a || team === b ? 'text-iv' : ''}`}>{team.name}</th>

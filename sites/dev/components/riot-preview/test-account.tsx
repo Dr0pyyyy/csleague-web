@@ -9,6 +9,7 @@ import type { Role } from '@/lib/league/types';
 import {
   cancelFreeAgent, clearTestData, connect, fillTeam, joinTeam, leaveTeam, registerFreeAgent, testSignOut, useTestSession, type Provider, type TestSession,
 } from '@/lib/riot-preview/test-session';
+import { resetLobby } from '@/lib/riot-preview/test-lobby';
 import { MAIN_ROLES, TEAM_ROLES } from '@/lib/riot-preview/test-roles';
 import { InviteCode, type InviteTexts } from './test-registration';
 
@@ -248,7 +249,7 @@ export function TestAccount({ texts: t, roles, session, locale, close }: { texts
       )}
 
       <button type="button" onClick={testSignOut} className={secondary}>{t.signOut}</button>
-      <button type="button" onClick={clearTestData} className="link mx-auto mt-3 block min-h-11 cursor-pointer text-[14px] text-mu underline underline-offset-4">{t.clear}</button>
+      <button type="button" onClick={() => { clearTestData(); resetLobby(); }} className="link mx-auto mt-3 block min-h-11 cursor-pointer text-[14px] text-mu underline underline-offset-4">{t.clear}</button>
     </div>
   );
 }

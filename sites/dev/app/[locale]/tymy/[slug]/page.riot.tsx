@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { MatchRow } from '@/components/league/match-row';
 import { TeamLogo } from '@/components/league/tag';
 import { PreviewScreen, previewMetadata } from '@/components/riot-preview/preview-screen';
+import { winner } from '@/lib/league/bracket';
 import { formatDate } from '@/lib/league/format';
 import { standings } from '@/lib/league/standings';
 import { matchRow, publicName } from '@/lib/league/view';
@@ -31,8 +32,10 @@ export default async function TeamPage(props: Props) {
   const team = await load(props);
   const t = await getTranslations('teamPage');
   const league = await getTranslations('league');
-  const { wins, losses } = standings(team.group, teams, matches).find((row) => row.team === team)!;
+  const place = standings(teams, matches).findIndex((row) => row.team === team) + 1;
   const own = matches.filter((match) => [match.teamA, match.teamB].includes(team.slug));
+  const wins = own.filter((match) => winner(match) === team.slug).length;
+  const losses = own.filter((match) => winner(match)).length - wins;
   const rows = await Promise.all(own.map((match) => matchRow(match, findTeam, locale, team.slug)));
 
   return (
@@ -45,7 +48,7 @@ export default async function TeamPage(props: Props) {
             <p className="mt-4 flex flex-wrap gap-x-7 text-[16px] leading-7 text-iv">
               <span>{team.server}</span>
               <span>{t('captain', { name: publicName(team.players, 0, league('player')) })}</span>
-              <span>{t('group', { group: team.group })}</span>
+              <span>{t('place', { place })}</span>
             </p>
             <p className="mt-2 text-[15px] leading-6 text-mu">{t('registered', { date: formatDate(team.registeredAt, locale) })}</p>
           </div>

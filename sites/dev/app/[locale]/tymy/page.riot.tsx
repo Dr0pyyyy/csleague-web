@@ -18,8 +18,7 @@ export async function generateMetadata(props: PageProps) {
 export default async function TeamsPage(props: PageProps) {
   const locale = await pageLocale(props);
   const t = await getTranslations('teamsPage');
-  const league = await getTranslations('league');
-  const records = new Map((['A', 'B'] as const).flatMap((group) => standings(group, teams, matches)).map((row) => [row.team.slug, row]));
+  const rows = standings(teams, matches);
   return (
     <PreviewScreen screen="teams">
       <div className="wrap">
@@ -27,9 +26,10 @@ export default async function TeamsPage(props: PageProps) {
         <ul className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 wide:grid-cols-4">
           {teams.map((team, index) => {
             const big = index === 0;
-            const { wins, losses } = records.get(team.slug)!;
+            const place = rows.findIndex((row) => row.team === team);
+            const { wins, losses } = rows[place]!;
             return (
-              <li key={team.slug} className={big ? 'md:col-span-2 wide:row-span-2' : index === 5 ? 'wide:col-span-2' : ''}>
+              <li key={team.slug} className={big ? 'md:col-span-2 wide:row-span-2' : index === 5 ? 'wide:col-span-2' : index === teams.length - 1 ? 'md:col-span-2 wide:col-span-1' : ''}>
                 <Link
                   href={localePath(`/tymy/${team.slug}`, locale)}
                   className={`flex h-full border border-line bg-bk2 transition-colors duration-150 hover:border-iv ${big ? 'flex-col justify-between gap-8 p-6 md:p-8' : 'items-center gap-4 p-5'}`}
@@ -38,7 +38,7 @@ export default async function TeamsPage(props: PageProps) {
                   <span className="min-w-0">
                     <span className={`block font-display leading-none font-black text-iv uppercase ${big ? 'text-[40px] md:text-[56px]' : 'text-[24px]'}`}>{team.name}</span>
                     <span className="mt-2 block text-[14px] leading-5 text-mu">
-                      {team.server} · {league(`group${team.group}`)}
+                      {team.server} · {t('place', { place: place + 1 })}
                     </span>
                     <span className="block text-[14px] leading-5 text-dm">
                       {t('record')} {wins} – {losses}

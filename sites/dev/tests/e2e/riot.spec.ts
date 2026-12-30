@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { localePath } from '../../i18n/paths';
 import { FINISHED_PATHS } from '../../i18n/routes';
-import { ADMIN_SECTIONS, CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS } from '../../lib/riot-preview/screens';
+import { ADMIN_SECTIONS, CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS, LOBBY_MATCH_ID } from '../../lib/riot-preview/screens';
 import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
 import cs from '../../messages/riot-preview/cs.json' with { type: 'json' };
 import en from '../../messages/riot-preview/en.json' with { type: 'json' };
@@ -185,7 +185,7 @@ for (const locale of LOCALES) {
       [SCREENS.registration1, [t.registrationPage.save, `${t.registrationPage.logo}: ${t.registrationPage.logoUpload}`]],
       [SCREENS.code, [t.codePage.upload, t.codePage.callAdmin]],
       [SCREENS.match, [t.matchPage.play]],
-      [SCREENS.admin, [t.adminPage.newMatch, t.adminPage.forfeit, t.adminPage.newCode, t.adminPage.generateNow, t.adminPage.save, t.adminPage.cancel]],
+      [SCREENS.admin, [t.adminPage.newMatch, t.adminPage.forfeit, t.adminPage.generateNow, t.adminPage.save, t.adminPage.cancel]],
       [ADMIN_SECTIONS.allMatches, [t.adminPage.newMatch]],
       [ADMIN_SECTIONS.codes, [t.adminPage.newCode]],
       [ADMIN_SECTIONS.results, [t.adminPage.forfeit]],
@@ -226,12 +226,13 @@ for (const locale of LOCALES) {
     await input.setInputFiles({ name: 'jiny.json', mimeType: 'application/json', buffer: Buffer.from('{') });
     await expect(page.locator('[data-import-error]')).toHaveText(t.importErrors.file);
     await input.setInputFiles('lib/riot-preview/sample-game.json');
-    await expect(page.locator('[data-import-result]')).toContainText('FK 1 : 0 BA');
+    await expect(page.locator('[data-import-result]')).toContainText('FK 2 : 0 BA');
     await expect(page.locator('[data-import-result]')).toContainText(t.importNotSaved);
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: t.importDownload }).click()]);
     expect(download.suggestedFilename()).toBe('season.json');
     const season = JSON.parse(await readFile((await download.path())!, 'utf8'));
-    expect(season.matches.find(({ id }: { id: string }) => id === 'fk-ba')).toMatchObject({ status: 'finished', score: { a: 1, b: 0 } });
+    expect(season.matches.find(({ id }: { id: string }) => id === 'fk-ba')).toMatchObject({ status: 'finished', score: { a: 2, b: 0 } });
+    expect(season.matches.find(({ id }: { id: string }) => id === 'sf-1')).toMatchObject({ teamB: 'flash-do-kamene' });
     await page.getByRole('button', { name: t.importDiscard }).click();
     await expect(page.locator('[data-import-result]')).toHaveCount(0);
     await page.getByRole('button', { name: t.importSample }).click();
@@ -491,23 +492,208 @@ test('kód jde zkopírovat', async ({ page, context, browserName }) => {
   await page.goto(url(SCREENS.code, 'en'), { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: en.codePage.copy, exact: true }).click();
   await expect(page.locator('[data-toast]')).toHaveText(en.codePage.copied);
-  if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('TEST-CODE-NN-TT-G1');
+  if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('TEST-CODE-FK-BA-G2');
 });
 
-test('rozpis: filtr fáze a přepnutí na tabulku', async ({ page }) => {
-  await page.goto(url(SCREENS.matches, 'en'), { waitUntil: 'networkidle' });
-  const rows = page.locator('main li');
-  await expect(rows).toHaveCount(12);
-  await page.getByRole('button', { name: 'Group B' }).click();
-  await expect(rows).toHaveCount(6);
-  await page.getByRole('button', { name: 'Play-offs' }).click();
-  await expect(page.getByText(en.matchesPage.empty)).toBeVisible();
-  await page.getByRole('button', { name: 'Play-offs' }).click();
-  await expect(rows).toHaveCount(12);
-  await page.getByRole('button', { name: 'Standings' }).click();
-  await expect(rows).toHaveCount(0);
-  await expect(page.getByRole('table')).toHaveCount(2);
-});
+for (const locale of LOCALES) {
+  const t = texts[locale];
+
+  test(`Swiss a play-off ${locale}: přepínač, dvanáct týmů, osm postupuje, zápasy na stejné stránce`, async ({ page }) => {
+    await page.goto(url(SCREENS.matches, locale), { waitUntil: 'networkidle' });
+    const stage = (name: string) => page.getByRole('group', { name: t.matchesPage.stage }).getByRole('button', { name, exact: true });
+    const table = page.getByRole('table', { name: t.matchesPage.standings });
+    await expect(stage(t.league.swiss)).toHaveAttribute('aria-pressed', 'true');
+    await expect(table.locator('tbody tr')).toHaveCount(12);
+    await expect(table.locator('tbody tr[data-through=true]')).toHaveCount(8);
+    await expect(page.locator('main li:visible')).toHaveCount(30);
+    await stage(t.league.playoff).click();
+    await expect(table).toBeHidden();
+    await expect(page.locator('main li:visible')).toHaveCount(7);
+    await expect(page.locator('[data-node]')).toHaveCount(7);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+
+    // Po návratu ze zápasu je otevřené zase play-off.
+    await page.locator('[data-node=nn-mf]').getByRole('link').click();
+    await expect(page).toHaveURL(url(SCREENS.match, locale));
+    await page.goBack();
+    await expect(stage(t.league.playoff)).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test(`pavouk ${locale}: záložky přibližují, posunutí uvolní ovládání bez oddálení`, async ({ page }, info) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${url(SCREENS.matches, locale)}#${locale === 'cs' ? 'playoff' : 'play-offs'}`, { waitUntil: 'networkidle' });
+    const view = page.locator('[data-bracket]');
+    const zoom = page.locator('output');
+    const tabs = page.getByRole('group', { name: t.matchesPage.part }).getByRole('button');
+    const pressed = page.getByRole('group', { name: t.matchesPage.part }).locator('[aria-pressed=true]');
+    await expect(view).toBeVisible();
+    await expect(tabs).toHaveText([t.matchesPage.full, t.matchesPage.tabs.quarterfinal, t.matchesPage.tabs.semifinal, t.matchesPage.tabs.final]);
+    await expect(pressed).toHaveText(t.matchesPage.full);
+    const whole = await zoom.textContent();
+    await tabs.nth(3).click();
+    await expect(pressed).toHaveText(t.matchesPage.tabs.final);
+    const inside = await view.evaluate((node) => {
+      const [box, final] = [node, node.querySelector('[data-node=final]')!].map((item) => item.getBoundingClientRect());
+      return final!.left >= box!.left && final!.right <= box!.right && final!.top >= box!.top && final!.bottom <= box!.bottom;
+    });
+    expect(inside, 'finále je celé v okně pavouka').toBe(true);
+    await expect(zoom).not.toHaveText(whole!);
+    const close = await zoom.textContent();
+    if (phone(info.project.name)) await view.evaluate((node) => node.scrollBy(-60, 0));
+    else {
+      await view.scrollIntoViewIfNeeded();
+      const box = (await view.boundingBox())!;
+      await page.mouse.move(box.x + 30, box.y + 150);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 180, box.y + 150, { steps: 5 });
+      await page.mouse.up();
+    }
+    await expect(pressed).toHaveText(t.matchesPage.full);
+    await expect(zoom).toHaveText(close!);
+    await page.getByRole('button', { name: t.matchesPage.zoomOut }).click();
+    await expect(zoom).not.toHaveText(close!);
+    await tabs.first().click();
+    await expect(zoom).toHaveText(whole!);
+  });
+
+  test(`detail týmu ${locale}: otevře se z tabulky i pavouka, jméno jen se souhlasem`, async ({ page }) => {
+    await page.goto(url(SCREENS.matches, locale), { waitUntil: 'networkidle' });
+    const open = page.getByRole('table', { name: t.matchesPage.standings }).getByRole('button', { name: 'Praha Phantoms', exact: true }).first();
+    await open.click();
+    const panel = page.getByRole('dialog', { name: 'Praha Phantoms' });
+    await expect(panel).toBeVisible();
+    await panel.getByText('Orlojnik').click();
+    await expect(panel.locator('details[open] tbody tr')).toHaveCount(5);
+    const { violations } = await new AxeBuilder({ page }).include('.team-panel').analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    await panel.getByRole('button', { name: 'Vltava Vipers' }).click();
+    const other = page.getByRole('dialog', { name: 'Vltava Vipers' });
+    await expect(other).toContainText(`${t.league.player} 1`);
+    await expect(other.locator('details')).toHaveCount(0);
+    await other.getByRole('button', { name: t.matchesPage.back }).click();
+    await expect(panel).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.team-panel')).toBeHidden();
+    await expect(open).toBeFocused();
+  });
+
+  test(`stránka zápasu ${locale}: hry série jdou přepnout`, async ({ page }) => {
+    await page.goto(url(SCREENS.match, locale), { waitUntil: 'networkidle' });
+    const games = page.getByRole('group', { name: t.matchPage.games }).getByRole('button');
+    await expect(games).toHaveCount(3);
+    await expect(page.locator('main table:visible')).toHaveCount(2);
+    const first = await page.locator('main table:visible').first().textContent();
+    await games.nth(1).click();
+    await expect(page.locator('main table:visible')).toHaveCount(2);
+    expect(await page.locator('main table:visible').first().textContent()).not.toBe(first);
+  });
+}
+
+for (const locale of LOCALES) {
+  test(`lobby ${locale}: oranžový rámeček s odpočtem, ready check, kód a návrat do zápasu`, async ({ page, context, browserName }) => {
+    test.setTimeout(120_000);
+    if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const t = texts[locale].lobbyPage;
+    const status = texts[locale].lobbyStatus;
+    const sent: string[] = [];
+    page.on('request', (request) => request.method() !== 'GET' && sent.push(request.url()));
+    const list = `${url(SCREENS.matches, locale)}#${locale === 'cs' ? 'playoff' : 'play-offs'}`;
+    const node = page.locator('[data-node=pp-vv]');
+    const row = page.locator('li[data-joining]');
+    const lobby = page.locator('[data-lobby]');
+    const press = (text: string, game = 1) => lobby.getByRole('button', { name: text.replace('#', `${game}`), exact: true }).click();
+    const axe = async () => {
+      const { violations } = await new AxeBuilder({ page }).include('main').analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    };
+
+    // Bez přihlášení je vidět rámeček a odpočet, ale vstoupit nejde. Nic se neukládá.
+    await page.goto(list, { waitUntil: 'networkidle' });
+    await expect(node.locator('[data-joining=true]')).toHaveCount(1);
+    await expect(row).toHaveAttribute('data-joining', 'true');
+    await expect(node).toContainText(/1[45]:\d\d/);
+    await expect(row).toContainText(/1[45]:\d\d/);
+    await expect(node).not.toContainText(status.join);
+    await node.getByRole('link').click();
+    await expect(page).toHaveURL(url(`/zapasy/${LOBBY_MATCH_ID}`, locale));
+    await expect(lobby).toHaveAttribute('data-joining', 'true');
+    await expect(lobby).toHaveCSS('border-top-color', 'rgb(255, 122, 47)');
+    await expect(lobby.locator('[data-timer]')).toHaveText(/^14:\d\d$/);
+    await expect(lobby.getByRole('button', { name: t.join })).toHaveCount(0);
+    expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+    await axe();
+
+    // Hráč týmu vstoupí a na konci odpočtu potvrdí připravenost.
+    await press(t.tryIt);
+    await press(t.join);
+    await expect(lobby.getByRole('heading', { level: 2 })).toHaveText(t.insideTitle);
+    await expect(lobby.getByRole('heading', { level: 2 })).toBeFocused();
+    await expect(lobby.locator('[data-slot=a2]')).toContainText(t.stateIn);
+    await press(t.testSkip);
+    await expect(lobby.locator('[data-timer]')).toHaveText(/^(1:00|0:5\d)$/);
+    await axe();
+    await press(t.ready);
+    await expect(lobby).toContainText(t.confirmedText);
+    await expect(lobby).toHaveAttribute('data-lobby', 'start', { timeout: 15_000 });
+    await expect(lobby).toHaveAttribute('data-joining', 'false');
+
+    // Kód je zakrytý a zkopírovat jde i tak.
+    await press(t.start);
+    const code = lobby.locator('[data-code]');
+    await expect(code).not.toContainText('TEST');
+    await press(t.copy);
+    await expect(page.locator('[data-toast]')).toHaveText(t.copied);
+    if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('TEST-CODE-PP-VV-G1');
+    await press(t.show);
+    await expect(code).toHaveText('TEST-CODE-PP-VV-G1');
+    await axe();
+
+    // Kdo odejde, vrátí se z pavouka. Kód je zase zakrytý.
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(code).toHaveCount(0);
+    await page.goto(list, { waitUntil: 'networkidle' });
+    await expect(node.locator('[data-joining=false]')).toHaveCount(1);
+    await node.getByRole('link', { name: status.again }).click();
+    await press(t.again);
+    await expect(code).not.toContainText('TEST');
+
+    // Bo3: druhá hra má nový kód, po dvou výhrách je konec.
+    const name = 'Praha Phantoms';
+    await press(t.testEnd.replace('$', name));
+    await expect(lobby).toHaveAttribute('data-lobby', 'loading');
+    await expect(page.locator('h1')).toContainText('0 : 0');
+    await press(t.testMissing);
+    await expect(lobby.getByRole('button', { name: t.upload })).toBeVisible();
+    await press(t.testArrived);
+    await expect(page.locator('h1')).toContainText('1 : 0');
+    await expect(lobby.getByRole('heading', { level: 2 })).toHaveText(t.wonGame.replace('$', name).replace('#', '1'));
+    await expect(lobby).toHaveAttribute('data-joining', 'true');
+    await expect(lobby.locator('[data-timer]')).toHaveText(/^(5:00|4:5\d)$/);
+    await expect(page.locator('[data-results] table:visible')).toHaveCount(2);
+    await axe();
+    await press(t.testSkip);
+    await press(t.ready);
+    await expect(lobby).toHaveAttribute('data-lobby', 'start', { timeout: 15_000 });
+    await press(t.start, 2);
+    await press(t.show);
+    await expect(code).toHaveText('TEST-CODE-PP-VV-G2');
+    await press(t.testWin.replace('$', name), 2);
+    await expect(lobby.getByRole('heading', { level: 2 })).toHaveText(t.overTitle.replace('#', name), { timeout: 10_000 });
+    await expect(page.locator('h1')).toContainText('2 : 0');
+    await expect(page.locator('[data-results] > section')).toHaveCount(2);
+    await axe();
+
+    // Vítěz je hned v semifinále pavouka i v rozpisu.
+    await lobby.getByRole('link', { name: t.showBracket }).click();
+    await expect(page.locator('[data-node=sf-2]')).toContainText(name);
+    await page.goBack();
+    await press(t.testReset);
+    await expect(lobby).toHaveAttribute('data-lobby', 'open');
+    expect(sent).toEqual([]);
+  });
+}
 
 test('bany obou týmů jsou červené', async ({ page }) => {
   await page.goto(url(SCREENS.match, 'en'));

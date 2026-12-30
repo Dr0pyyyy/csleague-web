@@ -1,0 +1,233 @@
+[
+  {
+    "durationSec": 1932,
+    "win": [
+      {
+        "champion": "Renekton",
+        "k": 4,
+        "d": 3,
+        "a": 9,
+        "gold": 13200
+      },
+      {
+        "champion": "Viego",
+        "k": 6,
+        "d": 3,
+        "a": 12,
+        "gold": 12800
+      },
+      {
+        "champion": "Ahri",
+        "k": 8,
+        "d": 2,
+        "a": 9,
+        "gold": 13900
+      },
+      {
+        "champion": "Jinx",
+        "k": 9,
+        "d": 2,
+        "a": 8,
+        "gold": 15600
+      },
+      {
+        "champion": "Thresh",
+        "k": 1,
+        "d": 5,
+        "a": 21,
+        "gold": 8700
+      }
+    ],
+    "lose": [
+      {
+        "champion": "Gnar",
+        "k": 2,
+        "d": 5,
+        "a": 4,
+        "gold": 11100
+      },
+      {
+        "champion": "Sejuani",
+        "k": 4,
+        "d": 6,
+        "a": 7,
+        "gold": 10300
+      },
+      {
+        "champion": "Orianna",
+        "k": 5,
+        "d": 5,
+        "a": 6,
+        "gold": 11800
+      },
+      {
+        "champion": "Kai'Sa",
+        "k": 4,
+        "d": 6,
+        "a": 5,
+        "gold": 12400
+      },
+      {
+        "champion": "Rell",
+        "k": 0,
+        "d": 6,
+        "a": 10,
+        "gold": 6900
+      }
+    ]
+  },
+  {
+    "durationSec": 2314,
+    "win": [
+      {
+        "champion": "Rumble",
+        "k": 5,
+        "d": 4,
+        "a": 7,
+        "gold": 14600
+      },
+      {
+        "champion": "Xin Zhao",
+        "k": 3,
+        "d": 3,
+        "a": 13,
+        "gold": 13100
+      },
+      {
+        "champion": "Azir",
+        "k": 7,
+        "d": 2,
+        "a": 8,
+        "gold": 16400
+      },
+      {
+        "champion": "Varus",
+        "k": 6,
+        "d": 3,
+        "a": 9,
+        "gold": 16200
+      },
+      {
+        "champion": "Rakan",
+        "k": 0,
+        "d": 6,
+        "a": 17,
+        "gold": 9300
+      }
+    ],
+    "lose": [
+      {
+        "champion": "Jax",
+        "k": 4,
+        "d": 3,
+        "a": 3,
+        "gold": 13700
+      },
+      {
+        "champion": "Vi",
+        "k": 3,
+        "d": 5,
+        "a": 9,
+        "gold": 11900
+      },
+      {
+        "champion": "Syndra",
+        "k": 6,
+        "d": 4,
+        "a": 5,
+        "gold": 14200
+      },
+      {
+        "champion": "Ezreal",
+        "k": 5,
+        "d": 4,
+        "a": 6,
+        "gold": 14800
+      },
+      {
+        "champion": "Nautilus",
+        "k": 0,
+        "d": 5,
+        "a": 12,
+        "gold": 8100
+      }
+    ]
+  },
+  {
+    "durationSec": 2107,
+    "win": [
+      {
+        "champion": "Ornn",
+        "k": 2,
+        "d": 2,
+        "a": 13,
+        "gold": 12700
+      },
+      {
+        "champion": "Jarvan IV",
+        "k": 5,
+        "d": 4,
+        "a": 12,
+        "gold": 12600
+      },
+      {
+        "champion": "Taliyah",
+        "k": 7,
+        "d": 3,
+        "a": 10,
+        "gold": 14500
+      },
+      {
+        "champion": "Ashe",
+        "k": 8,
+        "d": 2,
+        "a": 9,
+        "gold": 15100
+      },
+      {
+        "champion": "Braum",
+        "k": 2,
+        "d": 4,
+        "a": 18,
+        "gold": 9000
+      }
+    ],
+    "lose": [
+      {
+        "champion": "Aatrox",
+        "k": 5,
+        "d": 5,
+        "a": 2,
+        "gold": 12900
+      },
+      {
+        "champion": "Maokai",
+        "k": 1,
+        "d": 4,
+        "a": 8,
+        "gold": 9800
+      },
+      {
+        "champion": "Corki",
+        "k": 4,
+        "d": 5,
+        "a": 5,
+        "gold": 12700
+      },
+      {
+        "champion": "Lucian",
+        "k": 5,
+        "d": 5,
+        "a": 4,
+        "gold": 13000
+      },
+      {
+        "champion": "Nami",
+        "k": 0,
+        "d": 5,
+        "a": 11,
+        "gold": 7600
+      }
+    ]
+  }
+]

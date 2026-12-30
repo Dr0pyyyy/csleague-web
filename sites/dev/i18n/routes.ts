@@ -48,6 +48,7 @@ export const ANCHORS = {
   'kdo-jsme': 'who-we-are',
   'kde-jsme': 'where-we-are',
   tabulka: 'standings',
+  playoff: 'play-offs',
   poradatel: 'organiser',
   'kam-psat': 'where-to-write',
   'riot-games': 'riot-games',

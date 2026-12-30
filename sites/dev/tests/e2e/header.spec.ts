@@ -115,6 +115,21 @@ test('cíl kotvy není pod lištou ani pod obsahem kapitol', async ({ page }) =>
   expect((await covered('4')).ok).toBe(true);
 });
 
+test('odkaz s fokusem je v obsahu kapitol vidět celý', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en/privacy', { waitUntil: 'networkidle' });
+  const links = page.locator('.toc-scroll a');
+  for (let i = (await links.count()) - 1; i >= 0; i--) {
+    await links.nth(i).focus();
+    await expect
+      .poll(() => links.nth(i).evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        return box.left >= 0 && box.right <= innerWidth;
+      }))
+      .toBe(true);
+  }
+});
+
 test('fokus při procházení zpět nezajede pod lištu', async ({ page, browserName }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const back = browserName === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab';
