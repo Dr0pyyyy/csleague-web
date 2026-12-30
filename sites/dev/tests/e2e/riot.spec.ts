@@ -246,6 +246,39 @@ for (const locale of LOCALES) {
   });
 }
 
+for (const locale of LOCALES) {
+  test(`přihlášení v hlavičce ${locale}: okno, obě možnosti, nic se neodesílá`, async ({ page }, info) => {
+    const t = texts[locale].loginDialog;
+    const sent: string[] = [];
+    page.on('request', (request) => (request.method() !== 'GET' || request.url().includes('example')) && sent.push(request.url()));
+    await page.goto(url('/', locale), { waitUntil: 'networkidle' });
+    if (phone(info.project.name)) await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    const open = page.getByRole('button', { name: t.open, exact: true });
+    const [button, language] = [await open.boundingBox(), await page.locator('a[hreflang=cs]:visible').first().boundingBox()];
+    expect(button!.x + button!.width, 'vlevo od přepínače jazyka').toBeLessThan(language!.x);
+    await open.click();
+    const dialog = page.getByRole('dialog', { name: t.login });
+    await expect(dialog).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include('.login-dialog[open]').analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    await page.getByRole('button', { name: t.signup }).click();
+    const signup = page.getByRole('dialog', { name: t.signup });
+    for (const name of [t.riot, t.discord]) {
+      await signup.getByRole('button', { name }).click();
+      await expect(signup.getByRole('status')).toHaveText(t.noAction);
+    }
+    await signup.getByRole('button', { name: t.login, exact: true }).click();
+    await expect(dialog.getByRole('status')).toHaveText('');
+    await dialog.getByLabel(t.email).fill('hrac@example.com');
+    await dialog.getByRole('button', { name: t.emailButton }).click();
+    await expect(dialog.getByRole('status')).toHaveText(t.noAction);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(open).toBeFocused();
+    expect(sent).toEqual([]);
+  });
+}
+
 test('/ vede na angličtinu a čeština je dostupná přepínačem', async ({ page, request }) => {
   const root = await request.get('/', { maxRedirects: 0 });
   expect([root.status(), root.headers().location]).toEqual([307, '/en']);

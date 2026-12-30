@@ -38,6 +38,10 @@
   --color-ok: #4fbf6a;
   /* --red pro malý text: původní má na --bk 4,45 : 1, tenhle 4,82 : 1. */
   --color-red-text: #e63a25;
+  /* Barvy cizích značek, jen pro jejich přihlašovací tlačítka. */
+  --color-riot: #d13639;
+  --color-discord: #5865f2;
+  --color-white: #fff;
   --color-line: rgba(255, 244, 234, 0.12);
   --color-line2: rgba(255, 244, 234, 0.22);
 
@@ -181,6 +185,10 @@
 @media (min-width: 70rem) {
   .site-header { --row: calc(min(100vw, 1440px) - 128px); --content: min(960px, var(--row) * var(--scale)); }
 }
+/* Verze pro Riot má delší menu a přihlášení, lišta je proto širší. */
+@media (min-width: 64rem) {
+  .site-header:has(.login-dialog) { --content: min(1100px, var(--row) * var(--scale)); }
+}
 .site-header:not([data-state='static']) { position: sticky; top: 0; }
 .site-header-row > * { pointer-events: auto; }
 .site-header-row, .site-header-start, .site-header-end { transition: transform 0.18s ease-out; }
@@ -297,4 +305,5 @@ html:has(.site-header :focus) { scroll-padding-top: 0; }
 .toc-scroll { scrollbar-width: none; }
 
 .menu::backdrop { background: var(--color-bk); }
-html:has(.menu[open]) { overflow: hidden; }
+.login-dialog::backdrop { background: rgba(10, 5, 4, 0.8); }
+html:has(.menu[open], .login-dialog[open]) { overflow: hidden; }

@@ -314,5 +314,23 @@
     "apiCodeValue": "15 minutes before the match starts",
     "apiResult": "We wait for the result",
     "apiResultValue": "10 minutes after the end of the game, then an admin enters it"
+  },
+  "loginDialog": {
+    "open": "Sign in",
+    "login": "Login",
+    "signup": "New account",
+    "loginText": "Choose the method you registered with.",
+    "signupText": "Choose how you will sign in. You will be able to connect other accounts later in your profile.",
+    "mode": "Login or new account",
+    "email": "Email",
+    "emailHint": "We will send you a single-use link, you do not need a password.",
+    "emailButton": "Send link",
+    "or": "or",
+    "discord": "Continue with Discord",
+    "riot": "Continue with Riot account",
+    "riotNote": "We will switch on sign-in with a Riot account only after approval by Riot Games.",
+    "preview": "Preview. Login does not work yet and nothing is sent.",
+    "noAction": "This is a preview. Nobody was signed in and nothing was sent.",
+    "close": "Close login"
   }
 }

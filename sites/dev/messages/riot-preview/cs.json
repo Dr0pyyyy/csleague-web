@@ -314,5 +314,23 @@
     "apiCodeValue": "15 minut před začátkem zápasu",
     "apiResult": "Na výsledek čekáme",
     "apiResultValue": "10 minut po konci hry, potom ho zapíše admin"
+  },
+  "loginDialog": {
+    "open": "Přihlásit se",
+    "login": "Přihlášení",
+    "signup": "Nový účet",
+    "loginText": "Vyber způsob, kterým ses registroval.",
+    "signupText": "Vyber, čím se budeš přihlašovat. Ostatní účty půjde připojit později v profilu.",
+    "mode": "Přihlášení, nebo nový účet",
+    "email": "E-mail",
+    "emailHint": "Pošleme ti odkaz na jedno použití, heslo nepotřebuješ.",
+    "emailButton": "Poslat odkaz",
+    "or": "nebo",
+    "discord": "Pokračovat přes Discord",
+    "riot": "Pokračovat přes Riot účet",
+    "riotNote": "Přihlášení přes Riot účet zapneme až po schválení od Riot Games.",
+    "preview": "Náhled. Přihlášení zatím nefunguje a nic se neodesílá.",
+    "noAction": "Tohle je náhled. Nikdo se nepřihlásil a nic se neodeslalo.",
+    "close": "Zavřít přihlášení"
   }
 }
