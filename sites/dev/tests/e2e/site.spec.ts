@@ -285,6 +285,10 @@ test('adresy mimo stránky', async ({ page, request }, info) => {
   const riot = await request.get(`http://127.0.0.1:${Number(process.env.E2E_PORT || 4341) + 1}/riot.txt`);
   expect([riot.status(), riot.headers()['content-type'], await riot.text()]).toEqual([200, 'text/plain; charset=utf-8', 'csl-test']);
 
+  expect((await request.get('/version.txt')).status()).toBe(404);
+  const version = await request.get(`http://127.0.0.1:${Number(process.env.E2E_PORT || 4341) + 1}/version.txt`);
+  expect([version.status(), (await version.text()).split('\n')[0]]).toEqual([200, 'abc1234']);
+
   const czech = await request.get('/', { headers: { 'Accept-Language': 'en' }, maxRedirects: 0 });
   expect(czech.status()).toBe(200);
   expect(czech.headers()).toMatchObject({ 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY' });
