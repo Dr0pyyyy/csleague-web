@@ -263,6 +263,8 @@ for (const locale of LOCALES) {
     await open.click();
     const dialog = page.getByRole('dialog', { name: t.login });
     await expect(dialog).toBeVisible();
+    // Logo Riotu na webu být nesmí, tlačítko má jen text.
+    await expect(dialog.getByRole('button', { name: t.riot }).locator('svg, img')).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page }).include('.login-dialog[open]').analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     await page.getByRole('button', { name: t.signup }).click();
