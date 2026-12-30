@@ -5,19 +5,24 @@ import { localePath } from '../../i18n/paths';
 import { PATHS, PREVIEW_ROUTES, ROUTES } from '../../i18n/routes';
 import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
 import { hasCzechSlug, sourceLines } from '../source';
-import { expectEnglishOnly, watch } from './helpers';
+import { decide, expectEnglishOnly, watch } from './helpers';
 
 const en = (path: string) => localePath(path, 'en');
 const pages = [...PATHS, ...PATHS.map(en)];
 const DOCS = { '/pravidla': 'pravidla', '/podminky': 'podminky-pouziti', '/ochrana-udaju': 'ochrana-udaju', '/': 'kdo-jsme' };
 
+test.beforeEach(({ context }) => decide(context));
+
 for (const path of pages) {
   test(`stránka ${path}`, async ({ page, context }) => {
+    // První návštěva: axe, jazyk i přetečení se kontrolují i s cookie lištou.
+    await context.clearCookies();
     const { problems } = watch(page);
     const response = await page.goto(path, { waitUntil: 'networkidle' });
     expect(response?.status()).toBe(200);
 
     const english = path.startsWith('/en');
+    await expect(page.locator('.consent-bar')).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', english ? 'en' : 'cs');
     if (english) await expectEnglishOnly(page);
     await expect(page.locator('h1')).toHaveCount(1);

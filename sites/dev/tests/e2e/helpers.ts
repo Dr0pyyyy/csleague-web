@@ -1,6 +1,17 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { CONSENT_COOKIE, consentValue, createConsent, type Consent } from '../../lib/consent';
 import { RIOT_NOTICE_CS } from '../../lib/site';
 import { findCzech } from '../source';
+
+/** Uloží volbu cookies předem, aby lišta nepřekážela testům, které se jí netýkají. */
+export const decide = (context: BrowserContext, choice: Partial<Consent> = {}) =>
+  context.addCookies([
+    {
+      name: CONSENT_COOKIE,
+      value: consentValue({ ...createConsent({ embeds: false, analytics: false }), ...choice }),
+      url: test.info().project.use.baseURL!,
+    },
+  ]);
 
 /** Hlídá konzoli a síť; zavolat před načtením stránky. */
 export function watch(page: Page) {

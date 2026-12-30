@@ -52,6 +52,7 @@ export const ANCHORS = {
   'kam-psat': 'where-to-write',
   'riot-games': 'riot-games',
   vysledek: 'result',
+  cookies: 'cookies',
 } as const;
 
 export type SitePath = keyof typeof ROUTES;

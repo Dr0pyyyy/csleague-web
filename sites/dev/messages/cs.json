@@ -92,5 +92,39 @@
     "first-blood": { "title": "First Blood", "text": "První turnaj CSL, play-off a finále se hrají 28. 2. – 1. 3. 2027." },
     "prihlaska": { "title": "Přihlásit tým", "text": "Přihlášky na First Blood otevíráme 15. 1. 2027, účast je bezplatná." },
     "vip": { "title": "Prémiová experience", "text": "Focení týmu, prémiový profil a přednost při domlouvání scrimů; žádné přímé místo, žádný vliv na pravidla ani na rozhodnutí adminů." }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "intro": "Pro běh webu používáme jen nezbytné cookies. Souhlas potřebujeme pro vložené přehrávače Twitch a YouTube a pro anonymní měření návštěvnosti.",
+    "introNoAnalytics": "Pro běh webu používáme jen nezbytné cookies. Souhlas potřebujeme pro vložené přehrávače Twitch a YouTube.",
+    "privacy": "Jak s údaji nakládáme",
+    "acceptAll": "Přijmout vše",
+    "necessaryOnly": "Jen nezbytné",
+    "settings": "Nastavení",
+    "settingsTitle": "Nastavení cookies",
+    "settingsNote": "Volbu můžete kdykoli změnit v patičce webu.",
+    "save": "Uložit volbu",
+    "categories": {
+      "necessary": {
+        "title": "Nezbytné",
+        "desc": "Pamatují si volbu, kterou tu uložíte.",
+        "meta": "Vždy zapnuto · do 12 měsíců"
+      },
+      "embeds": {
+        "title": "Vložené přehrávače",
+        "desc": "Záznamy zápasů z Twitche a YouTube. Bez souhlasu zobrazíme jen odkaz na záznam.",
+        "meta": "Twitch, YouTube · podle jejich podmínek"
+      },
+      "analytics": {
+        "title": "Měření návštěvnosti",
+        "desc": "Anonymní statistika, kolik lidí a odkud web sleduje. Bez reklamních sítí.",
+        "meta": "Plausible · 12 měsíců"
+      }
+    },
+    "embed": {
+      "blockedText": "{provider, select, youtube {Záznam je na YouTube. Načtením přehrávače povolíte cookies YouTube.} other {Záznam je na Twitchi. Načtením přehrávače povolíte cookies Twitche.}}",
+      "load": "Načíst přehrávač",
+      "open": "{provider, select, youtube {Otevřít na YouTube} other {Otevřít na Twitchi}}"
+    }
   }
 }

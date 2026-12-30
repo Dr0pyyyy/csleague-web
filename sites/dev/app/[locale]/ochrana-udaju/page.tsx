@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { DocPage } from '@/components/doc-page';
 import { LegalTabs } from '@/components/legal-tabs';
+import { anchorId } from '@/i18n/paths';
 import { getDoc } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 import { pageLocale, type PageProps } from '@/lib/page-props';
@@ -22,6 +23,7 @@ export default async function PrivacyPage(props: PageProps) {
       lead={t('privacy.lead')}
       actions={<LegalTabs current="/ochrana-udaju" locale={locale} />}
       info={{ label: t('doc.controller'), name: 'Adam Koutný, Brno', contact: t('doc.controllerContact') }}
+      anchors={{ '6': anchorId('cookies', locale) }}
       after={{
         // „Smazat účet“ přibude s účty ve fázi 2.
         '7': (

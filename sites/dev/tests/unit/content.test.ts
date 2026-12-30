@@ -17,10 +17,11 @@ const en = { ...baseEn, ...riotEn };
 const read = (file: string) => readFileSync(join(import.meta.dirname, '../../content', file), 'utf8');
 
 // Otisky textů schválených 29. 12. 2026. Měnit jen spolu s textem, který schválil Adam.
+// Ochrana údajů: 30. 12. 2026 se podle Adamova zadání cookie lišty změnila kapitola 6, zbytek je beze změny.
 const APPROVED = {
   'pravidla.md': 'e65f73de51b4e6e6deb6df19749a0279cf98af6375b22a6e3fd889c02a9b262b',
   'podminky-pouziti.md': '99d0ab4a1322e710095d7a2258f3453a68d84baba0413f81fd21b0511509d7bd',
-  'ochrana-udaju.md': 'eddf28c9747feebe57eaca88373c3a077ca6426306a7e670187b20637308bc6c',
+  'ochrana-udaju.md': '95dfb9a44cc5034ac744dcb849aeba5cf8bfd2f0b6b9f2fc56a6dac3145d4a5c',
   'kdo-jsme.md': 'c0a1ad74a53229b2ef458c42c5b9d936e7d0598fec30231c4498dacff6ebca73',
 };
 const files = Object.keys(APPROVED) as (keyof typeof APPROVED)[];
@@ -105,7 +106,7 @@ describe('texty rozhraní', () => {
   const czech = new Map(flat(cs));
   const english = new Map(flat(en));
   // Názvy a slova, která jsou v obou jazycích stejná.
-  const SAME = /^(nav\.(menu|firstBlood|vip|discord|playIns|cookies)|doc\.adminsContact|contact\.(email|seatValue|foundersValue|controllerValue|discord)|simplePages\.first-blood\.title|screens\.(code|admin)|league\.(playins|role|top|jungle|mid|bot|support)|matchesPage\.(tag|diff)|matchPage\.(draft|draftType)|codePage\.title|registrationPage\.(tag|server|email|discord|riotId|riotIdOf|logoUpload)|playerPage\.(role|riotId)|adminPage\.(tournament|log|riotId))$/;
+  const SAME = /^(nav\.(menu|firstBlood|vip|discord|playIns|cookies)|doc\.adminsContact|contact\.(email|seatValue|foundersValue|controllerValue|discord)|cookies\.title|simplePages\.first-blood\.title|screens\.(code|admin)|league\.(playins|role|top|jungle|mid|bot|support)|matchesPage\.(tag|diff)|matchPage\.(draft|draftType)|codePage\.title|registrationPage\.(tag|server|email|discord|riotId|riotIdOf|logoUpload)|playerPage\.(role|riotId)|adminPage\.(tournament|log|riotId))$/;
 
   test('oba jazyky mají stejné klíče a žádný text není prázdný', () => {
     expect([...english.keys()].sort()).toEqual([...czech.keys()].sort());

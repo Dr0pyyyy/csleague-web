@@ -1,10 +1,13 @@
 import type { NextConfig } from 'next';
 import { localePath } from './i18n/paths';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { PLAYER_ORIGINS } from './lib/video';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isProduction = process.env.SITE_ENV === 'production';
 const isRiot = process.env.SITE_VARIANT === 'riot';
+// Stránka s testovacími videi (page.e2e.tsx) jen pro Playwright a jen v next dev, do buildu se nedostane.
+const isE2e = isDev && process.env.SITE_E2E === '1';
 
 // Stránky jsou statické, proto inline skripty Next.js povoluje 'unsafe-inline' a ne nonce.
 // Až přibude přihlášení a obsah od lidí (fáze 2), přejdi na nonce v middleware.
@@ -16,6 +19,8 @@ const csp = [
   "font-src 'self'",
   "media-src 'self'",
   `connect-src 'self'${isDev ? ' ws:' : ''}`,
+  // Jen přehrávače, které umí VideoEmbed. Vkládají se až po souhlasu.
+  `frame-src ${Object.values(PLAYER_ORIGINS).join(' ')}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -35,13 +40,14 @@ const securityHeaders = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  ...(isE2e && { devIndicators: false }),
   // Varianta se do kódu vloží při buildu, takže ji zná i prohlížeč a middleware.
   env: { SITE_VARIANT: isRiot ? 'riot' : 'public' },
   // page.public.tsx existuje jen ve veřejném webu, page.riot.tsx jen ve verzi pro Riot, page.tsx v obou.
-  pageExtensions: [isRiot ? 'riot.tsx' : 'public.tsx', 'tsx', 'ts'],
+  pageExtensions: [...(isE2e ? ['e2e.tsx'] : []), isRiot ? 'riot.tsx' : 'public.tsx', 'tsx', 'ts'],
   // Jen pro obraz kontejneru (Dockerfile): složka se serverem a jen s potřebnými závislostmi.
   output: process.env.BUILD_STANDALONE === '1' ? 'standalone' : undefined,
-  distDir: isRiot ? '.next-riot' : '.next',
+  distDir: isE2e ? '.next-e2e' : isRiot ? '.next-riot' : '.next',
   outputFileTracingRoot: import.meta.dirname,
   // Obrázky jsou připravené předem; tím se vypne i veřejný endpoint /_next/image.
   images: { unoptimized: true },

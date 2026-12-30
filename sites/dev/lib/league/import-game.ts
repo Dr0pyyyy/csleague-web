@@ -88,7 +88,7 @@ function apply(season: Season, rosters: Record<string, string[]>, data: unknown)
   };
   const bans = (letter: Side) => (letter === file.modra ? file.hra.modra : file.hra.cervena).bany.length;
   const [a, b]: Side[] = side('A') === 'a' ? ['A', 'B'] : ['B', 'A'];
-  const { events, adminNote } = games[index] ?? {};
+  const { events, adminNote, recording } = games[index] ?? {};
   const game: Game = {
     appId: file.id,
     durationSec: file.hra.delka,
@@ -97,6 +97,7 @@ function apply(season: Season, rosters: Record<string, string[]>, data: unknown)
     stats: { a: stats(a!), b: stats(b!) },
     ...(events && { events }),
     ...(adminNote && { adminNote }),
+    ...(recording && { recording }),
   };
   games[index] = game;
 

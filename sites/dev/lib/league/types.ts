@@ -1,3 +1,5 @@
+import type { Video } from '../video';
+
 /** Datové typy ligy podle kapitoly 6 zadání. Fáze 2 až 4 je naplní z databáze. */
 export type Role = 'top' | 'jungle' | 'mid' | 'bot' | 'support' | 'sub1' | 'sub2';
 export type Server = 'EUNE' | 'EUW';
@@ -36,6 +38,8 @@ export type Game = {
   stats: { a: PlayerStats[]; b: PlayerStats[] };
   /** Průběh a poznámku dopisuje admin, z aplikace nepřijdou. */
   events?: MatchEvent[];
+  /** Záznam na Twitchi nebo YouTube. Bez něj stránka zápasu ukazuje jen náhled místa pro přehrávač. */
+  recording?: Video;
   adminNote?: Localized;
 };
 

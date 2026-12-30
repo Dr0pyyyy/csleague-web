@@ -8,7 +8,7 @@ import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
 import cs from '../../messages/riot-preview/cs.json' with { type: 'json' };
 import en from '../../messages/riot-preview/en.json' with { type: 'json' };
 import { hasCzechSlug } from '../source';
-import { expectEnglishOnly, watch } from './helpers';
+import { decide, expectEnglishOnly, watch } from './helpers';
 
 const LOCALES = ['cs', 'en'] as const;
 const texts = { cs, en };
@@ -18,14 +18,18 @@ const url = (path: string, locale: 'cs' | 'en') => (path === '/' && locale === '
 const bar = (page: Page) => page.locator('.preview-bar');
 const phone = (name: string) => name.endsWith('-390');
 
+test.beforeEach(({ context }) => decide(context));
+
 for (const locale of LOCALES) {
   const t = texts[locale];
   for (const [path, preview] of [...[...PREVIEWS].map((p) => [p, true] as const), ...FINISHED_PATHS.map((p) => [p, false] as const)]) {
     test(`${url(path, locale)}`, async ({ page, context }) => {
+      await context.clearCookies();
       const { problems } = watch(page);
       const response = await page.goto(url(path, locale), { waitUntil: 'networkidle' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      await expect(page.locator('.consent-bar')).toBeVisible();
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
       const addresses = await page.locator('link[rel=canonical], link[rel=alternate][hreflang], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:image"]').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href') ?? n.getAttribute('content')));
