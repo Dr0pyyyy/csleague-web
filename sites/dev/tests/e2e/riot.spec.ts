@@ -374,11 +374,11 @@ for (const locale of LOCALES) {
     await account.getByLabel(t.yourRole).selectOption('support');
     await account.getByRole('button', { name: t.joinButton }).click();
     // Kód nestačí, účast hráč potvrdí sám.
-    await expect(account.getByLabel(t.fullName)).toBeFocused();
+    await expect(account.getByRole('textbox', { name: t.fullName })).toBeFocused();
     await expect(account).toContainText(t.participation.replace('#', 'Zkuška').replace('$', 'TEST2#TEST'));
     await account.getByRole('button', { name: t.joinConfirm }).click();
     await expect(account.getByRole('button', { name: t.joinConfirm })).toBeVisible();
-    await account.getByLabel(t.fullName).fill('Test Osoba');
+    await account.getByRole('textbox', { name: t.fullName }).fill('Test Osoba');
     await agree(account, locale, 'player', '15');
     await axe();
     await account.getByRole('button', { name: t.joinConfirm }).click();
@@ -520,6 +520,8 @@ for (const locale of LOCALES) {
     await expect(table).toBeHidden();
     await expect(page.locator('main li:visible')).toHaveCount(7);
     await expect(page.locator('[data-node]')).toHaveCount(7);
+    // Barvy přepínače přecházejí 150 ms, axe by změřil barvu uprostřed přechodu.
+    await page.waitForTimeout(300);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
