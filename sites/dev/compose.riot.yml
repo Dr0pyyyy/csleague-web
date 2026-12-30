@@ -1,0 +1,36 @@
+# Verze pro Riot na serveru za reverzní proxy. Hodnoty jsou v .env vedle tohoto souboru:
+#   IMAGE_TAG                značka obrazu
+#   PROXY_NETWORK            síť Dockeru, ve které je reverzní proxy
+#   RIOT_VERIFICATION_TXT    obsah /riot.txt; prázdné = 404
+name: csleague-riot
+
+services:
+  web:
+    image: csleague-riot:${IMAGE_TAG:?}
+    container_name: csleague-riot
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    environment:
+      RIOT_VERIFICATION_TXT: ${RIOT_VERIFICATION_TXT:-}
+      NODE_OPTIONS: --max-old-space-size=160
+    # Žádné ports: na web se dostane jen proxy přes vnitřní síť.
+    networks: [proxy]
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+      - /app/.next-riot/cache:size=32m,uid=1000,gid=1000,mode=0700
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 384m
+    memswap_limit: 384m
+    cpus: 0.75
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options: { max-size: 5m, max-file: '3' }
+
+networks:
+  proxy:
+    name: ${PROXY_NETWORK:?}
+    external: true

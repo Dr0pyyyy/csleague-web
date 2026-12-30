@@ -1,9 +1,87 @@
-# sites/dev = dev.csleague.cz
+# sites/dev = nový web CSL a riot.csleague.cz
 
-Vývojová verze, česky. Sem patří všechen nový vývoj a zkoušení.
+Nový plný web CSL, veřejná verze i verze pro Riot z jednoho kódu: Next.js 15 (App Router), TypeScript, Tailwind CSS 4, next-intl. Vzniká po fázích, hotová je fáze 1 (kostra, texty, právní stránky). Pravidlo „čisté HTML bez frameworku“ tady neplatí.
 
-- Nepatří sem změny csleague.cz (`sites/main`) ani obsah pro Riot (`sites/riot`). Něco odsud přesunout jinam smíš jen na pokyn Adama.
-- Na každé stránce musí zůstat pruh „Vývojová verze“ a `<meta name="robots" content="noindex">`. Nepřidávej `robots.txt`, který web zakáže: vyhledávač by pak noindex nepřečetl.
-- Web nesmí jít splést s veřejným csleague.cz.
+- Kde co běží: riot.csleague.cz je sestavený odsud s `SITE_VARIANT=riot`. Na dev.csleague.cz je zatím stará zástupná stránka, která už v téhle složce není. Push ani merge nic nepublikuje, nasazuje jen Adam, takže na webu může být starší verze než v repu.
+- Verze pro Riot patří sem, ne do `sites/riot`; to je jen starý placeholder. Změny csleague.cz (`sites/main`) sem nepatří. Něco odsud přesunout jinam smíš jen na pokyn Adama.
 - „Dev“ neznamená soukromé. Kód je veřejný na GitHubu, takže sem nepatří tajné údaje, osobní data ani neoznámené věci.
-- Tento soubor se na web nepublikuje.
+- Na nasazené vývojové verzi musí být pruh „Vývojová verze“ (`SITE_DEV_BAR=1`) a noindex. Noindex vypne jen `SITE_ENV=production`. V `robots.txt` web nezakazuj, vyhledávač by pak noindex nepřečetl.
+- Co chybí nebo si odporuje, nerozhoduj tiše: zvol nejopatrnější variantu a zeptej se Adama.
+- „Zadání“ v komentářích je Adamův interní dokument, v repu není. Když z něj něco potřebuješ, zeptej se.
+
+## Česky i anglicky
+
+- Všechno na webu existuje v obou jazycích. Každou novou stránku, text, chybu formuláře i e-mail udělej česky a anglicky v jedné změně, včetně titulku, popisu, `alt`, `aria-label` a dat.
+- Zdrojem je čeština, angličtina je věrný překlad bez přidávání. Anglické texty schvaluje Adam; nové a změněné mu pošli.
+- Nic nespadne na češtinu. Chybějící nebo zkopírovaný český text shodí testy. Novou stránku přidej do `ROUTES` v `i18n/routes.ts`, ať ji testy projdou.
+- Adresy a kotvy pod `/en` jsou anglicky (`/en/contact#where-to-write`), bez českých slov. Jediná tabulka je `i18n/routes.ts`, jsou v ní i adresy náhledů pro Riot. V kódu piš českou adresu přes `localePath()` a id přes `anchorId()`. Složky v `app/[locale]` mají české názvy. Číselné kotvy (`#3-2`) jsou stejné.
+- Beze změny zůstávají názvy (CSL, First Blood, Split 1, jména, kanály na Discordu) a obě upozornění Riotu, která jsou všude v obou jazycích.
+- Texty patří do `messages/`, `content/` nebo `content/timeline.ts`, ne přímo do komponent.
+
+## Dvě verze webu
+
+- Výchozí je veřejný web. `SITE_VARIANT=riot` při buildu sestaví verzi pro recenzenta z Riotu: vlastní menu a patička a náhledy obrazovek s testovacími daty. V kódu se ptej přes `isRiot` z `lib/variant.ts`.
+- `page.tsx` je v obou verzích, `page.public.tsx` jen ve veřejné, `page.riot.tsx` jen ve verzi pro Riot. Náhledy na veřejném webu vracejí 404 a jejich data ani texty se nesmí dostat do jeho buildu, hlídá to test.
+- Každý náhled obal do `PreviewScreen`: přidá lištu, že jde o náhled s testovacími daty, a odkazy Předchozí a Další. Hotové stránky lištu nemají. Pořadí a menu jsou v `lib/riot-preview/screens.ts`.
+- Testovací data jsou jen v `lib/riot-preview/sample.ts`: Riot ID vždy s `#TEST`, kód vždy s `TEST`, žádné hodnocení, komentátoři ani účty na Discordu, žádné tvrzení, že máme produkční klíč.
+- Tlačítko bez funkce je `PreviewButton` a řekne, že jde o náhled. Nikdy nepředstírej úspěch. Formuláře nic neodesílají a políčka nemají `name`.
+- Komponenty v `components/league` a `components/form` a typy v `lib/league` jsou připravené pro fáze 2 až 4. Až bude stránka hotová, vznikne z ní `page.tsx` se skutečnými daty.
+- Jméno hráče skládej jen přes `publicName()` z `lib/league/view.ts`, den v týdnu vždy počítej z data přes `lib/league/format.ts`.
+
+## Spuštění a testy
+
+Ve složce `sites/dev`: `npm ci`, pak `npm run dev` (veřejná verze, http://localhost:4330) nebo `npm run dev:riot` (verze pro Riot, http://localhost:4331). Změnu zkontroluj v obou. Před pushem aspoň `npm run lint`, `npm run typecheck`, `npm test` a build verze, které se změna týká (`npm run build` nebo `npm run build:riot`, u společného kódu obě). U větší změny celé `npm run check`, to přidá i Playwright. Podrobnosti jsou v `README.md`. Vzhled zkontroluj na 1440, 1024 a 390 px.
+
+## Struktura
+
+| Kde | Co |
+|---|---|
+| `app/[locale]/` | stránky; čeština bez prefixu, angličtina na `/en` |
+| `components/` | hlavička, patička, vlajka, layout dokumentů |
+| `content/*.md` | schválené české texty, zdroj pravdy; `content/en/` jsou překlady |
+| `content/timeline.ts` | časová osa „Kde jsme“ |
+| `messages/*.json` | texty rozhraní; `messages/riot-preview/` texty náhledů |
+| `lib/site.ts` | odkazy v menu a patičce, upozornění Riotu |
+| `i18n/routes.ts` | české a anglické adresy a kotvy, seznam všech stránek |
+| `lib/markdown.ts` | parser textů, neznámý zápis odmítne |
+| `app/globals.css` | barvy, fonty, hero |
+| `public/assets/` | fonty, obrázky, vlajka; prohlížeče si je pamatují rok, změněný soubor musí mít nový název |
+
+Pro další fáze: přihlášení a role do `lib/auth/`, klient Riot API do `lib/riot/` (jen server), administrace do `app/[locale]/admin/`. Závislosti přidávej až s fází, která je potřebuje, v přesné verzi a po `npm audit`.
+
+## Tvrdá pravidla: Riot a osobní údaje
+
+- Nikde nezobrazuj ani neukládej rank, tier, LP, MMR, winrate mimo ligu ani historii herních jmen. Jediná výjimka je boolean `rankedGamesOk`.
+- Hráč bez souhlasu se zveřejněním je všude „Hráč 1–5“, anglicky „Player 1–5“ (stálé pořadí v týmu), i v odpovědích API a v OG obrázcích.
+- Jedna aplikace = jeden klíč k Riot API. Jen v proměnné prostředí, nikdy v logu ani v prohlížeči.
+- Žádné sázky, kryptoměny, reklama ani analytika třetích stran.
+- Minimální věk je 16 let. Souhlas zákonného zástupce u 16–17 let vidí jen admin.
+- Obě upozornění Riotu (`RIOT_NOTICE_*`) jsou v patičce každé stránky v obou jazycích, doslova.
+- `/riot.txt` se servíruje z kořene jako `text/plain`.
+- Loga týmů: kontroluj typ a rozměr, z SVG odstraň `script`, `foreignObject` a `on*`.
+- Každou změnu dat zapisuj do `AuditLog`.
+- Z Riot Games nic nekopíruj (loga, ikony šampionů, obrázky).
+
+## Co nedělat
+
+- Nepřidávej sekce, karty ani texty, které Adam neschválil.
+- Nevymýšlej ceny VIP, odměny ani názvy partnerů.
+- Nezobrazuj jiné organizace a nesrovnávej se s nimi.
+- Liga se jmenuje jen CSL. Slovo „Czechoslovak“ nepoužívej nikde.
+- Žádné slogany. Kde chybí text, stačí jedna konkrétní věta: věcně, přímo, bez vykřičníků.
+- Žádné popisky verzálkami nad nadpisy, ozdobné číslování, tři stejné karty v řadě ani zástupné texty. Bez dat ukaž jednu konkrétní větu.
+- Právní texty a pravidla neměň. Test hlídá jejich otisk; nový otisk patří jen k textu, který schválil Adam.
+
+## Hlavička
+
+- Nahoře na stránce je bez linky. Po posunu o 32 px se zmenší do plovoucí lišty (`components/header-frame.tsx`, `.site-header` v `globals.css`).
+- Mění se jen `transform` a `opacity` a posun hlídá `IntersectionObserver`. Nepřidávej posluchač na scroll ani přechod výšky a šířky, stránka by poskakovala.
+- Lišta končí 74 px od horního okraje. S tím počítá `scroll-padding-top` a přilepený obsah kapitol; při změně výšky uprav obojí.
+- Nová položka v menu se musí vejít na jeden řádek i v liště na 1024 px, česky i anglicky. Hlídá to `tests/e2e/header.spec.ts`.
+
+## Vlajka
+
+- `<video>` nikdy nevkládej do stránky, Opera a Firefox přes něj kreslí vlastní tlačítka. Video hraje v paměti a kreslí se do `<canvas>`.
+- Safari dostává `flag.webp`: VP9 hlásí, ale průhlednost nevykreslí.
+- Telefon, reduced motion a šetření dat mají jen statický obrázek a animaci nestahují.
+- Mimo obrazovku a ve skryté kartě se animace zastaví.

@@ -1,12 +1,12 @@
-<!-- Název začni webem: [main], [riot], [dev], nebo [repo] pro společné soubory. -->
+<!-- Pull request je dobrovolný a schválení není potřeba. Název začni webem: [main], [riot], [dev], nebo [repo] pro společné soubory. -->
 
 ## Který web
 
 Vyber jeden:
 
 - [ ] `sites/main`: csleague.cz (jen na výslovné přání Adama)
-- [ ] `sites/riot`: riot.csleague.cz
-- [ ] `sites/dev`: dev.csleague.cz
+- [ ] `sites/dev`: nový web, veřejná verze i verze pro Riot (riot.csleague.cz)
+- [ ] `sites/riot`: starý statický placeholder (jen na výslovné přání Adama)
 - [ ] `[repo]`: jen společné soubory mimo `sites/`
 
 ## Co a proč
@@ -28,3 +28,4 @@ Vyber jeden:
 - [ ] Žádné tajné ani osobní údaje, cizí požadavky nebo nové závislosti bez souhlasu (`docs/BEZPECNOST.md`).
 - [ ] Vzhled a texty odpovídají `docs/BRAND.md`.
 - [ ] Změněné soubory v `assets/` mají nový název nebo `?v=`.
+- [ ] U `sites/dev` prošel lint, typecheck, testy a build verze, které se změna týká, a všechno je česky i anglicky.

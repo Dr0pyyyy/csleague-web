@@ -1,0 +1,300 @@
+@import 'tailwindcss';
+
+/* Fonty. Latin a latin-ext jsou zvlášť, čeština potřebuje oba soubory. */
+@font-face{font-family:'CSL Display';font-weight:900;src:url(/assets/fonts/CSLDisplay-Black.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Barlow';font-weight:400;src:url(/assets/fonts/Barlow-Regular-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;font-display:swap}
+@font-face{font-family:'Barlow';font-weight:400;src:url(/assets/fonts/Barlow-Regular-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:'Barlow';font-weight:500;src:url(/assets/fonts/Barlow-Medium-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;font-display:swap}
+@font-face{font-family:'Barlow';font-weight:500;src:url(/assets/fonts/Barlow-Medium-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:'Barlow';font-weight:600;src:url(/assets/fonts/Barlow-SemiBold-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;font-display:swap}
+@font-face{font-family:'Barlow';font-weight:600;src:url(/assets/fonts/Barlow-SemiBold-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(/assets/fonts/BarlowCondensed-SemiBold-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(/assets/fonts/BarlowCondensed-SemiBold-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:'Barlow Condensed';font-weight:700;src:url(/assets/fonts/BarlowCondensed-Bold-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:'Barlow Condensed';font-weight:700;src:url(/assets/fonts/BarlowCondensed-Bold-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+
+/* Náhradní písma se stejnou šířkou a výškou řádku, aby načtení fontů nic neposunulo (CLS 0). */
+@font-face{font-family:'Fallback Display';font-weight:900;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:69.97%;ascent-override:141.5%;descent-override:30%;line-gap-override:0%}
+@font-face{font-family:'Fallback Barlow';font-weight:400;src:local('Arial'),local('ArialMT');size-adjust:94.59%;ascent-override:105.7%;descent-override:21.1%;line-gap-override:0%}
+@font-face{font-family:'Fallback Barlow';font-weight:500 600;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:89.9%;ascent-override:111.2%;descent-override:22.2%;line-gap-override:0%}
+@font-face{font-family:'Fallback Condensed';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:68.49%;ascent-override:146%;descent-override:29.2%;line-gap-override:0%}
+
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+  --breakpoint-*: initial;
+
+  --color-bk: #0a0504;
+  --color-bk2: #110a08;
+  --color-field: #140c09;
+  --color-iv: #fff4ea;
+  --color-cr: #f3e6d8;
+  --color-mu: #c2a898;
+  /* Zadání má #7A675C, ten má na --bk jen 3,78 : 1. Náhrada ze zadání má 4,54 : 1 a víc. */
+  --color-dm: #8a776c;
+  --color-or: #ff7a2f;
+  --color-or-hover: #ff8f4f;
+  --color-red: #e0301e;
+  --color-ok: #4fbf6a;
+  /* --red pro malý text: původní má na --bk 4,45 : 1, tenhle 4,82 : 1. */
+  --color-red-text: #e63a25;
+  --color-line: rgba(255, 244, 234, 0.12);
+  --color-line2: rgba(255, 244, 234, 0.22);
+
+  --font-display: 'CSL Display', 'Fallback Display', sans-serif;
+  --font-sans: 'Barlow', 'Fallback Barlow', sans-serif;
+  --font-cond: 'Barlow Condensed', 'Fallback Condensed', sans-serif;
+
+  --breakpoint-md: 48rem; /* 768 px */
+  --breakpoint-nav: 64rem; /* 1024 px: celá navigace v hlavičce */
+  --breakpoint-wide: 70rem; /* 1120 px: dvousloupcový layout */
+  --breakpoint-xl: 80rem; /* 1280 px: širší mezery v menu verze pro Riot */
+}
+
+@layer base {
+  html {
+    background: var(--color-bk);
+    color: var(--color-cr);
+    color-scheme: dark;
+    /* Plovoucí hlavička končí 74 px od horního okraje. Platí pro kotvy i pro fokus z klávesnice. */
+    scroll-padding-top: 98px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font: 400 17px/1.6 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-iv);
+    outline-offset: 3px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 20px;
+    @variant md { padding-inline: 32px; }
+    @variant wide { padding-inline: 64px; }
+  }
+  .h1 {
+    font-size: 40px;
+    line-height: 1;
+    color: var(--color-cr);
+    @variant md { font-size: 72px; }
+  }
+  .link { transition: color 0.15s; }
+  .link:hover { color: var(--color-iv); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding-inline: 25px;
+    font: 700 15px/1 var(--font-cond);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn-primary {
+    position: relative;
+    color: var(--color-bk);
+  }
+  /* Zkosení je na pozadí, aby neořízlo rámeček při fokusu. */
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-or);
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    transition: background-color 0.15s;
+  }
+  .btn-primary { isolation: isolate; }
+  .btn-primary:hover::before { background: var(--color-or-hover); }
+  .btn-ghost {
+    height: 46px;
+    padding-inline: 22px;
+    border: 1px solid var(--color-line2);
+    color: var(--color-iv);
+  }
+  .btn-ghost:hover { border-color: var(--color-iv); }
+  .btn-danger {
+    border: 1px solid var(--color-red);
+    color: var(--color-red-text);
+  }
+  .btn-danger:hover { color: var(--color-iv); }
+  .btn-small { height: 34px; font-size: 13px; }
+  .field {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding-inline: 14px;
+    border: 1px solid var(--color-line2);
+    border-radius: 0;
+    background: var(--color-field);
+    color: var(--color-iv);
+    font-size: 16px;
+  }
+  .field::placeholder { color: var(--color-dm); opacity: 1; }
+  .field[readonly] { color: var(--color-mu); }
+  .hint { font-size: 13px; line-height: 17px; color: var(--color-dm); }
+  .h2 { font-size: 28px; line-height: 1.05; color: var(--color-iv); @variant md { font-size: 34px; } }
+  .h3 { font-size: 24px; line-height: 1.1; color: var(--color-iv); }
+}
+
+/*
+ * Hlavička. Nahoře na stránce vypadá jako obyčejný řádek, po posunu (data-state=floating) se
+ * zmenší do lišty 62 px vysoké a 12 px od okraje. Lišta je samostatná vrstva, obsah řádku se
+ * jen zmenší a logo s tlačítkem se přisunou ke středu.
+ */
+.site-header {
+  --scale: 0.9;
+  --from: 1; /* velikost lišty, než se objeví; na telefonu by větší přečnívala */
+  --row: calc(min(100vw, 1440px) - 40px);
+  --content: calc(100vw - 64px);
+  --shift: calc((var(--row) * var(--scale) - var(--content)) / 2 / var(--scale));
+  position: relative;
+  z-index: 10;
+  height: 96px;
+  pointer-events: none;
+}
+@media (min-width: 48rem) {
+  .site-header { --row: calc(min(100vw, 1440px) - 64px); --content: 560px; --from: 1.06; }
+}
+@media (min-width: 64rem) {
+  .site-header { --content: min(820px, var(--row) * var(--scale)); }
+}
+@media (min-width: 70rem) {
+  .site-header { --row: calc(min(100vw, 1440px) - 128px); --content: min(960px, var(--row) * var(--scale)); }
+}
+.site-header:not([data-state='static']) { position: sticky; top: 0; }
+.site-header-row > * { pointer-events: auto; }
+.site-header-row, .site-header-start, .site-header-end { transition: transform 0.18s ease-out; }
+.site-header-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: calc(var(--content) + 48px);
+  height: 62px;
+  border: 1px solid var(--color-line2);
+  background: var(--color-bk2);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-50%) scale(var(--from)) skewX(-11.8deg);
+  transition: transform 0.18s ease-out, opacity 0.18s ease-out, visibility 0.18s;
+}
+[data-state='floating'] .site-header-bar {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) skewX(-11.8deg);
+}
+[data-state='floating'] .site-header-row { transform: translateY(-5px) scale(var(--scale)); }
+[data-state='floating'] .site-header-start { transform: translateX(var(--shift)); }
+[data-state='floating'] .site-header-end { transform: translateX(calc(-1 * var(--shift))); }
+@media (max-width: 47.99rem) {
+  .site-header-bar { width: calc(100vw - 32px); }
+}
+
+/*
+ * Lišta náhledu (jen verze pro Riot) je pevně dole, aby bylo na každém místě stránky vidět, že jde
+ * o náhled. Stránka si pro ni nechává místo, takže nic nezakryje, ani prvek s fokusem.
+ */
+.preview-bar { height: 96px; }
+html:has(.preview-bar) { scroll-padding-bottom: 108px; }
+body:has(.preview-bar) { padding-bottom: 96px; }
+@media (min-width: 64rem) {
+  .preview-bar { height: 48px; }
+  html:has(.preview-bar) { scroll-padding-bottom: 60px; }
+  body:has(.preview-bar) { padding-bottom: 48px; }
+}
+
+/* Hero: rozměry platí pro šířku 1440 px, --u je jeden pixel návrhu. */
+.hero {
+  --u: min(1px, 100vw / 1200);
+  position: relative;
+  height: calc(900 * var(--u));
+  margin-top: -96px;
+  overflow: hidden;
+}
+.hero > * { position: absolute; }
+.hero-glow {
+  top: calc(250 * var(--u));
+  left: 50%;
+  width: calc(900 * var(--u));
+  height: calc(460 * var(--u));
+  margin-left: calc(-450 * var(--u));
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 110, 40, 0.24), rgba(10, 5, 4, 0));
+}
+.hero-title {
+  top: calc(158 * var(--u));
+  right: 0;
+  left: 0;
+  font-size: calc(300 * var(--u));
+  line-height: 0.8;
+  text-align: center;
+  color: var(--color-cr);
+}
+.hero-flag {
+  top: calc(88 * var(--u));
+  left: calc(50% - 560 * var(--u));
+  width: calc(1143 * var(--u));
+  height: calc(816 * var(--u));
+  max-width: none;
+}
+.hero-fade {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(220 * var(--u));
+  background: linear-gradient(0deg, var(--color-bk), rgba(10, 5, 4, 0));
+}
+/* Telefon: celá výška displeje, vlajka vede přes levý okraj a žerď zůstává vidět. */
+@media (max-width: 767px) {
+  .hero {
+    --flag: min(185vw, 125svh);
+    --title: min(58vw, 38svh);
+    --top: calc(96px + max(8px, (100svh - 96px - 100vw) * 0.4));
+    height: 100svh;
+    min-height: 420px;
+  }
+  .hero-title { top: var(--top); font-size: var(--title); }
+  .hero-flag {
+    top: calc(var(--top) + 0.8 * var(--title) - 0.27 * var(--flag));
+    left: calc(97vw - 0.93 * var(--flag));
+    width: var(--flag);
+    height: calc(var(--flag) * 816 / 1143);
+  }
+  .hero-glow {
+    top: calc(var(--top) + 0.5 * var(--title));
+    width: 150vw;
+    height: 90vw;
+    margin-left: -75vw;
+  }
+  .hero-fade { height: 160px; }
+}
+
+/* Obsah kapitol: na šířku sloupec vlevo, jinak vodorovný seznam přilepený nahoře. */
+@media (max-width: 1119px) {
+  html:has(.has-toc) { scroll-padding-top: 142px; }
+}
+/* Fokus v hlavičce nesmí posunout stránku: lišta je vidět vždy, odsazení pro kotvy tu neplatí. */
+html:has(.site-header :focus) { scroll-padding-top: 0; }
+.toc-scroll { scrollbar-width: none; }
+
+.menu::backdrop { background: var(--color-bk); }
+html:has(.menu[open]) { overflow: hidden; }

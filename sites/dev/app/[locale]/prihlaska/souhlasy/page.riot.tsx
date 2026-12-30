@@ -1,0 +1,48 @@
+import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
+import { CheckField } from '@/components/form/field';
+import { FlowForm } from '@/components/form/flow-form';
+import { RegistrationShell } from '@/components/form/registration-shell';
+import { previewMetadata } from '@/components/riot-preview/preview-screen';
+import { localePath } from '@/i18n/paths';
+import { SCREENS } from '@/lib/riot-preview/screens';
+import { pageLocale, type PageProps } from '@/lib/page-props';
+
+export async function generateMetadata(props: PageProps) {
+  const locale = await pageLocale(props);
+  const t = await getTranslations('registrationPage');
+  return previewMetadata('/prihlaska/souhlasy', locale, `${t('title')} 3`, t('lead3'));
+}
+
+/** Znění a pořadí souhlasů je doslova z kapitoly 4.6 zadání, neměnit. */
+export default async function RegistrationConsentsPage(props: PageProps) {
+  const locale = await pageLocale(props);
+  const t = await getTranslations('registrationPage');
+  const player = localePath(SCREENS.confirm, locale);
+  return (
+    <RegistrationShell step={3}>
+      <FlowForm
+        next={player}
+        done={
+          <div data-submitted className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
+            <p className="leading-[26px] text-iv">{t('submitted')}</p>
+            <Link href={player} className="btn btn-ghost mt-4">{t('toPlayer')}</Link>
+          </div>
+        }
+      >
+        <h2 className="h2">{t('consents')}</h2>
+        <div className="mt-5 space-y-4">
+          <CheckField id="consent-rules" label={t('consentRules')} required defaultChecked />
+          <CheckField id="consent-data" label={t('consentData')} required defaultChecked />
+          <CheckField id="consent-publish" label={t('consentPublish')} hint={t('consentPublishHint')} />
+          <CheckField id="consent-age" label={t('consentAge')} required defaultChecked />
+        </div>
+        <div className="mt-12 flex flex-wrap items-center gap-5">
+          <Link href={localePath('/prihlaska/soupiska', locale)} className="btn btn-ghost h-[52px] text-[17px]">{t('back')}</Link>
+          <button type="submit" className="btn btn-primary h-[52px] cursor-pointer text-[17px]">{t('submit')}</button>
+          <p className="text-[14px] text-dm">{t('submitHint')}</p>
+        </div>
+      </FlowForm>
+    </RegistrationShell>
+  );
+}
