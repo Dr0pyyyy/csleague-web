@@ -16,6 +16,7 @@ Nový plný web CSL, veřejná verze i verze pro Riot z jednoho kódu: Next.js 1
 - Nic nespadne na češtinu. Chybějící nebo zkopírovaný český text shodí testy. Novou stránku přidej do `ROUTES` v `i18n/routes.ts`, ať ji testy projdou.
 - Adresy a kotvy pod `/en` jsou anglicky (`/en/contact#where-to-write`), bez českých slov. Jediná tabulka je `i18n/routes.ts`, jsou v ní i adresy náhledů pro Riot. V kódu piš českou adresu přes `localePath()` a id přes `anchorId()`. Složky v `app/[locale]` mají české názvy. Číselné kotvy (`#3-2`) jsou stejné.
 - Beze změny zůstávají názvy (CSL, First Blood, Split 1, jména, kanály na Discordu) a obě upozornění Riotu, která jsou všude v obou jazycích.
+- **Česky web čtenářům i hráčům vyká** (rozhodl Adam 30. 12. 2026), i v chybách, popiscích pro čtečky a administraci. „Vy, vás, vaše“ piš s malým písmenem. Kde to jde kratší a neosobně, napiš to tak („heslo není potřeba“). Vyhni se tvarům podle rodu: ne „jste připravený“, ale „potvrďte připravenost“. Tlačítka jsou v infinitivu nebo v první osobě. Časté tvary tykání hlídá test, právní texty se jím neřídí.
 - Texty patří do `messages/`, `content/` nebo `content/timeline.ts`, ne přímo do komponent.
 
 ## Dvě verze webu

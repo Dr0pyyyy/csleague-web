@@ -30,6 +30,15 @@ export function findCzech(text: string): string | null {
   return word.exec(rest)?.[0] ?? null;
 }
 
+/**
+ * Najde v českém textu častý tvar tykání: zájmeno, „jsi“, sloveso na -eš, -íš, -áš nebo rozkaz v jednotném čísle.
+ * Seznam rozkazů není úplný. „Ty“ chytí jen samostatně, jinak bývá ukazovací („ty zápasy“).
+ */
+export function findInformal(text: string): string | null {
+  const word = /^ty$|(?<!\p{L})(?:jsi|nejsi|ses|sis|bys|abys|kdybys|tě|ti|tebe|tobě|tebou|tvůj|tvoj\p{L}+|tvá|tvé|tvou|tvého|tvému|tvém|tvým|tvých|tvými|(?!(?:náš|váš|spíš|blíš)(?!\p{L}))\p{L}+[eíá]š|(?:na|ne|o|vy|za|pod)?piš|vyber|zadej|pošli|připoj|potvrď|otevři|vlož|zkopíruj|zkontroluj|doplň|vyplň|klikni|použij|nahraj|počkej|zůstaň|vrať|dej|zkus|pozvi|ohlas|označ|opusť|přihlas|odhlas|podívej|přečti|stáhni|nastav|uprav|ulož|smaž|změň|najdi|pokračuj|sleduj|povol)(?!\p{L})/iu;
+  return word.exec(text.trim())?.[0] ?? null;
+}
+
 const parts = (value: string) => value.split(/[/#]/).filter((part) => part && !part.startsWith('['));
 const TABLE = [...Object.entries({ ...ROUTES, ...PREVIEW_ROUTES, ...SHORTCUTS }), ...Object.entries(ANCHORS)];
 const englishSlugs = new Set(TABLE.flatMap(([, en]) => parts(en)));
