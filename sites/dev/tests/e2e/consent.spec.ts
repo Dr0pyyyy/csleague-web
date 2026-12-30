@@ -110,10 +110,10 @@ for (const locale of ['cs', 'en'] as const) {
     await page.goto(home(locale), { waitUntil: 'networkidle' });
     await bar(page).getByRole('link', { name: t.privacy }).click();
     await expect(page).toHaveURL(localePath('/ochrana-udaju#cookies', locale));
-    await expect(page.locator('[id="cookies"]')).toHaveText('Cookies');
+    await expect(page.locator('[id="cookies"]')).toHaveText(locale === 'cs' ? 'Soubory cookies' : 'Cookies');
     await expect(page.locator('[id="cookies"]')).toBeInViewport();
-    await expect(page.locator('[id="6"]')).toContainText('csl_consent');
-    await expect(page.locator('.toc-scroll [aria-current]')).toHaveText(/^6/);
+    await expect(page.locator('[id="12"]')).toContainText('csl_consent');
+    await expect(page.locator('.toc-scroll [aria-current]')).toHaveText(/^12/);
   });
 }
 

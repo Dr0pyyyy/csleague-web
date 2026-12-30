@@ -21,14 +21,17 @@
     "vip": "VIP",
     "discord": "Discord",
     "register": "Register team",
-    "playIns": "Play-ins",
     "contact": "Organiser and contact",
     "terms": "Terms of use",
     "privacy": "Privacy policy",
     "cookies": "Cookies",
     "deletion": "Account and data deletion"
   },
-  "footer": { "league": "League", "tournament": "Tournament", "legal": "Legal" },
+  "footer": {
+    "league": "League",
+    "tournament": "Tournament",
+    "legal": "Legal"
+  },
   "timeline": {
     "title": "Where we are",
     "lead": "What is behind us and what lies ahead. We update this as things happen.",
@@ -47,12 +50,18 @@
     "adminsContact": "Discord #podpora, info@csleague.cz",
     "operator": "Operator",
     "controller": "Data controller",
-    "controllerContact": "info@csleague.cz · reply within 30 days",
+    "controllerContact": "info@csleague.cz · reply within one month",
     "writeTo": "Write to info@csleague.cz"
   },
-  "rules": { "lead": "The complete rules on one page. Every point has a number that can be cited in a dispute. We announce changes on Discord." },
-  "terms": { "lead": "What applies to using the website, registering a team and taking part in CSL competitions. Written in plain language; the binding wording is the same." },
-  "privacy": { "lead": "What we store about you, why, for how long and how to delete it. Written so that you can read it without a lawyer; the binding wording is the same." },
+  "rules": {
+    "lead": "They apply to all CSL tournaments. Every point has a number that can be cited in a dispute. The Organiser will publish the First Blood tournament sheet before registration opens."
+  },
+  "terms": {
+    "lead": "What applies to using the website, user accounts and taking part in CSL tournaments."
+  },
+  "privacy": {
+    "lead": "Which personal data we process and publish, why, for how long and what rights you have."
+  },
   "contact": {
     "title": "Organiser and contact",
     "lead": "Who runs the league, who is responsible for data and where to write.",
@@ -60,12 +69,16 @@
     "organiserLead": "The legal identity of the league and who is responsible for personal data.",
     "name": "Name",
     "nameValue": "CSL – a League of Legends league for Czechia and Slovakia (registered association in preparation; until it is registered, the organiser is Adam Koutný as a self-employed person)",
+    "companyId": "Company ID (IČO)",
+    "companyIdValue": "24416371",
     "seat": "Registered office",
-    "seatValue": "Brno",
+    "seatValue": "Polní 341/27, Štýřice, 639 00 Brno, Czech Republic",
     "founders": "Founders",
     "foundersValue": "Adam Koutný, Ondřej Martinek",
     "controller": "Personal data controller",
     "controllerValue": "Adam Koutný, <email></email>",
+    "disputes": "Dispute resolution",
+    "disputesValue": "Out-of-court resolution of consumer disputes: Czech Trade Inspection Authority, coi.gov.cz",
     "write": "Where to write",
     "writeLead": "Ask about matches on Discord, about everything else by e-mail.",
     "email": "E-mail",
@@ -78,20 +91,39 @@
     "partnersValue": "<email></email> with the subject “Partnership” or “Media”",
     "riot": "Relationship to Riot Games",
     "riotLead": "What we are and what we are not.",
-    "riotApi": "We use the official Riot Games API to manage matches, in accordance with its terms. From the API we take only data about matches played within the league. We do not display MMR, hidden ratings or the history of players' in-game names."
+    "riotApi": "We set up matches through the Challengermode platform and record the results ourselves. We do not use the Riot Games API. Of the ratings of players, we publish only the current official rank, not our own ratings such as MMR or previous in-game names."
   },
-  "testMatch": { "label": "Test match", "teamA": "Team A", "teamB": "Team B" },
+  "testMatch": {
+    "label": "Test match",
+    "teamA": "Team A",
+    "teamB": "Team B"
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page does not exist.",
     "back": "Back to the home page"
   },
   "simplePages": {
-    "zapasy": { "title": "Matches", "text": "We will publish the schedule with the draw after the registration deadline on 8 February 2027." },
-    "tymy": { "title": "Teams", "text": "Team registration for First Blood opens on 15 January 2027." },
-    "first-blood": { "title": "First Blood", "text": "The first CSL tournament; the play-offs and final are played from 28 February to 1 March 2027." },
-    "prihlaska": { "title": "Register team", "text": "Registration for First Blood opens on 15 January 2027; participation is free of charge." },
-    "vip": { "title": "Premium experience", "text": "Team photo shoot, premium profile and priority when arranging scrims; no direct spot, no influence on the rules or on the admins' decisions." }
+    "zapasy": {
+      "title": "Matches",
+      "text": "We will publish the schedule with the draw after the registration deadline on 8 February 2027."
+    },
+    "tymy": {
+      "title": "Teams",
+      "text": "Team registration for First Blood opens on 15 January 2027."
+    },
+    "first-blood": {
+      "title": "First Blood",
+      "text": "The first CSL tournament; the play-offs and final are played from 28 February to 1 March 2027. The Organiser will publish the tournament sheet before registration opens."
+    },
+    "prihlaska": {
+      "title": "Register team",
+      "text": "Registration for First Blood opens on 15 January 2027."
+    },
+    "vip": {
+      "title": "Premium experience",
+      "text": "Team photo shoot, premium profile and priority when arranging scrims; no direct spot, no influence on the rules or on the admins' decisions."
+    }
   },
   "cookies": {
     "title": "Cookies",

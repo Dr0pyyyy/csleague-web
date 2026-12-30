@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { PlayerName } from '@/components/league/player-name';
 import { Tag } from '@/components/league/tag';
 import { PageTitle } from '@/components/page';
 import { CopyButton, PreviewButton } from '@/components/riot-preview/actions';
@@ -29,10 +31,7 @@ export default async function CodePage(props: Props) {
   const t = await getTranslations('codePage');
   const preview = await getTranslations('preview');
   const [a, b] = [findTeam(match.teamA), findTeam(match.teamB)];
-  const names = (team: Team) =>
-    team.players.some((player) => player.gameName)
-      ? team.players.flatMap((player) => player.gameName ?? []).join(', ')
-      : t('noConsent');
+  const names = (team: Team) => <ul className="space-y-2.5">{team.players.map((player) => <li key={player.role}><PlayerName player={player} /></li>)}</ul>;
   const button = 'btn btn-ghost w-full justify-start';
 
   return (
@@ -84,12 +83,12 @@ export default async function CodePage(props: Props) {
           <div>
             <h2 className="h3">{t('rosters')}</h2>
             <dl className="mt-2.5 border-t border-line text-[16px] leading-6">
-              {[
+              {([
                 [a.name, names(a)],
                 [b.name, names(b)],
                 [t('admin'), match.admin],
-              ].map(([label, value]) => (
-                <div key={label} className="grid grid-cols-[1fr_156px] gap-4 border-b border-line pt-3.5 pb-5">
+              ] as [string, ReactNode][]).map(([label, value]) => (
+                <div key={label} className="grid grid-cols-[1fr_200px] gap-4 border-b border-line pt-3.5 pb-5">
                   <dt className="text-[15px] text-dm">{label}</dt>
                   <dd className="text-iv">{value}</dd>
                 </div>

@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { RiotNote } from '@/components/doc-page';
 import { Main, PageTitle } from '@/components/page';
 import { anchorId } from '@/i18n/paths';
 import { pageMetadata } from '@/lib/metadata';
@@ -29,9 +30,11 @@ export default async function ContactPage(props: PageProps) {
           <Rows
             rows={[
               [t('name'), t('nameValue')],
+              [t('companyId'), t('companyIdValue')],
               [t('seat'), t('seatValue')],
               [t('founders'), t('foundersValue')],
               [t('controller'), t.rich('controllerValue', { email })],
+              [t('disputes'), t('disputesValue')],
             ]}
           />
         </Section>
@@ -50,6 +53,7 @@ export default async function ContactPage(props: PageProps) {
             <p lang="cs">{RIOT_NOTICE_CS}</p>
             <p lang="en">{RIOT_NOTICE_EN}</p>
             <p className="text-[16px] leading-[25px] text-mu">{t('riotApi')}</p>
+            <RiotNote />
           </div>
         </Section>
       </div>

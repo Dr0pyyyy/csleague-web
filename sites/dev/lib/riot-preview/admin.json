@@ -95,12 +95,19 @@
       "ZZ Test 5#TEST"
     ]
   },
-  "guardianConsents": {
+  "minors": {
     "tatra-titans": [
-      1
+      {
+        "player": 1,
+        "declaredAt": "2027-02-02T12:00:00+01:00",
+        "proofAt": "2027-02-10T12:00:00+01:00"
+      }
     ],
     "dunaj-drakes": [
-      3
+      {
+        "player": 3,
+        "declaredAt": "2027-02-05T12:00:00+01:00"
+      }
     ]
   },
   "log": [

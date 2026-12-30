@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { SelectField, TextField } from '@/components/form/field';
+import { TextField } from '@/components/form/field';
 import { FlowForm } from '@/components/form/flow-form';
 import { RegistrationShell } from '@/components/form/registration-shell';
 import { PreviewButton } from '@/components/riot-preview/actions';
@@ -27,14 +27,7 @@ export default async function RegistrationTeamPage(props: PageProps) {
         <div className="mt-4 grid gap-5 md:grid-cols-[1fr_140px_180px]">
           <TextField id="team-name" label={t('name')} requiredLabel={t('required')} required minLength={3} maxLength={32} defaultValue={team.name} />
           <TextField id="team-tag" label={t('tag')} requiredLabel={t('required')} required minLength={2} maxLength={4} hint={t('tagHint')} defaultValue={team.tag} />
-          <SelectField
-            id="team-server"
-            label={t('server')}
-            requiredLabel={t('required')}
-            required
-            defaultValue={team.server}
-            options={['EUNE', 'EUW'].map((value) => ({ value, label: value }))}
-          />
+          <TextField id="team-server" label={t('server')} hint={t('serverHint')} readOnly defaultValue={team.server} />
         </div>
         <p id="team-logo" className="mt-5 text-[14px] leading-6 font-medium text-iv">{t('logo')}</p>
         <div className="mt-1 flex flex-wrap items-end gap-x-5 gap-y-3">

@@ -6,14 +6,15 @@ import season from './season.json';
 
 /**
  * TESTOVACÍ DATA pro náhledy obrazovek ve verzi pro Riot. Nic z toho není skutečné a nic nepochází
- * z Riot API. Riot ID mají vždy #TEST, žádné hodnocení, žádní komentátoři ani účty na Discordu.
+ * z Riot API. Jména i ranky jsou vymyšlené, Riot ID mají vždy #TEST, žádní komentátoři ani účty na Discordu.
  * „Teď“ je v náhledu sobota 27. 2. 2027 večer, hraje se čtvrtfinále.
  *
  * season.json: týmy, zápasy a výsledky, tedy to, co smí vidět každý. Mění se po každém zápase.
- * admin.json: Riot ID celých soupisek, kódy, souhlasy zástupců a log. Se skutečnými daty nesmí do repa ani na web.
+ * admin.json: Riot ID celých soupisek, kódy, věk hráčů do 18 let a log. Se skutečnými daty nesmí do repa ani na web.
  */
 export const RIOT_TAG = '#TEST';
 export const TODAY = '2027-02-27T18:45:00+01:00';
+export const DEADLINE = '2027-02-08T12:00:00+01:00';
 
 export const seasonData = season as Season;
 export const teams: Team[] = seasonData.teams;
@@ -27,8 +28,10 @@ export const matches: Match[] = seasonData.matches.map((match) => ({
 
 /** Riot ID celých soupisek ve stejném pořadí jako hráči v season.json. */
 export const rosters: Record<string, string[]> = admin.rosters;
-/** Pořadí hráčů ve věku 16 až 17 let, kteří mají doložený souhlas zákonného zástupce. */
-export const guardianConsents: Record<string, number[]> = admin.guardianConsents;
+/** Hráči ve věku 15 až 17 let: pořadí na soupisce, kdy prohlásili souhlas zástupce a kdy admin ověřil vyžádaný doklad. Vidí jen admin. */
+export const minors: Record<string, { player: number; declaredAt: string; proofAt?: string }[]> = admin.minors;
+/** Zveřejněné vyloučení: jen herní jméno a délka, žádné jméno, důvod ani tým. */
+export const exclusions = [{ gameName: 'Odpojovac', from: '2027-02-20T12:00:00+01:00' }];
 export const adminLog: { at: string; who: string; text: Localized }[] = admin.log;
 
 /** Předvyplněná přihláška. Jméno a e-mail jsou zjevně testovací, example.com nikomu nepatří. */

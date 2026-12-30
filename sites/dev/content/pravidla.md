@@ -1,76 +1,109 @@
-# Pravidla First Blood (verze 1.0, platí od 15. 1. 2027)
+# Pravidla turnajů CSL (verze 1.0, účinné od 15. 1. 2027)
 
-## 1. Obecná ustanovení
+## 1. Úvodní ustanovení
 
-1.1 Tato pravidla platí pro turnaj First Blood a všechny soutěže pořádané CSL. Přihlášením týmu je kapitán i každý hráč potvrzuje, že je četl a souhlasí s nimi.
+1.1 Tato pravidla (dále jen „**Pravidla**“) se vztahují na všechny Turnaje. Pro každý Turnaj vydá Pořadatel také **list Turnaje**, který stanoví zejména název, termíny, herní server, Oficiální zahájení, formát, podmínky zařazení, Startovné a výhry. List Turnaje zveřejní Pořadatel na Webu před otevřením přihlášek. V případě rozporu má list Turnaje přednost před těmito Pravidly.
 
-1.2 Pořadatelem je CSL (viz O lize). Pořadatel si vyhrazuje právo pravidla upravit; změna platí od zveřejnění nové verze na této stránce a je oznámena na Discordu. Zápasy už rozehrané se dohrávají podle verze, která platila při jejich začátku.
+1.2 Kapitán i každý Hráč potvrzuje Pravidla a list Turnaje samostatně ve svém Účtu.
 
-1.3 Účast je bezplatná. Startovné je 0 Kč.
+1.3 Pořadatelem je Adam Koutný, IČO 24416371. Po uzávěrce přihlášek je Pořadatel oprávněn Pravidla nebo list Turnaje změnit pouze z důvodu zjevné chyby, bezpečnosti, požadavku právních předpisů nebo požadavku Riot Games. Změnu zveřejní na Webu a oznámí Kapitánům. Zahájený Zápas se dokončí podle znění účinného v okamžiku jeho zahájení.
 
-## 2. Účast a soupisky
+1.4 Pojmy s velkým počátečním písmenem mají význam stanovený v Podmínkách použití.
 
-2.1 Tým tvoří 5 hráčů a až 2 náhradníci. Každý hráč se registruje svým Riot ID (gameName#tagLine) na serveru EUNE nebo EUW podle výběru turnaje.
+## 2. Účast a Soupisky
 
-2.2 Hráč musí mít účet úrovně 30 a výš, alespoň 50 odehraných ranked her a účet bez aktivního trestu od Riot Games.
+2.1 Tým tvoří 5 Hráčů a nejvýše 2 náhradníci. Každý Hráč se registruje ve svém Účtu a uvede vlastní Riot ID ve tvaru gameName#tagLine na serveru, na kterém se Turnaj hraje. Zda je k účasti nutný také účet na Platformě Challengermode propojený s Herním účtem, stanoví list Turnaje.
 
-2.3 Každý hráč může být v jednom turnaji na soupisce jen jednoho týmu. Admin a caster nesmí hrát v turnaji, který řídí nebo komentuje.
+2.2 Herní účet Hráče musí mít úroveň nejméně 30 a nesmí být postižen trvajícím trestem uloženým společností Riot Games. Další podmínky, například počet odehraných her nebo omezení podle hodnocení, stanoví list Turnaje.
 
-2.4 Soupiska se zamyká uzávěrkou přihlášek. Po uzávěrce lze náhradníka vyměnit jen se souhlasem admina a nejpozději 24 hodin před zápasem.
+2.3 Hráč může být v jednom Turnaji zapsán na Soupisce pouze jednoho Týmu. Admin ani komentátor se nesmí účastnit Turnaje, který řídí nebo komentuje.
 
-2.5 Minimální věk je 16 let. Hráč mladší 18 let dokládá souhlas zákonného zástupce formulářem, který mu pošleme po registraci.
+2.4 Soupiska se uzavírá uzávěrkou přihlášek. Po uzávěrce lze náhradníka vyměnit pouze se souhlasem Admina, a to nejpozději 24 hodin před Zápasem. Nový Hráč musí před nastoupením splnit všechny podmínky účasti včetně bodu 2.5.
 
-## 3. Zařazení a formát
+2.5 Turnaje se může účastnit osoba, která dosáhla věku 15 let. Hráč mladší 18 let je oprávněn účastnit se pouze se Souhlasem zástupce podle bodu 3.2 Podmínek použití.
 
-3.1 Týmy s průměrem pěti hráčů Emerald IV a výš dostávají přímé místo. Průměr počítáme z vyšší hodnoty aktuálního a minulého splitu; hodnocení ověřuje admin po uzávěrce a hráčům ho nezveřejňujeme.
+## 3. Zařazení Týmů a formát
 
-3.2 Tým může mít nejvýš dva hráče v Master a výš.
+3.1 Počet Týmů, způsob jejich zařazení, formát Zápasů a pořadí při rovnosti výsledků stanoví list Turnaje.
 
-3.3 Ostatní týmy hrají otevřené play-ins o čtyři zbývající místa. Play-ins se hrají ve formátu Bo1 dvojitou eliminací.
+3.2 Závisí-li zařazení na hodnocení Hráčů, použije se výhradně oficiální hodnocení přidělené společností Riot Games. Ověřuje je Admin. Způsob výpočtu stanoví list Turnaje tak, aby jej bylo možné přezkoumat. Průměrné hodnocení Týmu se nezveřejňuje.
 
-3.4 Osm týmů je rozlosováno do dvou skupin po čtyřech. Ve skupině se hraje Bo1 každý s každým, první dva postupují do play-off. Semifinále je Bo3, finále Bo5.
+## 4. Průběh Zápasu
 
-3.5 O pořadí ve skupině rozhoduje počet výher, pak vzájemný zápas, pak rozdíl skóre, pak dodatečný zápas Bo1.
+4.1 Zápasy se hrají v režimu Tournament Draft a zakládají se prostřednictvím Platformy Challengermode. Kód k Zápasu obdrží Hráči v lobby na této platformě poté, co všichni potvrdí připravenost. Kód platí pouze pro příslušnou hru a nesmí být sdělen osobám, které se Zápasu neúčastní.
 
-## 4. Průběh zápasu
+4.2 Tým musí být připraven v lobby nejpozději 10 minut po stanoveném začátku Zápasu. Není-li připraven do 15 minut a svou nepřítomnost neomluví, Admin Zápas kontumuje.
 
-4.1 Zápasy se hrají v Tournament Draft přes tournament code, který kapitán najde na stránce zápasu nejdřív 15 minut před začátkem. Kód je platný jen pro daný zápas.
+4.3 Každý Tým je oprávněn využít v jedné hře přestávky v celkové délce 10 minut. Přestávku a její důvod oznámí Tým ve hře a Adminovi ve službě Discord.
 
-4.2 Tým musí být připraven v lobby nejpozději 10 minut po oficiálním začátku. Po 15 minutách bez omluvy admin zápas kontumuje.
+4.4 Hru lze opakovat (remake) pouze do času 3:00 herního času, a to při prokázané technické závadě na straně Hráče nebo serveru. O opakování rozhoduje Admin.
 
-4.3 Každý tým má v jedné hře k dispozici 10 minut pauzy celkem. Pauzu je nutné oznámit ve hře a adminovi na Discordu s důvodem.
+4.5 Výsledek Zápasu a Statistiky zaznamenává Pořadatel podle bodu 9.3 Podmínek použití. Není-li výsledek zveřejněn do 10 minut po skončení Zápasu nebo je-li nesprávný, zašle Kapitán vítězného Týmu Adminovi snímek výsledkové obrazovky. Admin je oprávněn vyžádat si tento snímek také v ostatních případech.
 
-4.4 Remake je možný do 3:00 herního času při prokazatelné technické chybě na straně hráče nebo serveru. O remaku rozhoduje admin.
+## 5. Kontumace, tresty a odvolání
 
-4.5 Výsledek se načítá z Riot API automaticky. Pokud se data nenačtou do 10 minut, kapitán vítězného týmu nahraje screenshot výsledkové obrazovky.
+5.1 Kontumovaný Zápas se zaznamenává bez herních údajů výsledkem 1:0 ve formátu Bo1, 2:0 ve formátu Bo3 a 3:0 ve formátu Bo5. Dvě kontumace v jednom Turnaji mají za následek vyloučení Týmu.
 
-## 5. Kontumace a tresty
+5.2 Hra na cizím účtu, úmyslné zdržování a předem ujednaný výsledek mají za následek vyloučení Hráče z probíhajícího a následujícího Turnaje.
 
-5.1 Kontumace se zapisuje jako výhra 1:0 bez herních dat. Dvě kontumace v jednom turnaji znamenají vyloučení týmu.
+5.3 Pro ukládání trestů a odvolání platí:
 
-5.2 Hra na cizím účtu, úmyslné zdržování a domluvený výsledek vedou k vyloučení hráče z aktuální a následující soutěže CSL.
+a) Admin oznámí trest Hráči nebo Kapitánovi s uvedením důvodu a příslušného článku Pravidel.
 
-5.3 Proti rozhodnutí admina se lze odvolat do 24 hodin na info@csleague.cz. Odvolání posuzuje jiný admin, než který rozhodoval. Rozhodnutí a jeho zdůvodnění zveřejňujeme na Discordu.
+b) Odvolání lze podat do 24 hodin od oznámení na adresu info@csleague.cz. Posoudí je osoba, která o trestu nerozhodovala.
 
-## 6. Chování
+c) Podání odvolání nemá odkladný účinek.
 
-6.1 Hráči, casteři i admini jednají v chatu, na Discordu i na streamu bez urážek, výhrůžek a diskriminace. Porušení řeší admin napomenutím, při opakování vyloučením.
+d) Odůvodnění se sděluje pouze osobám, kterých se rozhodnutí týká.
 
-6.2 Sázení na zápasy CSL je hráčům, adminům a casterům zakázáno.
+e) O opatřeních provozovatele Platformy Challengermode, například o zablokování účtu, rozhoduje tento provozovatel. Odvolání podle těchto Pravidel se na ně nevztahuje.
 
-6.3 Názvy týmů a herní jména nesmí být vulgární, urážlivé ani napodobovat existující organizace. Pořadatel může název odmítnout.
+5.4 Pro zveřejňování trestů platí:
 
-## 7. Ceny
+a) **Kontumace a vyloučení Týmu** jsou patrné z výsledků.
 
-7.1 Vítěz First Blood získává přímé místo ve Split 1 a pohár. Věcné ceny od partnerů oznámíme před startem turnaje.
+b) **Vyloučení Hráče** zveřejní Pořadatel na Webu po marném uplynutí lhůty k odvolání nebo po rozhodnutí o odvolání. Zveřejní se pouze Herní jméno a délka trestu. Občanské jméno, důvod ani číslo článku Pravidel se neuvádějí.
 
-7.2 First Blood nemá finanční odměnu. Pokud hodnota věcné ceny pro jednoho hráče přesáhne 10 000 Kč, pořadatel odvede srážkovou daň podle zákona a hráče o tom informuje.
+c) **Napomenutí** se nezveřejňuje.
 
-## 8. Ochrana údajů a zveřejňování
+d) Důvod trestu, důkazy, zdravotní důvody a soukromé okolnosti se nezveřejňují.
 
-8.1 Registrací zpracováváme jméno, e-mail, Discord a Riot ID pro organizaci soutěže. Podrobnosti jsou v Ochraně osobních údajů.
+e) Před zveřejněním posoudí Admin jeho přiměřenost u konkrétního Hráče a umožní mu se vyjádřit. Není-li zveřejnění přiměřené, Herní jméno se neuvede.
 
-8.2 Na webu a ve streamu zobrazujeme aktuální herní jméno hráče, jeho roli a statistiky z ligových zápasů jen se souhlasem, který lze kdykoli odvolat v profilu nebo e-mailem. Nezobrazujeme MMR ani historická herní jména.
+f) Záznam o trestu odstraní Pořadatel po skončení trestu, nejpozději 12 měsíců po rozhodnutí.
 
-8.3 Zápasy jsou streamovány a archivovány. Přihlášením hráč souhlasí se zveřejněním záznamu.
+## 6. Pravidla chování
 
+6.1 Hráči, komentátoři a Admini jsou povinni zdržet se v chatu, ve službě Discord i ve Vysílání urážek, výhrůžek, obtěžování a diskriminace. Porušení řeší Admin napomenutím, při opakování vyloučením.
+
+6.2 Hráčům, Adminům a komentátorům je zakázáno sázet na Zápasy.
+
+6.3 Název Týmu ani Herní jméno nesmí být vulgární nebo urážlivé ani napodobovat existující organizaci. Pořadatel je oprávněn název odmítnout.
+
+## 7. Startovné a výhry
+
+7.1 Povinnost uhradit Startovné, jeho výši, plátce a způsob úhrady stanoví list Turnaje a přihláška. Startovné přijímá a vrací Pořadatel, nikoli Platforma Challengermode. Není-li Startovné uvedeno, je účast bezplatná.
+
+7.2 Na výhry příslušného Turnaje se použije nejméně 70 % vybraného Startovného. Rozdělení výher stanoví list Turnaje.
+
+7.3 Pořadatel vrátí Startovné, odhlásí-li se Hráč nebo Tým, který je uhradil, před Oficiálním zahájením. **Okamžikem Oficiálního zahájení nárok na vrácení Startovného zaniká.** Zruší-li Turnaj Pořadatel nebo ukončí-li účast Hráče pro nedoložení Souhlasu zástupce, vrátí Startovné vždy. Startovné se vrací ve lhůtě podle bodu 2.3 písm. d) Podmínek použití.
+
+7.4 O pořadí a výhrách rozhodují výhradně výsledky Zápasů, nikoli losování nebo výše uhrazené částky.
+
+7.5 Výhry stanoví list Turnaje. Podléhá-li výhra dani, kterou je Pořadatel podle právních předpisů povinen srazit, oznámí to výherci předem.
+
+## 8. Vysílání a zveřejňování údajů
+
+8.1 Vysílání Zápasů a archivace Záznamů jsou podmínkou účasti v Turnaji a každý Hráč ji potvrzuje před vstupem do Turnaje. Podoba Hráče snímaná kamerou a jeho hlas se vysílají pouze s jeho předchozím souhlasem v samostatné smlouvě nebo formuláři. Podrobnosti stanoví článek 5 Podmínek použití.
+
+8.2 Během Turnaje Pořadatel zveřejňuje jméno a příjmení Hráče, Herní jméno, Tým, roli, výsledky a Rank. Rank se může lišit od hodnocení použitého pro zařazení Týmu.
+
+8.3 Rank se zveřejňuje u všech Hráčů také mimo dobu konání Turnaje, a to v Profilu a v Tabulkách hráčů.
+
+8.4 U všech Hráčů se na Webu, včetně Tabulek hráčů, zveřejňují rovněž Statistiky.
+
+8.5 Zpracování osobních údajů popisuje Ochrana osobních údajů. Pořadatel nevytváří vlastní hodnocení typu MMR nebo ELO a nezveřejňuje dřívější Herní jména.
+
+## 9. Účinnost
+
+9.1 Tato Pravidla nabývají účinnosti dne 15. 1. 2027.

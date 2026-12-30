@@ -16,12 +16,15 @@ export function sourceLines(file: string): string[] {
         .replace(/^# (.+?)( \(.*\))?$/, '$1')
         .replace(/^## (?:(\d+)\. )?/, (_, number?: string) => (number ? `${number} ` : ''))
         .replace(/^- /, '')
-        .replace(/^\| | \|$/g, ''),
+        .replace(/^\| | \|$/g, '')
+        .replace(/^\*([^*]+)\*$/, '$1')
+        .replace(/\*\*/g, '')
+        .replace(/\[([^\]]+)\]\(https:[^)]+\)/g, '$1'),
     );
 }
 
-// Jména a kanál na Discordu, které jsou v obou jazycích stejné.
-const NAMES = /Adam Koutný|Ondřej M(?:artinek|\.)|#podpora/g;
+// Jména, adresa, úřad a kanál na Discordu, které jsou v obou jazycích stejné.
+const NAMES = /Adam Koutný|Polní 341\/27, Štýřice|IČO|Magistrát města Brna|Česká obchodní inspekce|Úřad pro ochranu osobních údajů|Ondřej M(?:artinek|\.)|#podpora/g;
 
 /** Najde v anglickém textu zbytek češtiny: písmeno s diakritikou nebo běžné české slovo. */
 export function findCzech(text: string): string | null {
@@ -37,6 +40,11 @@ export function findCzech(text: string): string | null {
 export function findInformal(text: string): string | null {
   const word = /^ty$|(?<!\p{L})(?:jsi|nejsi|ses|sis|bys|abys|kdybys|tě|ti|tebe|tobě|tebou|tvůj|tvoj\p{L}+|tvá|tvé|tvou|tvého|tvému|tvém|tvým|tvých|tvými|(?!(?:náš|váš|spíš|blíš)(?!\p{L}))\p{L}+[eíá]š|(?:na|ne|o|vy|za|pod)?piš|vyber|zadej|pošli|připoj|potvrď|otevři|vlož|zkopíruj|zkontroluj|doplň|vyplň|klikni|použij|nahraj|počkej|zůstaň|vrať|dej|zkus|pozvi|ohlas|označ|opusť|přihlas|odhlas|podívej|přečti|stáhni|nastav|uprav|ulož|smaž|změň|najdi|pokračuj|sleduj|povol)(?!\p{L})/iu;
   return word.exec(text.trim())?.[0] ?? null;
+}
+
+/** Najde v textu místo, které v právních podkladech čeká na doplnění nebo ověření. Na web se nesmí dostat. */
+export function findMarker(text: string): string | null {
+  return /\[(?![^\][]+\]\(https:)[^\]]*\]?|DOPLNIT|OVĚŘIT|TO FILL IN|TO VERIFY|TODO|TBD/.exec(text)?.[0] ?? null;
 }
 
 const parts = (value: string) => value.split(/[/#]/).filter((part) => part && !part.startsWith('['));

@@ -12,7 +12,7 @@ describe('adresy', () => {
     ['/#kdo-jsme', '/#kdo-jsme', '/en#who-we-are'],
     ['/kdo-jsme', '/kdo-jsme', '/en/who-we-are'],
     ['/kontakt#kam-psat', '/kontakt#kam-psat', '/en/contact#where-to-write'],
-    ['/ochrana-udaju#7', '/ochrana-udaju#7', '/en/privacy#7'],
+    ['/ochrana-udaju#11', '/ochrana-udaju#11', '/en/privacy#11'],
     ['/zapasy/42/kod', '/zapasy/42/kod', '/en/matches/42/code'],
   ])('%s', (path, cs, en) => {
     expect(localePath(path, 'cs')).toBe(cs);

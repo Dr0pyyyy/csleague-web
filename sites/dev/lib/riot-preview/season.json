@@ -12,26 +12,39 @@
       "players": [
         {
           "role": "top",
-          "gameName": "Kamenolom"
+          "gameName": "Kamenolom",
+          "name": "Filip Testar",
+          "rank": "Emerald II"
         },
         {
           "role": "jungle",
-          "gameName": "Jungle Diff"
+          "gameName": "Jungle Diff",
+          "name": "Marek Testovic",
+          "rank": "Gold II"
         },
         {
           "role": "mid",
-          "gameName": "Vltavin"
+          "gameName": "Vltavin",
+          "name": "David Zkusmo",
+          "rank": "Gold I"
         },
         {
           "role": "bot",
-          "gameName": "Rybar z Brna"
+          "gameName": "Rybar z Brna",
+          "name": "Lukas Pokusny",
+          "rank": "Silver I"
         },
         {
           "role": "support",
-          "gameName": "Wardovac"
+          "gameName": "Wardovac",
+          "name": "Jakub Ukazka",
+          "rank": "Diamond IV"
         },
         {
-          "role": "sub1"
+          "role": "sub1",
+          "gameName": "NN Test 6",
+          "name": "Daniel Vzorek",
+          "rank": "Platinum III"
         }
       ]
     },
@@ -43,19 +56,34 @@
       "registeredAt": "2027-02-04T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "BB Test 1",
+          "name": "Matej Nahled",
+          "rank": "Master"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "BB Test 2",
+          "name": "Tomas Priklad",
+          "rank": "Diamond III"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "BB Test 3",
+          "name": "Petr Testar",
+          "rank": "Platinum I"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "BB Test 4",
+          "name": "Martin Testovic",
+          "rank": "Diamond II"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "BB Test 5",
+          "name": "Karel Zkusmo",
+          "rank": "Platinum II"
         }
       ]
     },
@@ -67,25 +95,46 @@
       "registeredAt": "2027-02-02T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "TT Test 1",
+          "name": "Viktor Pokusny",
+          "rank": "Gold IV"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "TT Test 2",
+          "name": "Roman Ukazka",
+          "rank": "Emerald IV"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "TT Test 3",
+          "name": "Hugo Vzorek",
+          "rank": "Emerald I"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "TT Test 4",
+          "name": "Samuel Nahled",
+          "rank": "Emerald III"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "TT Test 5",
+          "name": "Oliver Priklad",
+          "rank": "Diamond IV"
         },
         {
-          "role": "sub1"
+          "role": "sub1",
+          "gameName": "TT Test 6",
+          "name": "Patrik Testar",
+          "rank": "Platinum III"
         },
         {
-          "role": "sub2"
+          "role": "sub2",
+          "gameName": "TT Test 7",
+          "name": "Denis Testovic",
+          "rank": "Master"
         }
       ]
     },
@@ -97,19 +146,34 @@
       "registeredAt": "2027-02-05T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "MF Test 1",
+          "name": "Robert Zkusmo",
+          "rank": "Diamond III"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "MF Test 2",
+          "name": "Erik Pokusny",
+          "rank": "Platinum I"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "MF Test 3",
+          "name": "Filip Vzorek",
+          "rank": "Diamond II"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "MF Test 4",
+          "name": "Marek Nahled",
+          "rank": "Platinum II"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "MF Test 5",
+          "name": "David Priklad",
+          "rank": "Gold IV"
         }
       ]
     },
@@ -121,19 +185,34 @@
       "registeredAt": "2027-02-01T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "FK Test 1",
+          "name": "Lukas Testar",
+          "rank": "Emerald IV"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "FK Test 2",
+          "name": "Jakub Testovic",
+          "rank": "Emerald I"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "FK Test 3",
+          "name": "Daniel Zkusmo",
+          "rank": "Emerald III"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "FK Test 4",
+          "name": "Matej Pokusny",
+          "rank": "Emerald II"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "FK Test 5",
+          "name": "Tomas Ukazka",
+          "rank": "Gold II"
         }
       ]
     },
@@ -145,19 +224,34 @@
       "registeredAt": "2027-02-06T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "VV Test 1",
+          "name": "Petr Vzorek",
+          "rank": "Gold I"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "VV Test 2",
+          "name": "Martin Nahled",
+          "rank": "Silver I"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "VV Test 3",
+          "name": "Karel Priklad",
+          "rank": "Platinum I"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "VV Test 4",
+          "name": "Viktor Testar",
+          "rank": "Diamond II"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "VV Test 5",
+          "name": "Roman Testovic",
+          "rank": "Platinum II"
         }
       ]
     },
@@ -169,19 +263,34 @@
       "registeredAt": "2027-02-03T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "DD Test 1",
+          "name": "Hugo Zkusmo",
+          "rank": "Gold IV"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "DD Test 2",
+          "name": "Samuel Pokusny",
+          "rank": "Emerald IV"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "DD Test 3",
+          "name": "Oliver Ukazka",
+          "rank": "Emerald I"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "DD Test 4",
+          "name": "Patrik Vzorek",
+          "rank": "Emerald III"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "DD Test 5",
+          "name": "Denis Nahled",
+          "rank": "Emerald II"
         }
       ]
     },
@@ -193,19 +302,34 @@
       "registeredAt": "2027-02-07T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "BA Test 1",
+          "name": "Robert Priklad",
+          "rank": "Gold II"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "BA Test 2",
+          "name": "Erik Testar",
+          "rank": "Gold I"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "BA Test 3",
+          "name": "Filip Zkusmo",
+          "rank": "Silver I"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "BA Test 4",
+          "name": "Marek Pokusny",
+          "rank": "Diamond IV"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "BA Test 5",
+          "name": "David Ukazka",
+          "rank": "Platinum III"
         }
       ]
     },
@@ -218,23 +342,33 @@
       "players": [
         {
           "role": "top",
-          "gameName": "Orlojnik"
+          "gameName": "Orlojnik",
+          "name": "Lukas Vzorek",
+          "rank": "Master"
         },
         {
           "role": "jungle",
-          "gameName": "Petrinek"
+          "gameName": "Petrinek",
+          "name": "Jakub Nahled",
+          "rank": "Diamond III"
         },
         {
           "role": "mid",
-          "gameName": "Tramvaj 22"
+          "gameName": "Tramvaj 22",
+          "name": "Daniel Priklad",
+          "rank": "Emerald IV"
         },
         {
           "role": "bot",
-          "gameName": "Nusle Carry"
+          "gameName": "Nusle Carry",
+          "name": "Matej Testar",
+          "rank": "Emerald I"
         },
         {
           "role": "support",
-          "gameName": "Podoli"
+          "gameName": "Podoli",
+          "name": "Tomas Testovic",
+          "rank": "Emerald III"
         }
       ]
     },
@@ -246,19 +380,34 @@
       "registeredAt": "2027-02-05T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "KK Test 1",
+          "name": "Petr Zkusmo",
+          "rank": "Emerald II"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "KK Test 2",
+          "name": "Martin Pokusny",
+          "rank": "Gold II"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "KK Test 3",
+          "name": "Karel Ukazka",
+          "rank": "Gold I"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "KK Test 4",
+          "name": "Viktor Vzorek",
+          "rank": "Silver I"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "KK Test 5",
+          "name": "Roman Nahled",
+          "rank": "Diamond IV"
         }
       ]
     },
@@ -271,20 +420,33 @@
       "players": [
         {
           "role": "top",
-          "gameName": "Vysoka pec"
+          "gameName": "Vysoka pec",
+          "name": "Hugo Priklad",
+          "rank": "Platinum III"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "OO Test 2",
+          "name": "Samuel Testar",
+          "rank": "Master"
         },
         {
           "role": "mid",
-          "gameName": "Haldamash"
+          "gameName": "Haldamash",
+          "name": "Oliver Testovic",
+          "rank": "Diamond III"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "OO Test 4",
+          "name": "Patrik Zkusmo",
+          "rank": "Platinum I"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "OO Test 5",
+          "name": "Denis Pokusny",
+          "rank": "Diamond II"
         }
       ]
     },
@@ -296,19 +458,34 @@
       "registeredAt": "2027-02-07T12:00:00+01:00",
       "players": [
         {
-          "role": "top"
+          "role": "top",
+          "gameName": "ZZ Test 1",
+          "name": "Robert Ukazka",
+          "rank": "Platinum II"
         },
         {
-          "role": "jungle"
+          "role": "jungle",
+          "gameName": "ZZ Test 2",
+          "name": "Erik Vzorek",
+          "rank": "Gold IV"
         },
         {
-          "role": "mid"
+          "role": "mid",
+          "gameName": "ZZ Test 3",
+          "name": "Filip Priklad",
+          "rank": "Gold II"
         },
         {
-          "role": "bot"
+          "role": "bot",
+          "gameName": "ZZ Test 4",
+          "name": "Marek Testar",
+          "rank": "Gold I"
         },
         {
-          "role": "support"
+          "role": "support",
+          "gameName": "ZZ Test 5",
+          "name": "David Testovic",
+          "rank": "Silver I"
         }
       ]
     }

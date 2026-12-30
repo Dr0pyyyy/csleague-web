@@ -32,9 +32,9 @@ export async function PreviewScreen({ screen, className, children }: { screen: S
         <Toaster />
         <FocusGuard />
         <div className="wrap grid h-full grid-cols-2 content-center items-center gap-x-4 gap-y-1 nav:grid-cols-[1fr_auto_1fr]">
-          <p className="col-span-2 text-center nav:order-2 nav:col-span-1">{t('text')}</p>
-          <div className="nav:order-1">{link(previous, 'prev')}</div>
-          <div className="flex justify-end text-right nav:order-3">{link(next, 'next')}</div>
+          <p className="col-span-2 text-center text-[13px] leading-[17px] nav:order-2 nav:text-[14px] nav:leading-[19px] nav:col-span-1">{t('text')}</p>
+          <div className="nav:order-1 nav:whitespace-nowrap">{link(previous, 'prev')}</div>
+          <div className="flex justify-end text-right nav:order-3 nav:whitespace-nowrap">{link(next, 'next')}</div>
         </div>
       </aside>
       <Main className={className}>{children}</Main>

@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { PlayerName } from '@/components/league/player-name';
 import { Tag } from '@/components/league/tag';
 import { PreviewButton } from '@/components/riot-preview/actions';
 import { AdminLog } from '@/components/riot-preview/admin-log';
@@ -12,10 +13,9 @@ import { previewMetadata } from '@/components/riot-preview/preview-screen';
 import { dayKey, formatDate, formatWeekday } from '@/lib/league/format';
 import { standings } from '@/lib/league/standings';
 import type { Role, Team } from '@/lib/league/types';
-import { publicName } from '@/lib/league/view';
 import { pageLocale } from '@/lib/page-props';
 import sampleGame from '@/lib/riot-preview/sample-game.json';
-import { adminLog, guardianConsents, matches, rosters, seasonData, teams } from '@/lib/riot-preview/sample';
+import { adminLog, matches, minors, rosters, seasonData, teams } from '@/lib/riot-preview/sample';
 import { ADMIN_SECTIONS, type AdminSection } from '@/lib/riot-preview/screens';
 
 type Props = { params: Promise<{ locale: string; cast: string }> };
@@ -64,7 +64,7 @@ export default async function AdminSectionPage(props: Props) {
           <TeamGrid>
             {teams.map((team) => (
               <TeamCard key={team.slug} team={team} note={t('teamNote', { place: places.indexOf(team) + 1, server: team.server, date: formatDate(team.registeredAt, locale) })}>
-                <PlayerRows team={team} by="role" head={[t('riotId'), t('onWeb')]} cells={(index, name) => [rosters[team.slug]![index], name]} />
+                <PlayerRows team={team} by="role" head={[t('riotId'), t('onWeb')]} cells={(index) => [rosters[team.slug]![index], <PlayerName key="name" player={team.players[index]!} />]} />
               </TeamCard>
             ))}
           </TeamGrid>
@@ -86,23 +86,28 @@ export default async function AdminSectionPage(props: Props) {
           <AdminMatches view="results" matches={finished} />
         </AdminShell>
       );
-    case 'consents':
+    case 'declarations':
       return (
-        <AdminShell section={section} lead={t('consentsLead')}>
+        <AdminShell section={section} lead={t('declarationsLead')}>
           <TeamGrid>
-            {teams.map((team) => (
-              <TeamCard key={team.slug} team={team} note={t('consentsCount', { given: team.players.filter((player) => player.gameName).length, all: team.players.length })}>
-                <PlayerRows
-                  team={team}
-                  by="player"
-                  head={[t('publish'), t('guardian')]}
-                  cells={(index) => [
-                    team.players[index]!.gameName ? <span key="publish" className="text-ok">{t('given')}</span> : t('notGiven'),
-                    t(guardianConsents[team.slug]?.includes(index) ? 'guardianGiven' : 'guardianNotNeeded'),
-                  ]}
-                />
-              </TeamCard>
-            ))}
+            {teams.map((team) => {
+              const young = minors[team.slug] ?? [];
+              return (
+                <TeamCard key={team.slug} team={team} note={t('declarationsCount', { count: young.length })}>
+                  <PlayerRows
+                    team={team}
+                    by="player"
+                    head={[t('age'), t('guardian')]}
+                    cells={(index) => {
+                      const minor = young.find(({ player }) => player === index);
+                      if (!minor) return [t('age18'), t('guardianNotNeeded')];
+                      const date = formatDate(minor.declaredAt, locale);
+                      return [<span key="age" className="text-iv">{t('age15')}</span>, minor.proofAt ? t('proven', { date, proof: formatDate(minor.proofAt, locale) }) : t('declared', { date })];
+                    }}
+                  />
+                </TeamCard>
+              );
+            })}
           </TeamGrid>
         </AdminShell>
       );
@@ -165,9 +170,8 @@ function TeamCard({ team, note, children }: { team: Team; note: string; children
   );
 }
 
-async function PlayerRows({ team, by, head, cells }: { team: Team; by: 'role' | 'player'; head: string[]; cells: (index: number, name: string) => ReactNode[] }) {
+async function PlayerRows({ team, by, head, cells }: { team: Team; by: 'role' | 'player'; head: string[]; cells: (index: number) => ReactNode[] }) {
   const league = await getTranslations('league');
-  const names = team.players.map((_, index) => publicName(team.players, index, league('player')));
   const role = (key: Role) => league(key === 'sub1' && team.players.length === 6 ? 'sub' : key);
   return (
     <table className="mt-3 w-full table-fixed text-left text-[14px] leading-5">
@@ -179,8 +183,8 @@ async function PlayerRows({ team, by, head, cells }: { team: Team; by: 'role' | 
       <tbody>
         {team.players.map((player, index) => (
           <tr key={player.role} className="border-b border-line text-mu">
-            <th scope="row" className="py-2 pr-3 font-normal text-iv">{by === 'role' ? role(player.role) : names[index]}</th>
-            {cells(index, names[index]!).map((cell, position) => <td key={position} className="py-2 pr-3 break-words">{cell}</td>)}
+            <th scope="row" className="py-2 pr-3 font-normal text-iv">{by === 'role' ? role(player.role) : player.gameName}</th>
+            {cells(index).map((cell, position) => <td key={position} className="py-2 pr-3 break-words">{cell}</td>)}
           </tr>
         ))}
       </tbody>

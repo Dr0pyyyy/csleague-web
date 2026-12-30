@@ -4,7 +4,8 @@ import { localePath } from '@/i18n/paths';
 import { formatDate, formatWeekday } from '@/lib/league/format';
 import type { StandingsRow } from '@/lib/league/standings';
 import type { Match, Team } from '@/lib/league/types';
-import { matchSide, publicName, stageName } from '@/lib/league/view';
+import { matchSide, stageName } from '@/lib/league/view';
+import { PlayerName } from './player-name';
 import { Tag } from './tag';
 import { TeamButton } from './team-panel';
 
@@ -17,7 +18,7 @@ export async function TeamDetail({ row, position, matches, findTeam }: { row: St
   const { team } = row;
   const own = matches.filter((match) => match.teamA === team.slug || match.teamB === team.slug);
 
-  // Hry hráče jen ze zápasů ligy a jen u hráče, který souhlasil se zveřejněním.
+  // Hry hráče jen ze zápasů ligy.
   const gamesOf = (index: number) =>
     own.flatMap((match) => {
       const [side, other] = match.teamA === team.slug ? (['a', match.teamB] as const) : (['b', match.teamA] as const);
@@ -63,15 +64,13 @@ export async function TeamDetail({ row, position, matches, findTeam }: { row: St
       <h3 className={heading}>{page('roster')}</h3>
       <ul>
         {team.players.map((player, index) => {
-          const name = publicName(team.players, index, league('player'));
-          const games = player.gameName ? gamesOf(index) : [];
+          const games = gamesOf(index);
           const role = <span className="w-24 shrink-0 text-[14px] text-dm">{league(player.role === 'sub1' && team.players.length === 6 ? 'sub' : player.role)}</span>;
-          const label = <span className={`grow font-display text-[21px] leading-6 font-black uppercase ${player.gameName ? 'text-iv' : 'text-dm'}`}>{name}</span>;
+          const label = <span className="min-w-0 grow"><PlayerName player={player} className="font-display text-[21px] leading-6 font-black uppercase" /></span>;
           if (!games.length) {
             return (
               <li key={player.role} className={`flex items-center gap-2 ${line}`}>
                 {role}{label}
-                {!player.gameName && <span className="text-right text-[13px] leading-4 text-dm">{page('noConsent')}</span>}
               </li>
             );
           }
@@ -83,8 +82,7 @@ export async function TeamDetail({ row, position, matches, findTeam }: { row: St
                   <span className="text-[13px] text-dm">{t('gamesCount', { count: games.length })}</span>
                   <svg viewBox="0 0 12 12" aria-hidden="true" className="size-3 shrink-0 text-dm transition-transform duration-150 group-open:rotate-180"><path d="M1 3.5 6 9l5-5.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
                 </summary>
-                <p className="mt-2 text-[13px] leading-5 text-dm">{page('verified')}</p>
-                <table className="mt-1 w-full text-left text-[14px] leading-7 text-mu">
+                <table className="mt-2 w-full text-left text-[14px] leading-7 text-mu">
                   <thead className="sr-only">
                     <tr>{[t('opponent'), t('champion'), 'K / D / A', t('result')].map((label) => <th key={label} scope="col">{label}</th>)}</tr>
                   </thead>
@@ -104,6 +102,7 @@ export async function TeamDetail({ row, position, matches, findTeam }: { row: St
           );
         })}
       </ul>
+      <p className="mt-3 text-[13px] leading-5 text-dm">{page('note')}</p>
 
       <h3 className={heading}>{page('matches')}</h3>
       <ul>

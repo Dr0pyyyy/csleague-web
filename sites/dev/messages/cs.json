@@ -21,14 +21,17 @@
     "vip": "VIP",
     "discord": "Discord",
     "register": "Přihlásit tým",
-    "playIns": "Play-ins",
     "contact": "Pořadatel a kontakt",
     "terms": "Podmínky použití",
     "privacy": "Ochrana osobních údajů",
     "cookies": "Cookies",
     "deletion": "Smazání účtu a dat"
   },
-  "footer": { "league": "Liga", "tournament": "Turnaj", "legal": "Právní" },
+  "footer": {
+    "league": "Liga",
+    "tournament": "Turnaj",
+    "legal": "Právní"
+  },
   "timeline": {
     "title": "Kde jsme",
     "lead": "Co máme za sebou a co je před námi. Doplňujeme průběžně, jak se věci dějí.",
@@ -47,12 +50,18 @@
     "adminsContact": "Discord #podpora, info@csleague.cz",
     "operator": "Provozovatel",
     "controller": "Správce údajů",
-    "controllerContact": "info@csleague.cz · odpověď do 30 dnů",
+    "controllerContact": "info@csleague.cz · odpověď do jednoho měsíce",
     "writeTo": "Napsat na info@csleague.cz"
   },
-  "rules": { "lead": "Celá pravidla na jedné stránce. Každý bod má číslo, na které se dá odkázat při sporu. Změny oznamujeme na Discordu." },
-  "terms": { "lead": "Co platí pro používání webu, registraci týmu a účast v soutěžích CSL. Psáno srozumitelně; závazné znění je totéž." },
-  "privacy": { "lead": "Co o vás ukládáme, proč, jak dlouho a jak to smazat. Psáno tak, aby to šlo přečíst bez právníka; závazné znění je totéž." },
+  "rules": {
+    "lead": "Platí pro všechny turnaje CSL. Každý bod má číslo, na které se dá odkázat při sporu. List turnaje First Blood zveřejní Pořadatel před otevřením přihlášek."
+  },
+  "terms": {
+    "lead": "Co platí pro používání webu, uživatelský účet a účast v turnajích CSL."
+  },
+  "privacy": {
+    "lead": "Jaké osobní údaje zpracováváme a zveřejňujeme, proč, jak dlouho a jaká máte práva."
+  },
   "contact": {
     "title": "Pořadatel a kontakt",
     "lead": "Kdo ligu provozuje, kdo odpovídá za data a kam psát.",
@@ -60,12 +69,16 @@
     "organiserLead": "Právní identita ligy a kdo odpovídá za osobní údaje.",
     "name": "Název",
     "nameValue": "CSL – liga v League of Legends pro Česko a Slovensko (zapsaný spolek v přípravě; do zápisu pořádá Adam Koutný jako OSVČ)",
+    "companyId": "IČO",
+    "companyIdValue": "24416371",
     "seat": "Sídlo",
-    "seatValue": "Brno",
+    "seatValue": "Polní 341/27, Štýřice, 639 00 Brno",
     "founders": "Zakladatelé",
     "foundersValue": "Adam Koutný, Ondřej Martinek",
     "controller": "Správce osobních údajů",
     "controllerValue": "Adam Koutný, <email></email>",
+    "disputes": "Řešení sporů",
+    "disputesValue": "Mimosoudní řešení spotřebitelských sporů: Česká obchodní inspekce, coi.gov.cz",
     "write": "Kam psát",
     "writeLead": "Dotazy k zápasům řešte na Discordu, všechno ostatní e-mailem.",
     "email": "E-mail",
@@ -78,20 +91,39 @@
     "partnersValue": "<email></email> s předmětem „Partnerství“ nebo „Média“",
     "riot": "Vztah k Riot Games",
     "riotLead": "Co jsme a co nejsme.",
-    "riotApi": "Pro správu zápasů používáme oficiální Riot Games API v souladu s jeho podmínkami. Z API bereme jen data o zápasech odehraných v rámci ligy. Nezobrazujeme MMR, skryté hodnocení ani historii herních jmen hráčů."
+    "riotApi": "Zápasy zakládáme přes platformu Challengermode a výsledky zaznamenáváme sami. Riot Games API nevyužíváme. Z hodnocení hráčů zveřejňujeme jen aktuální oficiální rank, vlastní hodnocení typu MMR ani dřívější herní jména ne."
   },
-  "testMatch": { "label": "Testovací zápas", "teamA": "Tým A", "teamB": "Tým B" },
+  "testMatch": {
+    "label": "Testovací zápas",
+    "teamA": "Tým A",
+    "teamB": "Tým B"
+  },
   "notFound": {
     "title": "Stránka nenalezena",
     "text": "Tahle stránka neexistuje.",
     "back": "Zpět na úvod"
   },
   "simplePages": {
-    "zapasy": { "title": "Zápasy", "text": "Rozpis zveřejníme s rozlosováním po uzávěrce přihlášek 8. 2. 2027." },
-    "tymy": { "title": "Týmy", "text": "Přihlášky týmů na First Blood otevíráme 15. 1. 2027." },
-    "first-blood": { "title": "First Blood", "text": "První turnaj CSL, play-off a finále se hrají 28. 2. – 1. 3. 2027." },
-    "prihlaska": { "title": "Přihlásit tým", "text": "Přihlášky na First Blood otevíráme 15. 1. 2027, účast je bezplatná." },
-    "vip": { "title": "Prémiová experience", "text": "Focení týmu, prémiový profil a přednost při domlouvání scrimů; žádné přímé místo, žádný vliv na pravidla ani na rozhodnutí adminů." }
+    "zapasy": {
+      "title": "Zápasy",
+      "text": "Rozpis zveřejníme s rozlosováním po uzávěrce přihlášek 8. 2. 2027."
+    },
+    "tymy": {
+      "title": "Týmy",
+      "text": "Přihlášky týmů na First Blood otevíráme 15. 1. 2027."
+    },
+    "first-blood": {
+      "title": "First Blood",
+      "text": "První turnaj CSL, play-off a finále se hrají 28. 2. – 1. 3. 2027. List turnaje zveřejní Pořadatel před otevřením přihlášek."
+    },
+    "prihlaska": {
+      "title": "Přihlásit tým",
+      "text": "Přihlášky na First Blood otevíráme 15. 1. 2027."
+    },
+    "vip": {
+      "title": "Prémiová experience",
+      "text": "Focení týmu, prémiový profil a přednost při domlouvání scrimů; žádné přímé místo, žádný vliv na pravidla ani na rozhodnutí adminů."
+    }
   },
   "cookies": {
     "title": "Cookies",

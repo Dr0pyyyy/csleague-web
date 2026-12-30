@@ -1,4 +1,5 @@
 // Bez importu testovacích dat: tenhle soubor používá i menu, data se nesmí dostat do veřejného webu.
+export const TOURNAMENT = 'First Blood';
 export const MATCH_ID = 'nn-mf';
 export const CODE_MATCH_ID = 'fk-ba';
 /** Zápas, do kterého se v náhledu dá vstoupit zkušebním účtem (test-lobby.ts). */
@@ -12,9 +13,8 @@ export const SCREENS = {
   login: '/prihlaseni',
   registration1: '/prihlaska',
   registration2: '/prihlaska/soupiska',
-  registration3: '/prihlaska/souhlasy',
+  registration3: '/prihlaska/potvrzeni',
   confirm: `/potvrzeni/${PLAYER_TOKEN}`,
-  consent: `/souhlas/${PLAYER_TOKEN}`,
   admin: '/admin',
   matches: '/zapasy',
   code: `/zapasy/${CODE_MATCH_ID}/kod`,
@@ -31,14 +31,14 @@ export const ADMIN_SECTIONS = {
   teams: '/admin/tymy',
   codes: '/admin/kody',
   results: '/admin/vysledky',
-  consents: '/admin/souhlasy',
+  declarations: '/admin/prohlaseni',
   accessLog: '/admin/log',
   api: '/admin/api',
 } as const;
 export type AdminSection = keyof typeof ADMIN_SECTIONS;
 
 /** Pořadí pro Předchozí a Další. Seznam týmů stojí mimo a leží mezi zápasem a týmem. */
-export const CHAIN: Screen[] = ['login', 'registration1', 'registration2', 'registration3', 'confirm', 'consent', 'admin', 'matches', 'code', 'match', 'team'];
+export const CHAIN: Screen[] = ['login', 'registration1', 'registration2', 'registration3', 'confirm', 'admin', 'matches', 'code', 'match', 'team'];
 
 export function neighbours(screen: Screen): { previous?: Screen; next?: Screen } {
   if (screen === 'teams') return { previous: 'match', next: 'team' };
@@ -63,7 +63,7 @@ export const RIOT_MENU = [
 /** Patička má stejné obrazovky a navíc ty, které v menu nejsou: přihlášení, stránky hráče a seznam týmů. */
 export const RIOT_FOOTER = [
   { key: 'league', links: ['matches', 'match', 'code', 'teams', 'team'] },
-  { key: 'registration', links: ['login', 'registration', 'confirm', 'consent', 'admin'] },
+  { key: 'registration', links: ['login', 'registration', 'confirm', 'admin'] },
   { key: 'legal', links: ['rules', 'terms', 'privacy', 'contact'] },
 ] as const;
 

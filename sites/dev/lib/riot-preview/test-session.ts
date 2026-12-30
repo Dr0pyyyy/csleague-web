@@ -120,14 +120,21 @@ export function registerFreeAgent(role: Role) {
 }
 export const cancelFreeAgent = () => updateAccount({ freeAgent: undefined });
 
+/** Tým, do kterého se s tímhle kódem a rolí dá vstoupit, nebo důvod, proč to nejde. */
+export function findInvite(input: string, role: Role): TestTeam | 'code' | 'role' {
+  const session = getTestSession();
+  const team = parse(read()).teams.find(({ code }) => code === input.trim().toUpperCase());
+  if (!session?.riotId || session.team || !team) return 'code';
+  return team.players.some((player) => player.role === role) ? 'role' : team;
+}
+
 /** Přidá přihlášeného hráče do týmu s tímhle kódem. */
 export function joinTeam(input: string, role: Role): 'ok' | 'code' | 'role' {
-  const session = getTestSession();
+  const found = findInvite(input, role);
+  if (typeof found === 'string') return found;
   const { teams } = parse(read());
-  const team = teams.find(({ code }) => code === input.trim().toUpperCase());
-  if (!session?.riotId || session.team || !team) return 'code';
-  if (team.players.some((player) => player.role === role)) return 'role';
-  const { riotId } = session;
+  const team = teams.find(({ code }) => code === found.code)!;
+  const riotId = getTestSession()!.riotId!;
   updateAccount({ freeAgent: undefined }, teams.map((item) => (item === team ? { ...team, players: [...team.players, { role, riotId }] } : item)));
   return 'ok';
 }
@@ -175,11 +182,10 @@ export function submitDraft(): SubmitResult {
   const role = TEAM_ROLES.find((item) => item === draft['captain-role']);
   if (!name || !tag || !role) return 'incomplete';
   if (team && !session.captain) return 'member';
-  const server: Server = draft['team-server'] === 'EUW' ? 'EUW' : 'EUNE';
   const { teams } = parse(read());
   const mates = team?.players.filter((player) => player.riotId !== riotId) ?? [];
   if (mates.some((player) => player.role === role)) return 'role';
-  const next: TestTeam = { code: team?.code ?? newCode(teams), name, tag, server, captain: riotId, players: [{ role, riotId }, ...mates] };
+  const next: TestTeam = { code: team?.code ?? newCode(teams), name, tag, server: 'EUNE', captain: riotId, players: [{ role, riotId }, ...mates] };
   updateAccount({ freeAgent: undefined }, team ? teams.map((item) => (item.code === team.code ? next : item)) : [...teams, next]);
   return 'complete';
 }

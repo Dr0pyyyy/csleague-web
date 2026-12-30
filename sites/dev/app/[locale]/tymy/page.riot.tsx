@@ -4,9 +4,10 @@ import { TeamLogo } from '@/components/league/tag';
 import { PageTitle } from '@/components/page';
 import { PreviewScreen, previewMetadata } from '@/components/riot-preview/preview-screen';
 import { localePath } from '@/i18n/paths';
+import { formatDate } from '@/lib/league/format';
 import { standings } from '@/lib/league/standings';
 import { pageLocale, type PageProps } from '@/lib/page-props';
-import { matches, teams } from '@/lib/riot-preview/sample';
+import { exclusions, matches, teams } from '@/lib/riot-preview/sample';
 
 export async function generateMetadata(props: PageProps) {
   const locale = await pageLocale(props);
@@ -49,6 +50,18 @@ export default async function TeamsPage(props: PageProps) {
             );
           })}
         </ul>
+        <section aria-labelledby="exclusions" className="mt-16 max-w-[720px]">
+          <h2 id="exclusions" className="h2 border-b border-line pb-2.5">{t('exclusions')}</h2>
+          <ul data-exclusions>
+            {exclusions.map(({ gameName, from }) => (
+              <li key={gameName} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line py-3">
+                <span className="font-display text-[24px] leading-none font-black text-iv uppercase">{gameName}</span>
+                <span className="text-[15px] leading-6 text-mu">{t('exclusion', { from: formatDate(from, locale) })}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-[14px] leading-[21px] text-dm">{t('exclusionsNote')}</p>
+        </section>
       </div>
     </PreviewScreen>
   );

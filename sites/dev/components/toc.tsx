@@ -65,6 +65,12 @@ export function Toc({ items, label }: { items: Item[]; label: string }) {
     if (box && link && box.scrollWidth > box.clientWidth && !box.matches(':focus-within')) {
       box.scrollLeft = link.offsetLeft - box.offsetLeft - parseFloat(getComputedStyle(box).paddingLeft);
     }
+    // Na počítači se dlouhý obsah v nízkém okně posouvá svisle, sám ve svém sloupci.
+    const column = box?.closest('aside');
+    if (column && link && column.scrollHeight > column.clientHeight && !column.matches(':focus-within')) {
+      const [outer, inner] = [column.getBoundingClientRect(), link.getBoundingClientRect()];
+      column.scrollTop += inner.top - outer.top - outer.height / 2;
+    }
   }, [active]);
 
   // Odkaz s fokusem musí být v seznamu vidět celý. Prohlížeče ho samy posunou jen zčásti, Safari někdy vůbec.

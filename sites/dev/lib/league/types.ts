@@ -2,14 +2,18 @@ import type { Video } from '../video';
 
 /** Datové typy ligy podle kapitoly 6 zadání. Fáze 2 až 4 je naplní z databáze. */
 export type Role = 'top' | 'jungle' | 'mid' | 'bot' | 'support' | 'sub1' | 'sub2';
-export type Server = 'EUNE' | 'EUW';
+/** Server určuje turnaj, zatím se hraje jen na EUNE. */
+export type Server = 'EUNE';
 export type Phase = 'swiss' | 'quarterfinal' | 'semifinal' | 'final';
 export type Localized = { cs: string; en: string };
 
 export type Player = {
   role: Role;
-  /** Jen u hráče, který dal souhlas se zveřejněním. Jinak se ukazuje „Hráč N“. */
-  gameName?: string;
+  /** Všechny tři údaje jsou veřejné u každého hráče. */
+  gameName: string;
+  name: string;
+  /** Jen aktuální oficiální rank ze Solo/Duo. Bez LP, historie a průměru týmu. */
+  rank: string;
 };
 
 export type Team = {
@@ -19,7 +23,7 @@ export type Team = {
   server: Server;
   registeredAt: string;
   hasLogo?: boolean;
-  /** Pořadí je stálé, číslo „Hráč N“ je pozice v tomhle seznamu. První je kapitán. */
+  /** První je kapitán. Pořadí je stálé, odkazuje na něj PlayerStats.player. */
   players: Player[];
 };
 
@@ -60,7 +64,7 @@ export type Match = {
   durationSec?: number;
   /** Odehrané hry v pořadí. Zápas bez statistik je nemá. */
   games?: Game[];
-  /** Tým, který zápas kontumoval. Zapisuje se jako výhra soupeře 1 : 0 bez herních dat (pravidlo 5.1). */
+  /** Tým, který zápas kontumoval. Zapisuje se bez herních dat jako 1 : 0 v Bo1, 2 : 0 v Bo3 a 3 : 0 v Bo5 (pravidlo 5.1). */
   forfeit?: 'a' | 'b';
   /** Kód pro nejbližší hru. V sérii má každá hra svůj. */
   code?: { value: string; generatedAt?: string };

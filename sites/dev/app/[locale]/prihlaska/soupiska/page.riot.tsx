@@ -23,6 +23,7 @@ const GRID = 'grid items-center gap-x-5 md:grid-cols-[140px_1fr_180px]';
 export default async function RegistrationRosterPage(props: PageProps) {
   const locale = await pageLocale(props);
   const t = await getTranslations('registrationPage');
+  const boxes = await getTranslations('boxes');
   const league = await getTranslations('league');
   const { captain, roster } = registration;
   const players = [
@@ -34,10 +35,10 @@ export default async function RegistrationRosterPage(props: PageProps) {
   const accounts = (await getMessages()).loginDialog;
   return (
     <RegistrationShell step={2}>
-      <FlowForm next={localePath('/prihlaska/souhlasy', locale)} draft={{}} testMissing={<p className="mt-8 max-w-[720px] border border-or bg-bk2 p-5 leading-[26px] text-iv">{t('testMissing')}</p>}>
+      <FlowForm next={localePath('/prihlaska/potvrzeni', locale)} draft={{}} testMissing={<p className="mt-8 max-w-[720px] border border-or bg-bk2 p-5 leading-[26px] text-iv">{t('testMissing')}</p>}>
         <h2 className="h2">{t('captain')}</h2>
         <div className="mt-4 grid gap-5 md:grid-cols-3">
-          <TextField id="captain-name" label={t('fullName')} requiredLabel={required} required autoComplete="off" defaultValue={captain.name[locale]} />
+          <TextField id="captain-name" label={boxes('fullName')} hint={boxes('fullNameHint')} requiredLabel={required} required autoComplete="off" defaultValue={captain.name[locale]} />
           <TextField id="captain-email" type="email" label={t('email')} requiredLabel={required} required autoComplete="off" defaultValue={captain.email} />
           <TestSwitch signedIn={<CaptainAccount provider="discord" label={t('discord')} requiredLabel={required} texts={accounts} />}>
             <TextField id="captain-discord" label={t('discord')} requiredLabel={required} required readOnly defaultValue={t('discordValue')} />
@@ -81,7 +82,7 @@ export default async function RegistrationRosterPage(props: PageProps) {
             </li>
           ))}
         </ul>
-        <p className="mt-4 max-w-[700px] text-[14px] leading-[21px] text-dm">{t('rosterNote')}</p>
+        <p className="mt-4 max-w-[700px] text-[14px] leading-[21px] text-dm">{t('rosterKnown')} {t('rosterNote')}</p>
         </TestSwitch>
         <div className="mt-12 flex flex-wrap items-center gap-5">
           <Link href={localePath('/prihlaska', locale)} className="btn btn-ghost h-[52px] text-[17px]">{t('back')}</Link>

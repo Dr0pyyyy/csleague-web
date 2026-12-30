@@ -1,8 +1,20 @@
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { formatMeta, type Block, type Doc } from '@/lib/markdown';
+import { isRiot } from '@/lib/variant';
+import { formatMeta, inline, type Block, type Doc } from '@/lib/markdown';
 import { Main, PageTitle } from './page';
 import { Toc } from './toc';
+
+/** Verze pro Riot ukazuje budoucí stav, schválené texty dnešní. Tahle poznámka to vysvětlí. Na veřejném webu není. */
+export async function RiotNote({ className }: { className?: string }) {
+  if (!isRiot) return null;
+  const t = await getTranslations('preview');
+  return (
+    <p role="note" data-riot-note className={`max-w-[820px] border border-or bg-bk2 px-5 py-4 text-[15px] leading-6 text-iv ${className ?? ''}`}>
+      {t('legalNote')}
+    </p>
+  );
+}
 
 /** Pravidla, Podmínky a Ochrana údajů: obsah vlevo, číslované kapitoly vpravo. */
 export async function DocPage({
@@ -37,8 +49,9 @@ export async function DocPage({
             {actions}
           </div>
         </div>
+        <RiotNote className="mt-8" />
         <div className="mt-8 flex flex-col wide:mt-16 wide:grid wide:grid-cols-[300px_820px] wide:gap-x-24">
-          <aside className="contents wide:sticky wide:top-[54px] wide:block wide:self-start wide:pt-10">
+          <aside className="contents wide:sticky wide:top-[54px] wide:block wide:max-h-[calc(100vh-54px)] wide:self-start wide:overflow-y-auto wide:pt-10 wide:pb-4">
             <Toc items={items} label={t('contents')} />
             <div className="order-1 mt-14 border-t border-line pt-[18px] text-[14px] leading-6 wide:mt-8">
               <p className="text-dm">{info.label}</p>
@@ -47,6 +60,11 @@ export async function DocPage({
             </div>
           </aside>
           <article className="min-w-0 pt-4 wide:pt-0">
+            {doc.intro.length > 0 && (
+              <div className="space-y-4 pt-6 wide:pt-10">
+                {doc.intro.map((block, index) => <BlockView key={index} block={block} label={doc.title} />)}
+              </div>
+            )}
             {doc.sections.map(({ number, title, blocks }) => (
               <DocSection key={number} number={number!} title={title} blocks={blocks} anchor={anchors?.[number!]}>
                 {after?.[number!]}
@@ -59,7 +77,7 @@ export async function DocPage({
   );
 }
 
-export function DocSection({
+function DocSection({
   number,
   title,
   blocks,
@@ -72,15 +90,19 @@ export function DocSection({
   anchor?: string;
   children?: ReactNode;
 }) {
-  const isPoints = blocks[0]?.type === 'point';
+  // Písmena a seznamy patří k bodu nad sebou: jsou odsazené pod jeho text a kotva písmena je třeba #3-2-b.
+  const view = blocks.map((block, index) => {
+    const point = blocks.slice(0, index + 1).findLast((item) => item.type === 'point');
+    return { block, point: point?.type === 'point' ? point.number.replace('.', '-') : undefined };
+  });
   return (
     <section id={number} aria-labelledby={`heading-${number}`} className="pt-6 pb-8 wide:-scroll-mt-4 wide:pt-10 wide:pb-9">
       <h2 id={`heading-${number}`} className="flex items-baseline gap-4 text-[28px] leading-[1.05] text-iv md:text-[34px]">
         <span className="text-[22px] text-or">{number}</span> <span id={anchor}>{title}</span>
       </h2>
-      <div className={isPoints ? 'mt-7 space-y-6' : 'mt-[18px] space-y-4'}>
-        {blocks.map((block, index) => (
-          <BlockView key={index} block={block} afterTable={blocks[index - 1]?.type === 'table'} label={title} />
+      <div className="mt-7 space-y-6">
+        {view.map(({ block, point }, index) => (
+          <BlockView key={index} block={block} point={point} label={title} />
         ))}
       </div>
       {children}
@@ -88,59 +110,82 @@ export function DocSection({
   );
 }
 
-function BlockView({ block, afterTable, label }: { block: Block; afterTable: boolean; label: string }) {
+/** Text s tučnými částmi a odkazy ven. */
+function Text({ children }: { children: string }) {
+  return inline(children).map(({ text, bold, href }, index) => {
+    if (href) return <a key={index} href={href} rel="noreferrer" className="text-iv underline underline-offset-4 transition-colors duration-150 hover:text-or">{text}</a>;
+    return bold ? <strong key={index} className="font-semibold text-iv">{text}</strong> : text;
+  });
+}
+
+/** Šířky sloupců podle počtu sloupců v tabulce. */
+const COLUMNS: Record<number, string[]> = {
+  2: ['w-[34%]', ''],
+  3: ['w-[36%]', 'w-[40%]', ''],
+  4: ['w-[29%]', 'w-[23%]', 'w-[24%]', ''],
+};
+const INDENT = 'pl-11 md:pl-[68px]';
+
+function BlockView({ block, point, label }: { block: Block; point?: string; label: string }) {
   switch (block.type) {
     case 'point':
       return (
-        <p id={block.number.replace('.', '-')} className="flex">
+        <p id={point} className="flex">
           <span className="w-11 shrink-0 text-[15px] text-dm md:w-[68px]">{block.number}</span>{' '}
-          <span className="min-w-0">{block.text}</span>
+          <span className="min-w-0"><Text>{block.text}</Text></span>
+        </p>
+      );
+    case 'letter':
+      return (
+        <p id={point && `${point}-${block.letter}`} className={`-mt-2 flex ${INDENT}`}>
+          <span className="w-7 shrink-0 text-dm">{block.letter})</span>{' '}
+          <span className="min-w-0"><Text>{block.text}</Text></span>
         </p>
       );
     case 'paragraph':
-      return <p className={afterTable ? 'text-[14px] leading-[21px] text-dm' : undefined}>{block.text}</p>;
+      return <p><Text>{block.text}</Text></p>;
+    case 'note':
+      return <p className="text-[15px] leading-6 text-dm italic"><Text>{block.text}</Text></p>;
     case 'table':
+      // Na telefonu je každý řádek karta s popiskem u každého údaje, do strany se neposouvá nic. Role drží význam
+      // tabulky i s display: block.
       return (
-        <div role="region" aria-label={label} tabIndex={0} className="overflow-x-auto">
-          <table className="w-full min-w-[720px] table-fixed text-left text-[15px] leading-[21px]">
-            <colgroup>
-              <col className="w-[29%]" />
-              <col className="w-[27%]" />
-              <col className="w-[23%]" />
-              <col />
-            </colgroup>
-            <thead className="text-[13px] text-dm">
-              <tr>
-                {block.head.map((cell) => (
-                  <th key={cell} scope="col" className="pr-4 pb-2 font-normal">
-                    {cell}
-                  </th>
+        <table role="table" aria-label={label} className="block w-full table-fixed text-left text-[15px] leading-[21px] md:table">
+          <colgroup className="hidden md:table-column-group">
+            {block.head.map((cell, index) => <col key={cell} className={COLUMNS[block.head.length]?.[index]} />)}
+          </colgroup>
+          <thead role="rowgroup" className="sr-only text-[13px] text-dm md:not-sr-only md:table-header-group">
+            <tr role="row">
+              {block.head.map((cell) => (
+                <th key={cell} role="columnheader" scope="col" className="pr-4 pb-2 font-normal">{cell}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody role="rowgroup" className="block border-t border-line md:table-row-group">
+            {block.rows.map(([name = '', ...rest]) => (
+              <tr key={name} role="row" className="block border-b border-line py-5 md:table-row">
+                <th role="rowheader" scope="row" className="block text-[16px] leading-6 font-normal text-iv md:table-cell md:py-3.5 md:pr-4 md:align-top md:text-[15px] md:leading-[21px]">
+                  <Text>{name}</Text>
+                </th>
+                {rest.map((cell, index) => (
+                  <td
+                    key={index}
+                    role="cell"
+                    data-label={block.head[index + 1]}
+                    className="mt-3 block break-words text-mu before:block before:text-[13px] before:leading-5 before:text-dm before:content-[attr(data-label)] md:table-cell md:py-3.5 md:pr-4 md:align-top md:before:hidden"
+                  >
+                    <Text>{cell}</Text>
+                  </td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {block.rows.map(([name, ...rest]) => (
-                <tr key={name} className="border-y border-line">
-                  <th scope="row" className="py-3.5 pr-4 font-normal text-iv">
-                    {name}
-                  </th>
-                  {rest.map((cell, index) => (
-                    <td key={index} className="py-3.5 pr-4 text-mu">
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       );
     case 'list':
       return (
-        <ul className="list-disc pl-5">
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
+        <ul className={`-mt-2 list-disc space-y-2 ${point ? 'ml-[62px] md:ml-[86px]' : 'pl-5'}`}>
+          {block.items.map((item) => <li key={item}><Text>{item}</Text></li>)}
         </ul>
       );
   }

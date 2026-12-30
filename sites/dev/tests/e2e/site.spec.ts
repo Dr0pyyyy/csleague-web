@@ -50,7 +50,7 @@ for (const [path, file] of Object.entries(DOCS)) {
     test(`text ${url} je doslova ${source}`, async ({ page }) => {
       await page.goto(url);
       const rendered = await page
-        .locator('[data-doc] :is(h1, h2, tr, article p, .space-y-5 p, li[data-founder])')
+        .locator('[data-doc] :is(h1, h2, tr, article p, article li, .space-y-5 p, li[data-founder])')
         .evaluateAll((nodes) =>
           nodes.map((node) => {
             const parts = node.matches('tr') ? [...node.children].map((c) => c.textContent).join(' | ') : node.textContent;
@@ -80,13 +80,27 @@ for (const [path, lead, label, a, b] of [
   });
 }
 
-for (const [path, source] of [['/first-blood', 'pravidla.md'], ['/en/first-blood', 'en/pravidla.md']] as const) {
-  test(`${path} má doslova kapitolu 3 z ${source}`, async ({ page }) => {
+for (const [path, sentence] of [
+  ['/first-blood', 'List turnaje zveřejní Pořadatel před otevřením přihlášek.'],
+  ['/pravidla', 'List turnaje First Blood zveřejní Pořadatel před otevřením přihlášek.'],
+  ['/en/first-blood', 'The Organiser will publish the tournament sheet before registration opens.'],
+  ['/en/rules', 'The Organiser will publish the First Blood tournament sheet before registration opens.'],
+] as const) {
+  test(`${path} říká, že list turnaje First Blood teprve vyjde`, async ({ page }) => {
     await page.goto(path);
-    const rendered = await page.locator('main section :is(h2, p)').allTextContents();
-    expect(rendered).toEqual(sourceLines(source).filter((line) => /^3[. ]/.test(line)));
+    await expect(page.locator('main')).toContainText(sentence);
   });
 }
+
+test('právní tabulky se nikde neposouvají do strany a poznámka pro Riot na veřejném webu není', async ({ page }) => {
+  for (const path of ['/ochrana-udaju', '/en/privacy']) {
+    await page.goto(path);
+    await expect(page.locator('main table')).toHaveCount(4);
+    const wide = await page.locator('main table, main tbody th, main td').evaluateAll((nodes) => nodes.filter((n) => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().right > innerWidth).map((n) => n.textContent));
+    expect(wide).toEqual([]);
+    await expect(page.locator('[data-riot-note]')).toHaveCount(0);
+  }
+});
 
 test('všechny vnitřní odkazy a kotvy fungují', async ({ page, request }, info) => {
   test.skip(info.project.name !== 'chromium-1440', 'odkazy jsou všude stejné');
@@ -101,13 +115,15 @@ test('všechny vnitřní odkazy a kotvy fungují', async ({ page, request }, inf
     }
   }
   expect(links.size).toBeGreaterThan(40);
+  // Jediný odkaz ven je ze schválené Ochrany údajů.
+  expect(links.delete('https://www.challengermode.com/privacy-policy')).toBe(true);
   for (const href of links) {
     const url = new URL(href);
     expect(url.origin, href).toBe(test.info().project.use.baseURL);
     if (!ids.has(url.pathname)) expect((await request.get(href)).status(), href).toBe(200);
     if (url.hash) expect(ids.get(url.pathname)?.has(url.hash.slice(1)), href).toBe(true);
   }
-  for (const id of ['1', '3-2', '8-3']) expect(ids.get('/pravidla')?.has(id)).toBe(true);
+  for (const id of ['1', '3-2', '5-4-b', '8-3']) expect(ids.get('/pravidla')?.has(id)).toBe(true);
 });
 
 test('navigace klávesnicí', async ({ page, browserName }, info) => {
@@ -161,7 +177,7 @@ test('přepínač jazyka zůstane na stejné stránce i kotvě', async ({ page }
   const footer = page.locator('footer');
   await footer.getByRole('link', { name: /English/ }).click();
   await expect(page).toHaveURL('/en/rules#3-2');
-  await expect(page.locator('h1')).toHaveText('First Blood rules');
+  await expect(page.locator('h1')).toHaveText('CSL Tournament Rules');
   await page.waitForLoadState('networkidle');
   await footer.getByRole('link', { name: /Čeština/ }).click();
   await expect(page).toHaveURL('/pravidla#3-2');
@@ -205,7 +221,7 @@ test('obsah kapitol sleduje posun a kliknutí', async ({ page }) => {
   await page.locator('[id="4"]').evaluate((node) => window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY - 100));
   await expect(active).toHaveText(/^4/);
   await expect(toc).toBeInViewport();
-  await toc.getByRole('link', { name: 'Ceny' }).click();
+  await toc.getByRole('link', { name: 'Startovné a výhry' }).click();
   await expect(active).toHaveText(/^7/);
   await expect(page.locator('[id="7"] h2')).toBeInViewport();
   await page.waitForTimeout(300);
