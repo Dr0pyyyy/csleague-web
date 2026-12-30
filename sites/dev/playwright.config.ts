@@ -19,8 +19,8 @@ export default defineConfig({
   workers: 3,
   reporter: 'list',
   webServer: riotUrl ? undefined : [
-    server(port, { RIOT_VERIFICATION_TXT: '' }),
-    server(port + 1, { RIOT_VERIFICATION_TXT: 'csl-test' }),
+    server(port, { RIOT_VERIFICATION_TXT: '', APP_COMMIT: '' }),
+    server(port + 1, { RIOT_VERIFICATION_TXT: 'csl-test', APP_COMMIT: 'abc1234' }),
     server(port + 2, { SITE_VARIANT: 'riot' }),
   ],
   // Veřejný web běží na prvním portu, verze pro Riot na třetím. Projekty pro Riot mají v názvu „riot-“.

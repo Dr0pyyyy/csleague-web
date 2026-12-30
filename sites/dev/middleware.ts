@@ -20,5 +20,5 @@ export default function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/|_vercel/|assets/|api/|riot\\.txt$|robots\\.txt$|sitemap\\.xml$).*)'],
+  matcher: ['/((?!_next/|_vercel/|assets/|api/|riot\\.txt$|version\\.txt$|robots\\.txt$|sitemap\\.xml$).*)'],
 };

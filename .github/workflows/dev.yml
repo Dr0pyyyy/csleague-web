@@ -1,0 +1,120 @@
+# Testy pro sites/dev a obraz pro dev.csleague.cz. Popis je v sites/dev/README.md, „Nasazení na dev“.
+# GitHub se k serveru nepřipojuje a nemá k němu žádné přístupy: server si nový obraz stahuje sám.
+name: dev
+
+on:
+  push:
+    branches: [main]
+    paths: ['sites/dev/**', '.github/workflows/dev.yml']
+  pull_request:
+    paths: ['sites/dev/**', '.github/workflows/dev.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+# Nový push do pull requestu zruší jeho starší testy. Běhy v main se neruší navzájem;
+# o tom, že starší nepřepíše novější, rozhoduje poslední krok.
+concurrency:
+  group: dev-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: sites/dev
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  check:
+    name: ${{ matrix.script }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [lint, typecheck, test]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sites/dev/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run ${{ matrix.script }}
+
+  e2e:
+    name: build + Playwright (${{ matrix.browser }}, ${{ matrix.shard }}/4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sites/dev/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+      - run: npm run build:riot
+      - run: npm run test:e2e -- --project='*${{ matrix.browser }}-*' --shard=${{ matrix.shard }}/4
+
+  publish:
+    name: obraz pro dev.csleague.cz
+    needs: [check, e2e]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/dr0pyyyy/csleague-web-dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sestavit
+        run: |
+          docker build --platform linux/amd64 --provenance=false \
+            --build-arg SITE_VARIANT=public \
+            --build-arg SITE_URL=https://dev.csleague.cz \
+            --build-arg SITE_DEV_BAR=1 \
+            --build-arg "APP_COMMIT=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:dev" .
+      - name: Nahrát pod číslem commitu
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+      # Značku „dev“ dostane jen verze, která je v main pořád poslední. Pozdější commity mimo sites/dev nevadí.
+      - name: Předat serveru
+        run: |
+          git fetch --quiet --depth=1 origin main
+          if git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- . ../../.github/workflows/dev.yml; then
+            timeout 60 docker push "$IMAGE:dev"
+            echo "Server si commit $GITHUB_SHA stáhne asi do 2 minut." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "V main je novější změna webu, tenhle commit se na dev nenasadí." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Odhlásit
+        if: always()
+        run: docker logout ghcr.io
