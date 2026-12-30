@@ -6,7 +6,7 @@ CSL je nová liga v League of Legends pro Česko a Slovensko, start v roce 2027.
 |---|---|---|---|
 | csleague.cz | `sites/main` | jen stránka „coming soon“ | všichni |
 | riot.csleague.cz | `sites/dev` sestavené s `SITE_VARIANT=riot` | verze pro Riot, česky i anglicky | kdo má odkaz, bez hesla, mimo vyhledávače |
-| dev.csleague.cz | zatím stará zástupná stránka, nový vývoj je v `sites/dev` | vývoj | kdo má společné heslo od Adama, mimo vyhledávače; heslo nikdy nepatří do repa, issues, pull requestů ani screenshotů |
+| dev.csleague.cz | `sites/dev`, veřejná verze, **nasazuje se sama z `main`** | vývoj | kdo má společné heslo od Adama, mimo vyhledávače; heslo nikdy nepatří do repa, issues, pull requestů ani screenshotů |
 
 `sites/riot` je jen starý statický placeholder. Na riot.csleague.cz už neběží a změna v něm se tam neprojeví.
 
@@ -16,7 +16,7 @@ CSL je nová liga v League of Legends pro Česko a Slovensko, start v roce 2027.
 - `sites/main` měň jen tehdy, když Adam nebo Ondřej výslovně chce změnu na csleague.cz.
 - Nový vývoj patří do `sites/dev`, a to i všechno pro Riot. `sites/riot` neměň, pokud o to Adam nebo Ondřej výslovně nepožádá. Z `sites/dev` do `sites/main` se něco přesouvá jen na pokyn Adama nebo Ondřeje.
 - Jeden commit nebo pull request mění jeden web a jeho název webem začíná: `[main] …`, `[riot] …`, `[dev] …`. Úpravy společných souborů mimo `sites/` mají `[repo] …`. Verze pro Riot je taky `[dev]`.
-- Push ani merge do `main` nic nepublikuje. O zveřejnění rozhoduje a nasazuje jen Adam, na webu proto může běžet starší verze než v `main`.
+- **Push nebo merge do `main`, který mění `sites/dev`, se po testech na GitHubu sám nasadí na dev.csleague.cz.** Postup je v [sites/dev/README.md](sites/dev/README.md#nasazení-na-dev). Na csleague.cz a riot.csleague.cz se nic samo nedostane: o zveřejnění rozhoduje a nasazuje jen Adam, proto tam může běžet starší verze než v `main`.
 - Všechno ve všech třech složkách je veřejně čitelné na GitHubu, i to, co je na dev. Totéž platí pro commity, větve, pull requesty a screenshoty.
 - Každá složka je celý web a zveřejňuje se samostatně. Neodkazuj z ní na soubory v jiné složce; co web potřebuje, musí mít u sebe.
 

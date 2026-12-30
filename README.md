@@ -6,7 +6,7 @@ Weby ligy CSL. **Nový web je v `sites/dev`**, pokračuje se tam. Je to aplikace
 |---|---|---|
 | [csleague.cz](https://csleague.cz) | [`sites/main`](sites/main) | stránka „coming soon“ |
 | riot.csleague.cz | [`sites/dev`](sites/dev), sestavené s `SITE_VARIANT=riot` | verze pro Riot s náhledy obrazovek |
-| dev.csleague.cz | zatím stará zástupná stránka, nový web je v [`sites/dev`](sites/dev) | vývoj |
+| dev.csleague.cz | [`sites/dev`](sites/dev), veřejná verze | vývoj, nasazuje se samo z `main` |
 | nikde | [`sites/riot`](sites/riot) | starý statický placeholder, už se nepoužívá |
 
 Nový web, potřebuješ Node.js 22 nebo novější:
@@ -33,6 +33,6 @@ python3 -m http.server 8001 --bind 127.0.0.1 -d sites/main   # http://localhost:
 - [docs/BRAND.md](docs/BRAND.md): název, barvy, písmo, logo, texty
 - [docs/BEZPECNOST.md](docs/BEZPECNOST.md): bezpečnostní pravidla
 
-Menší změny můžou jít rovnou do `main`, větev a pull request jsou dobrovolné a schválení není potřeba. Před pushem si stáhni aktuální `main` a spusť kontroly, postup je v [CLAUDE.md](CLAUDE.md#jak-pracujeme). Repo je veřejné, tajné údaje do něj nepatří. Push ani merge nic nepublikuje, nasazuje jen Adam.
+Menší změny můžou jít rovnou do `main`, větev a pull request jsou dobrovolné a schválení není potřeba. Před pushem si stáhni aktuální `main` a spusť kontroly, postup je v [CLAUDE.md](CLAUDE.md#jak-pracujeme). Repo je veřejné, tajné údaje do něj nepatří. Změna `sites/dev` v `main` se po testech [sama nasadí na dev.csleague.cz](sites/dev/README.md#nasazení-na-dev). csleague.cz a riot.csleague.cz nasazuje jen Adam.
 
 Fonty mají licenci SIL OFL 1.1, texty licencí jsou u fontů v `assets/fonts/` každého webu.
