@@ -4,7 +4,7 @@
 
 Platí to i pro `sites/dev` a `sites/riot`: noindex ani heslo na webu zdrojový kód na GitHubu neskryje. Web dev.csleague.cz je za jedním společným heslem, které dává Adam. To heslo nikdy nepatří do repa, issues, pull requestů ani screenshotů.
 
-Dnes jsou všechny tři weby statické, bez backendu, formulářů a cookies. První část platí hned, druhá od chvíle, kdy vznikne registrace, administrace nebo jakýkoli server.
+Dnes jsou všechny tři weby bez formulářů a cookies; `sites/dev` je aplikace v Next.js, zatím bez databáze a přihlášení. První část platí hned, druhá od chvíle, kdy vznikne registrace, administrace nebo jakýkoli server.
 
 ## Platí teď
 
@@ -25,7 +25,7 @@ Dnes jsou všechny tři weby statické, bez backendu, formulářů a cookies. Pr
 
 ### Závislosti
 
-- Projekt teď žádné nemá. Novou navrhni v pull requestu s důvodem, proč nestačí pár řádků vlastního kódu, a počkej na souhlas.
+- Závislosti má jen `sites/dev`. Novou navrhni v pull requestu s důvodem, proč nestačí pár řádků vlastního kódu, a počkej na souhlas.
 - Po schválení patří do repa i lockfile a před pull requestem se spouští audit (například `npm audit`).
 - Název balíčku ověř na oficiální stránce projektu. Podobně pojmenované balíčky bývají podvržené.
 
@@ -55,6 +55,7 @@ Technologie, hosting backendu a rozsah údajů: **zatím nerozhodnuto, zeptat se
 Teď:
 
 - [ ] V `git diff` nejsou tajné údaje, osobní údaje, adresy serverů ani cesty z mého počítače.
+- [ ] V commitech je e-mail „noreply“ z GitHubu, ne soukromý.
 - [ ] Nepřibyl žádný požadavek na cizí server ani závislost bez souhlasu.
 - [ ] Cizí data se nevkládají jako HTML.
 - [ ] V pull requestu a na screenshotech není nic, co nemá vidět veřejnost.

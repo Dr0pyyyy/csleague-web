@@ -1,0 +1,8 @@
+.next/
+.next-riot/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.vercel/
+.run/

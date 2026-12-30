@@ -1,0 +1,275 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { localePath } from '../../i18n/paths';
+import { FINISHED_PATHS } from '../../i18n/routes';
+import { CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS } from '../../lib/riot-preview/screens';
+import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
+import cs from '../../messages/riot-preview/cs.json' with { type: 'json' };
+import en from '../../messages/riot-preview/en.json' with { type: 'json' };
+import { hasCzechSlug } from '../source';
+import { expectEnglishOnly, watch } from './helpers';
+
+const LOCALES = ['cs', 'en'] as const;
+const texts = { cs, en };
+/** localePath tady běží bez SITE_VARIANT=riot, česká úvodní stránka je ale v téhle verzi na /cs. */
+const url = (path: string, locale: 'cs' | 'en') => (path === '/' && locale === 'cs' ? '/cs' : localePath(path, locale));
+const bar = (page: Page) => page.locator('.preview-bar');
+const phone = (name: string) => name.endsWith('-390');
+
+for (const locale of LOCALES) {
+  const t = texts[locale];
+  for (const [path, preview] of [...Object.values(SCREENS).map((p) => [p, true] as const), ...FINISHED_PATHS.map((p) => [p, false] as const)]) {
+    test(`${url(path, locale)}`, async ({ page, context }) => {
+      const { problems } = watch(page);
+      const response = await page.goto(url(path, locale), { waitUntil: 'networkidle' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+      const addresses = await page.locator('link[rel=canonical], link[rel=alternate][hreflang], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:image"]').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href') ?? n.getAttribute('content')));
+      expect(addresses.length).toBeGreaterThanOrEqual(7);
+      expect(addresses.filter((address) => new URL(address!).origin !== 'https://riot.csleague.cz')).toEqual([]);
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://riot.csleague.cz${url(path, locale)}`);
+      await expect(page.locator('[data-dev-bar]')).toHaveCount(0);
+      await expect(page.locator('footer')).toContainText(RIOT_NOTICE_CS);
+      await expect(page.locator('footer')).toContainText(RIOT_NOTICE_EN);
+      await expect(page.locator('video')).toHaveCount(0);
+
+      // Lišta náhledu je na každém náhledu a na žádné hotové stránce.
+      await expect(bar(page)).toHaveCount(preview ? 1 : 0);
+      if (preview) {
+        await expect(bar(page)).toBeInViewport({ ratio: 1 });
+        await expect(bar(page)).toContainText(t.preview.text);
+        await expect(page).toHaveTitle(new RegExp(`\\(${t.preview.titleSuffix}\\) · CSL$`));
+      }
+
+      if (locale === 'en') {
+        await expectEnglishOnly(page);
+        const values = await page.locator('a[href]:not([hreflang=cs]), [id], link[rel=canonical]').evaluateAll((nodes) => nodes.flatMap((n) => [n.getAttribute('href') ?? '', n.id]));
+        expect(values.filter(hasCzechSlug)).toEqual([]);
+        expect(values.filter((value) => /^\/(?!en(\/|#|$))/.test(value))).toEqual([]);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${v.impact} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+      expect(await context.cookies()).toEqual([]);
+      expect(problems).toEqual([]);
+    });
+  }
+
+  test(`menu a patička ${locale}: pořadí, jeden řádek, žádná 404`, async ({ page, request }, info) => {
+    await page.goto(url('/', locale), { waitUntil: 'networkidle' });
+    const expected = RIOT_MENU.map(({ key, href }) => [t.screens[key], localePath(href, locale)]);
+    const read = (selector: string) => page.locator(selector).evaluateAll((nodes) => nodes.map((n) => [n.textContent, n.getAttribute('href')]));
+    if (phone(info.project.name)) {
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      expect(await read('dialog ul a')).toEqual(expected);
+      await page.keyboard.press('Escape');
+    } else {
+      expect(await read('.site-header-row > nav a')).toEqual(expected);
+      for (const y of [0, 900]) {
+        await page.evaluate((top) => window.scrollTo(0, top), y);
+        await expect(page.locator('.site-header')).toHaveAttribute('data-state', y ? 'floating' : 'top');
+        await page.waitForTimeout(300);
+        const boxes = await page.locator('.site-header-row > *').evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect()).filter((b) => b.width).map(({ left, right }) => ({ left, right })));
+        expect(boxes).toHaveLength(3);
+        boxes.slice(1).forEach((box, i) => expect(box.left - boxes[i]!.right, `mezera ${i}, posun ${y}`).toBeGreaterThan(14));
+        const rows = await page.locator('.site-header-row > nav a').evaluateAll((nodes) => new Set(nodes.map((n) => Math.round(n.getBoundingClientRect().top))).size);
+        expect(rows).toBe(1);
+      }
+    }
+    await expect(page.locator('header, footer')).not.toContainText([/VIP|Discord/, /VIP|Discord/]);
+    const footer = RIOT_FOOTER.flatMap(({ links }) => links.map((key) => [t.screens[key], localePath(footerHref(key), locale)]));
+    expect(await read('footer ul a')).toEqual(footer);
+    for (const [, href] of [...expected, ...footer]) expect((await request.get(href!, { maxRedirects: 0 })).status(), href).toBe(200);
+  });
+
+  test(`Předchozí a Další ${locale}: celý řetěz tam i zpět`, async ({ page }) => {
+    await page.goto(url(SCREENS.login, locale), { waitUntil: 'networkidle' });
+    await expect(bar(page).getByRole('link')).toHaveCount(1);
+    for (const screen of CHAIN.slice(1)) {
+      const link = bar(page).getByRole('link', { name: new RegExp(`^${t.preview.next}: `) });
+      await expect(link).toHaveText(`${t.preview.next}: ${t.screens[screen]} →`);
+      await link.click();
+      await expect(page).toHaveURL(url(SCREENS[screen], locale));
+    }
+    await expect(bar(page).getByRole('link')).toHaveCount(1);
+    for (const screen of CHAIN.slice(0, -1).reverse()) {
+      const link = bar(page).getByRole('link', { name: new RegExp(`${t.preview.previous}: `) });
+      await expect(link).toHaveText(`← ${t.preview.previous}: ${t.screens[screen]}`);
+      await link.click();
+      await expect(page).toHaveURL(url(SCREENS[screen], locale));
+    }
+  });
+
+  test(`přihláška ${locale}: od přihlášení po souhlas hráče, nic se neodesílá`, async ({ page }) => {
+    const sent: string[] = [];
+    page.on('request', (request) => {
+      if (request.method() !== 'GET' || /Kamenolom|example\.com|Upraven/.test(decodeURIComponent(request.url()))) sent.push(`${request.method()} ${request.url()}`);
+    });
+    await page.goto(url(SCREENS.login, locale), { waitUntil: 'networkidle' });
+    await page.getByRole('link', { name: t.loginPage.button }).click();
+    await expect(page).toHaveURL(url(SCREENS.registration1, locale));
+    await page.getByLabel(t.registrationPage.name).fill('Upravený tým');
+    await page.getByRole('button', { name: t.registrationPage.toRoster }).click();
+    await expect(page).toHaveURL(url(SCREENS.registration2, locale));
+
+    // Upravené Riot ID už není ověřené.
+    const top = page.getByLabel(t.registrationPage.riotIdOf.replace('{role}', 'Top'));
+    await expect(top).toHaveValue('Kamenolom#TEST');
+    await expect(page.locator('#riot-id-top-status')).toHaveText(t.registrationPage.verified);
+    await top.fill('Jiny#TEST');
+    await expect(page.locator('#riot-id-top-status')).toHaveText(t.registrationPage.pending);
+    // Povinné pole nejde nechat prázdné.
+    await top.fill('');
+    await page.getByRole('button', { name: t.registrationPage.toConsents }).click();
+    await expect(page).toHaveURL(url(SCREENS.registration2, locale));
+    await top.fill('Jiny#TEST');
+    await page.getByRole('button', { name: t.registrationPage.toConsents }).click();
+    await expect(page).toHaveURL(url(SCREENS.registration3, locale));
+
+    // Kroky přihlášky se nelámou.
+    const heights = await page.locator('main ol li').evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().height));
+    for (const height of heights) expect(height).toBeLessThan(34);
+
+    const labels = await page.locator('main form label').allTextContents();
+    expect(labels).toEqual([t.registrationPage.consentRules, t.registrationPage.consentData, t.registrationPage.consentPublish, t.registrationPage.consentAge]);
+    await expect(page.getByLabel(t.registrationPage.consentPublish)).not.toBeChecked();
+    await page.getByRole('button', { name: t.registrationPage.submit }).click();
+    await expect(page.locator('[data-submitted]')).toContainText(t.registrationPage.submitted);
+    // Zpráva je celá vidět, ne pod lištou náhledu.
+    await expect
+      .poll(() => page.evaluate(() => document.querySelector('[data-submitted]')!.getBoundingClientRect().bottom - document.querySelector('.preview-bar')!.getBoundingClientRect().top))
+      .toBeLessThanOrEqual(0);
+    await page.getByRole('link', { name: t.registrationPage.toPlayer }).click();
+    await expect(page).toHaveURL(url(SCREENS.confirm, locale));
+
+    // Hráč potvrdí účast bez souhlasu; souhlas není předem zaškrtnutý ani povinný.
+    const publish = page.getByLabel(t.registrationPage.consentPublish);
+    await expect(publish).not.toBeChecked();
+    await expect(publish).not.toHaveAttribute('required');
+    await page.getByRole('button', { name: t.playerPage.confirm }).click();
+    await expect(page.locator('[data-submitted]')).toContainText(t.playerPage.confirmedWithout.replace('{alias}', `${t.league.player} 3`));
+    await publish.check();
+    await page.getByRole('button', { name: t.playerPage.confirm }).click();
+    await expect(page.locator('[data-submitted]')).toContainText(t.playerPage.confirmedWith);
+    await page.getByRole('link', { name: t.playerPage.toConsent }).click();
+    await expect(page).toHaveURL(url(SCREENS.consent, locale));
+
+    // Odvolání a nové udělení se změní jen na obrazovce.
+    const state = page.locator('[data-consent]');
+    const main = page.locator('main');
+    await expect(state).toHaveText(t.playerPage.given);
+    await page.getByRole('button', { name: t.playerPage.withdraw }).click();
+    await expect(state).toHaveText(t.playerPage.notGiven);
+    await expect(main).toContainText(`${t.league.player} 3`);
+    await expect(main).toContainText(t.playerPage.previewChange);
+    await page.getByRole('button', { name: t.playerPage.give }).click();
+    await expect(state).toHaveText(t.playerPage.given);
+    await page.reload();
+    await expect(state).toHaveText(t.playerPage.given);
+    await expect(main).not.toContainText(t.playerPage.previewChange);
+    expect(sent).toEqual([]);
+    expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+  });
+
+  test(`tlačítka bez funkce ${locale} říkají, že jde o náhled`, async ({ page }) => {
+    const buttons: [string, string[]][] = [
+      [SCREENS.registration1, [t.registrationPage.save, `${t.registrationPage.logo}: ${t.registrationPage.logoUpload}`]],
+      [SCREENS.code, [t.codePage.upload, t.codePage.callAdmin]],
+      [SCREENS.match, [t.matchPage.play]],
+      [SCREENS.admin, [t.adminPage.newMatch, t.adminPage.forfeit, t.adminPage.newCode, t.adminPage.generateNow, t.adminPage.save, t.adminPage.cancel]],
+    ];
+    for (const [path, names] of buttons) {
+      for (const name of names) {
+        await page.goto(url(path, locale), { waitUntil: 'networkidle' });
+        await page.locator('main').getByRole('button', { name, exact: true }).click();
+        await expect(page.locator('[data-toast]'), name).toHaveText(t.preview.noAction);
+        await expect(page.locator('[data-toast]')).toBeInViewport({ ratio: 1 });
+      }
+    }
+  });
+}
+
+test('/ vede na angličtinu a čeština je dostupná přepínačem', async ({ page, request }) => {
+  const root = await request.get('/', { maxRedirects: 0 });
+  expect([root.status(), root.headers().location]).toEqual([307, '/en']);
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page).toHaveURL('/en');
+  const footer = page.locator('footer');
+  await footer.getByRole('link', { name: /Čeština/ }).click();
+  await expect(page).toHaveURL('/cs');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'cs');
+  await page.waitForLoadState('networkidle');
+  await footer.getByRole('link', { name: /English/ }).click();
+  await expect(page).toHaveURL('/en');
+  await page.goto(url(SCREENS.code, 'en'), { waitUntil: 'networkidle' });
+  await footer.getByRole('link', { name: /Čeština/ }).click();
+  await expect(page).toHaveURL(SCREENS.code);
+});
+
+test('kód jde zkopírovat', async ({ page, context, browserName }) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(url(SCREENS.code, 'en'), { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: en.codePage.copy, exact: true }).click();
+  await expect(page.locator('[data-toast]')).toHaveText(en.codePage.copied);
+  if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('TEST-CODE-NN-TT-G1');
+});
+
+test('rozpis: filtr fáze a přepnutí na tabulku', async ({ page }) => {
+  await page.goto(url(SCREENS.matches, 'en'), { waitUntil: 'networkidle' });
+  const rows = page.locator('main li');
+  await expect(rows).toHaveCount(12);
+  await page.getByRole('button', { name: 'Group B' }).click();
+  await expect(rows).toHaveCount(6);
+  await page.getByRole('button', { name: 'Play-offs' }).click();
+  await expect(page.getByText(en.matchesPage.empty)).toBeVisible();
+  await page.getByRole('button', { name: 'Play-offs' }).click();
+  await expect(rows).toHaveCount(12);
+  await page.getByRole('button', { name: 'Standings' }).click();
+  await expect(rows).toHaveCount(0);
+  await expect(page.getByRole('table')).toHaveCount(2);
+});
+
+test('bany obou týmů jsou červené', async ({ page }) => {
+  await page.goto(url(SCREENS.match, 'en'));
+  const colors = await page.locator('section[aria-labelledby=draft] svg path').evaluateAll((nodes) => nodes.map((n) => getComputedStyle(n).stroke));
+  expect(colors).toEqual(Array(10).fill('rgb(224, 48, 30)'));
+});
+
+test('hráči bez souhlasu jsou všude „Hráč N“', async ({ page }) => {
+  await page.goto(url(SCREENS.match, 'cs'));
+  await expect(page.locator('main table').nth(1).locator('tbody th')).toHaveText(['Hráč 1', 'Hráč 2', 'Hráč 3', 'Hráč 4', 'Hráč 5']);
+  await page.goto('/en/teams/tatra-titans');
+  await expect(page.locator('main')).toContainText('Captain: Player 1');
+});
+
+test('fokus nezajede pod lištu náhledu', async ({ page, browserName }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  await page.goto(url(SCREENS.registration2, 'en'), { waitUntil: 'networkidle' });
+  await page.locator('main input').first().focus();
+  for (let i = 0; i < 22; i++) {
+    await page.keyboard.press(tab);
+    await page.waitForTimeout(60);
+    const covered = await page.evaluate(() => {
+      const node = document.activeElement;
+      if (!node || node === document.body || node.closest('.preview-bar, .site-header')) return null;
+      const box = node.getBoundingClientRect();
+      const limit = document.querySelector('.preview-bar')!.getBoundingClientRect().top;
+      return box.bottom > limit || box.top < 74 ? `${node.textContent || node.id} ${box.top}–${box.bottom}` : null;
+    });
+    expect(covered).toBeNull();
+  }
+});
+
+test('stránky veřejného webu a neznámé adresy tu nejsou', async ({ request }, info) => {
+  test.skip(info.project.name !== 'riot-chromium-1440', 'nezávisí na prohlížeči');
+  for (const path of ['/vip', '/en/vip', '/first-blood', '/en/first-blood', '/en/matches/xx', '/en/teams/xx', '/en/zapasy', '/en/confirm/x', '/en/consent/x', '/en/potvrzeni/test']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('https://riot.csleague.cz/en/rules');
+  expect(sitemap).not.toMatch(/matches|register|admin/);
+});

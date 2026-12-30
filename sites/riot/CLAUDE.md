@@ -1,12 +1,8 @@
-# sites/riot = riot.csleague.cz
+# sites/riot = starý statický placeholder
 
-Stránka pro Riot Games, anglicky. Zatím je to jen připravené místo, o obsahu Adam ještě nerozhodl.
+**Na riot.csleague.cz už tahle složka neběží.** Web pro Riot se sestavuje ze `sites/dev` s `SITE_VARIANT=riot`, viz [`sites/dev/README.md`](../dev/README.md). Změna v téhle složce se na riot.csleague.cz neprojeví.
 
-- Patří sem jen obsah, který Adam schválil pro Riot. Nevymýšlej plány, termíny, turnaje, funkce, čísla ani jména.
-- Nepatří sem rozpracované věci (`sites/dev`) ani změny csleague.cz (`sites/main`). Přesun z `sites/dev` jen na pokyn Adama.
-- Stránka je bez hesla, aby ji Riot mohl otevřít. Zdrojový kód je veřejný na GitHubu, a to i dřív, než se stránka publikuje.
-- `<meta name="robots" content="noindex">` musí zůstat. Nepřidávej `robots.txt`, který stránku zakáže: vyhledávač by pak noindex nepřečetl.
-- Upozornění v patičce je přesné znění z pravidel Riotu (https://developer.riotgames.com/policies/general). Neupravuj ho ani nepřekládej, musí být dobře viditelné.
-- Loga ani grafika Riot Games sem nepatří.
-- Další sekce přidávej do `<main>` jako `<section>` s nadpisem `<h2>`.
-- Tento soubor se na web nepublikuje.
+- Změny webu pro Riot dělej v `sites/dev`. Tady nic neměň, pokud o to Adam výslovně nepožádá.
+- Složku nemaž, o jejím odstranění rozhodne Adam.
+- Kdyby se sem přece jen sahalo: `noindex` musí zůstat, upozornění v patičce je přesné znění z pravidel Riotu (https://developer.riotgames.com/policies/general) a neupravuje se, loga ani grafika Riot Games sem nepatří.
+- Zdrojový kód je veřejný na GitHubu. Tento soubor se na web nepublikuje.
