@@ -92,5 +92,39 @@
     "first-blood": { "title": "First Blood", "text": "The first CSL tournament; the play-offs and final are played from 28 February to 1 March 2027." },
     "prihlaska": { "title": "Register team", "text": "Registration for First Blood opens on 15 January 2027; participation is free of charge." },
     "vip": { "title": "Premium experience", "text": "Team photo shoot, premium profile and priority when arranging scrims; no direct spot, no influence on the rules or on the admins' decisions." }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "intro": "We use only necessary cookies to run the website. We need your consent for embedded Twitch and YouTube players and for anonymous traffic measurement.",
+    "introNoAnalytics": "We use only necessary cookies to run the website. We need your consent for embedded Twitch and YouTube players.",
+    "privacy": "How we handle data",
+    "acceptAll": "Accept all",
+    "necessaryOnly": "Necessary only",
+    "settings": "Settings",
+    "settingsTitle": "Cookie settings",
+    "settingsNote": "You can change your choice at any time in the website footer.",
+    "save": "Save choice",
+    "categories": {
+      "necessary": {
+        "title": "Necessary",
+        "desc": "They remember the choice you save here.",
+        "meta": "Always on · up to 12 months"
+      },
+      "embeds": {
+        "title": "Embedded players",
+        "desc": "Match recordings from Twitch and YouTube. Without consent we show only a link to the recording.",
+        "meta": "Twitch, YouTube · under their own terms"
+      },
+      "analytics": {
+        "title": "Traffic measurement",
+        "desc": "Anonymous statistics on how many people visit the website and from where. No advertising networks.",
+        "meta": "Plausible · 12 months"
+      }
+    },
+    "embed": {
+      "blockedText": "{provider, select, youtube {The recording is on YouTube. Loading the player allows YouTube cookies.} other {The recording is on Twitch. Loading the player allows Twitch cookies.}}",
+      "load": "Load the player",
+      "open": "{provider, select, youtube {Open on YouTube} other {Open on Twitch}}"
+    }
   }
 }

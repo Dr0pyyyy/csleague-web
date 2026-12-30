@@ -14,7 +14,8 @@ export function Toc({ items, label }: { items: Item[]; label: string }) {
 
   useEffect(() => {
     const pin = () => {
-      const number = window.location.hash.slice(1).split('-')[0] ?? '';
+      // Kotva bodu (#3-2) i slovní kotva (#cookies) patří do své kapitoly.
+      const number = document.getElementById(window.location.hash.slice(1))?.closest('section')?.id ?? '';
       if (!items.some((item) => item.number === number)) return;
       pinned.current = number;
       setActive(number);

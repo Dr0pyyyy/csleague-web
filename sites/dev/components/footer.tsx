@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { localePath } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
 import { footerHref, RIOT_FOOTER } from '@/lib/riot-preview/screens';
-import { FOOTER_COLUMNS, RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '@/lib/site';
+import { COOKIE_SETTINGS, FOOTER_COLUMNS, RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '@/lib/site';
 import { isRiot } from '@/lib/variant';
+import { ConsentLink } from './consent/ConsentLink';
 import { LanguageSwitch } from './language-switch';
 import { Mark } from './logo';
 
@@ -15,7 +16,10 @@ export async function Footer({ locale }: { locale: Locale }) {
   const columns = screens
     ? RIOT_FOOTER.map(({ key, links }) => ({
         label: screens(key),
-        links: links.map((link) => ({ label: screens(link), href: footerHref(link) })),
+        links: [
+          ...links.map((link) => ({ label: screens(link), href: footerHref(link) })),
+          ...(key === 'legal' ? [{ label: nav('cookies'), href: COOKIE_SETTINGS }] : []),
+        ],
       }))
     : FOOTER_COLUMNS.map(({ key, links }) => ({
         label: t(key),
@@ -38,9 +42,13 @@ export async function Footer({ locale }: { locale: Locale }) {
               <ul className="text-mu">
                 {column.links.map(({ label, href }) => (
                   <li key={href}>
-                    <Link href={localePath(href, locale)} className="link">
-                      {label}
-                    </Link>
+                    {href === COOKIE_SETTINGS ? (
+                      <ConsentLink label={label} />
+                    ) : (
+                      <Link href={localePath(href, locale)} className="link">
+                        {label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

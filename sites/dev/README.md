@@ -117,7 +117,9 @@ npm audit
 
 `npm run check` spustí všechno kromě auditu. Před pushem spusť aspoň lint, typecheck, testy a build verze, které se změna týká.
 
-Testy verze pro Riot jdou pustit i proti běžící adrese, třeba kontejneru: `RIOT_URL=http://127.0.0.1:4360 npm run test:e2e`. Když vedle běží testy z jiné složky, zvol jiné porty: `E2E_PORT=4351`.
+Testy verze pro Riot jdou pustit i proti běžící adrese, třeba kontejneru: `RIOT_URL=http://127.0.0.1:4360 npm run test:e2e`. Když vedle běží testy z jiné složky, zvol jiné porty: `E2E_PORT=4351` (zaberou čtyři po sobě).
+
+Přehrávač videa se testuje na stránce s vymyšlenými ID, kterou zapíná `SITE_E2E=1` jen v `next dev`. V žádném buildu není.
 
 ## Nastavení
 

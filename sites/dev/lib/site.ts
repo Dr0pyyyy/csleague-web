@@ -16,6 +16,9 @@ export const HEADER_LINKS = [
   { key: 'discord', href: '/kontakt#kam-psat' },
 ] as const;
 
+/** Místo adresy: položka v patičce, která otevře nastavení cookies. */
+export const COOKIE_SETTINGS = 'cookie-settings';
+
 export const FOOTER_COLUMNS = [
   {
     key: 'league',
@@ -41,7 +44,7 @@ export const FOOTER_COLUMNS = [
       { key: 'contact', href: '/kontakt' },
       { key: 'terms', href: '/podminky' },
       { key: 'privacy', href: '/ochrana-udaju' },
-      { key: 'cookies', href: '/ochrana-udaju#6' },
+      { key: 'cookies', href: COOKIE_SETTINGS },
       { key: 'deletion', href: '/ochrana-udaju#7' },
     ],
   },

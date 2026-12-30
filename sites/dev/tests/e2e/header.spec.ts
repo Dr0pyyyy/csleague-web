@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { decide } from './helpers';
 
 const header = (page: Page) => page.locator('.site-header');
 const floating = (page: Page) => expect(header(page)).toHaveAttribute('data-state', 'floating');
@@ -7,6 +8,8 @@ const scrollTo = (page: Page, y: number) => page.evaluate((top) => window.scroll
 /** Počká na konec přechodů hlavičky. */
 const settled = (page: Page) =>
   page.waitForFunction(() => document.querySelector('.site-header')!.getAnimations({ subtree: true }).length === 0);
+
+test.beforeEach(({ context }) => decide(context));
 
 for (const path of ['/pravidla', '/en/rules']) {
   test(`hlavička ${path}: po posunu plovoucí lišta, nahoře beze změny`, async ({ page }, info) => {

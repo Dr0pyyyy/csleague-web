@@ -29,6 +29,13 @@ Nový plný web CSL, veřejná verze i verze pro Riot z jednoho kódu: Next.js 1
 - Komponenty v `components/league` a `components/form` a typy v `lib/league` jsou připravené pro fáze 2 až 4. Až bude stránka hotová, vznikne z ní `page.tsx` se skutečnými daty.
 - Jméno hráče skládej jen přes `publicName()` z `lib/league/view.ts`, den v týdnu vždy počítej z data přes `lib/league/format.ts`.
 
+## Cookies
+
+- Web ukládá jedinou cookie, `csl_consent` (`lib/consent.ts`). Lišta a panel jsou v `components/consent/`, texty v `messages` → `cookies`. Stejnou cookie a vzhled má i `sites/main`, měň obojí najednou.
+- Každou další cookie nebo kategorii dopiš do lišty i do kapitoly 6 v `content/ochrana-udaju.md` (česky i anglicky). Nová kategorie znamená vyšší `CONSENT_VERSION`.
+- Cizí přehrávač vkládej jen přes `VideoEmbed`: bez souhlasu v HTML ani v prohlížeči nesmí být `<iframe>`. Povolené domény jsou v `lib/video.ts` a berou se z nich i CSP.
+- Skutečný záznam web zatím nemá. Stránka zápasu ho ukáže, jakmile má hra v `season.json` pole `recording`.
+
 ## Spuštění a testy
 
 Ve složce `sites/dev`: `npm ci`, pak `npm run dev` (veřejná verze, http://localhost:4330) nebo `npm run dev:riot` (verze pro Riot, http://localhost:4331). Změnu zkontroluj v obou. Před pushem aspoň `npm run lint`, `npm run typecheck`, `npm test` a build verze, které se změna týká (`npm run build` nebo `npm run build:riot`, u společného kódu obě). U větší změny celé `npm run check`, to přidá i Playwright. Podrobnosti jsou v `README.md`. Vzhled zkontroluj na 1440, 1024 a 390 px.
@@ -42,6 +49,7 @@ Ve složce `sites/dev`: `npm ci`, pak `npm run dev` (veřejná verze, http://loc
 | `content/*.md` | schválené české texty, zdroj pravdy; `content/en/` jsou překlady |
 | `content/timeline.ts` | časová osa „Kde jsme“ |
 | `messages/*.json` | texty rozhraní; `messages/riot-preview/` texty náhledů |
+| `components/consent/` | cookie lišta, panel nastavení, přehrávač videa |
 | `lib/site.ts` | odkazy v menu a patičce, upozornění Riotu |
 | `i18n/routes.ts` | české a anglické adresy a kotvy, seznam všech stránek |
 | `lib/markdown.ts` | parser textů, neznámý zápis odmítne |

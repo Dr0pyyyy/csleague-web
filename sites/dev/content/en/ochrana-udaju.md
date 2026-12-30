@@ -31,7 +31,14 @@ You have the right to access your data, to have it corrected or erased, to restr
 
 ## 6. Cookies
 
-We use only technical cookies necessary for login and language. We do not run analytics and do not use advertising cookies, which is why the website does not show a cookie bar. The embedded Twitch player may set its own cookies; it loads only after you click it.
+The website itself stores a single cookie: your choice in the cookie bar. It is necessary, so we do not need consent for it. We load the Twitch and YouTube players only after you allow them; they may then store their own cookies. We do not run analytics and do not use advertising cookies.
+
+| Cookie | Purpose | Retention period | Who stores it |
+|---|---|---|---|
+| csl_consent | your choice in the cookie bar | up to 12 months | CSL |
+| Twitch and YouTube player cookies | playing the recording, only with consent | under their own terms | Twitch, YouTube |
+
+You can change your choice at any time with the Cookies link in the website footer.
 
 ## 7. Account and data deletion
 

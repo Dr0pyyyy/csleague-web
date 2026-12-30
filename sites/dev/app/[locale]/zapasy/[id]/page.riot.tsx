@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { VideoEmbed } from '@/components/consent/VideoEmbed';
 import { Tag } from '@/components/league/tag';
 import { PreviewButton } from '@/components/riot-preview/actions';
 import { PreviewScreen, previewMetadata } from '@/components/riot-preview/preview-screen';
@@ -100,17 +101,25 @@ export default async function MatchPage(props: Props) {
 
           <aside className="wide:sticky wide:top-[98px] wide:self-start" aria-label={t('recording')}>
             <h2 className="text-[26px] leading-none text-iv">{t('recording')}</h2>
-            <div className="relative mt-3 grid h-[204px] place-items-center border-2 border-or bg-field">
-              <PreviewButton
-                message={preview('noAction')}
-                label={t('play')}
-                className="grid size-16 place-items-center bg-or text-bk transition-colors duration-150 [clip-path:polygon(10px_0,100%_0,calc(100%-10px)_100%,0_100%)] hover:bg-or-hover"
-              >
-                <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5"><path d="M2 0v20l17-10Z" fill="currentColor" /></svg>
-              </PreviewButton>
-              <p className="absolute bottom-2.5 left-3.5 text-[13px] font-semibold text-or">{duration} · {t('wholeMatch')}</p>
-            </div>
-            <p className="mt-2.5 text-[14px] text-mu">twitch.tv/csleague</p>
+            {game.recording ? (
+              <div className="mt-3">
+                <VideoEmbed video={game.recording} title={`${t('recording')}: ${a.name} – ${b.name}`} />
+              </div>
+            ) : (
+              <>
+                <div className="relative mt-3 grid h-[204px] place-items-center border-2 border-or bg-field">
+                  <PreviewButton
+                    message={preview('noAction')}
+                    label={t('play')}
+                    className="grid size-16 place-items-center bg-or text-bk transition-colors duration-150 [clip-path:polygon(10px_0,100%_0,calc(100%-10px)_100%,0_100%)] hover:bg-or-hover"
+                  >
+                    <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5"><path d="M2 0v20l17-10Z" fill="currentColor" /></svg>
+                  </PreviewButton>
+                  <p className="absolute bottom-2.5 left-3.5 text-[13px] font-semibold text-or">{duration} · {t('wholeMatch')}</p>
+                </div>
+                <p className="mt-2.5 text-[14px] text-mu">twitch.tv/csleague</p>
+              </>
+            )}
 
             {game.events && (
               <>

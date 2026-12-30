@@ -11,6 +11,7 @@ export async function DocPage({
   actions,
   info,
   after,
+  anchors,
 }: {
   doc: Doc;
   lead: string;
@@ -18,6 +19,8 @@ export async function DocPage({
   info: { label: string; name: string; contact: string };
   /** Doplněk pod kapitolou, klíč je číslo kapitoly. */
   after?: Record<string, ReactNode>;
+  /** Slovní kotva kapitoly vedle číselné, klíč je číslo kapitoly. */
+  anchors?: Record<string, string>;
 }) {
   const t = await getTranslations('doc');
   const items = doc.sections.map(({ number, title }) => {
@@ -45,7 +48,7 @@ export async function DocPage({
           </aside>
           <article className="min-w-0 pt-4 wide:pt-0">
             {doc.sections.map(({ number, title, blocks }) => (
-              <DocSection key={number} number={number!} title={title} blocks={blocks}>
+              <DocSection key={number} number={number!} title={title} blocks={blocks} anchor={anchors?.[number!]}>
                 {after?.[number!]}
               </DocSection>
             ))}
@@ -60,18 +63,20 @@ export function DocSection({
   number,
   title,
   blocks,
+  anchor,
   children,
 }: {
   number: string;
   title: string;
   blocks: Block[];
+  anchor?: string;
   children?: ReactNode;
 }) {
   const isPoints = blocks[0]?.type === 'point';
   return (
     <section id={number} aria-labelledby={`heading-${number}`} className="pt-6 pb-8 wide:-scroll-mt-4 wide:pt-10 wide:pb-9">
       <h2 id={`heading-${number}`} className="flex items-baseline gap-4 text-[28px] leading-[1.05] text-iv md:text-[34px]">
-        <span className="text-[22px] text-or">{number}</span> <span>{title}</span>
+        <span className="text-[22px] text-or">{number}</span> <span id={anchor}>{title}</span>
       </h2>
       <div className={isPoints ? 'mt-7 space-y-6' : 'mt-[18px] space-y-4'}>
         {blocks.map((block, index) => (

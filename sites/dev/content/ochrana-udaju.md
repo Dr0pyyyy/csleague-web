@@ -31,7 +31,14 @@ Máš právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpr
 
 ## 6. Cookies
 
-Používáme jen technické cookies nutné pro přihlášení a jazyk. Analytiku neměříme a reklamní cookies nepoužíváme, proto web nezobrazuje cookie lištu. Vložený Twitch přehrávač může nastavit vlastní cookies; načte se až po kliknutí.
+Web sám ukládá jedinou cookie, a to tvoji volbu v cookie liště. Je nezbytná, proto k ní souhlas nepotřebujeme. Přehrávače Twitch a YouTube načteme, až když je povolíš; potom si můžou uložit vlastní cookies. Analytiku neměříme a reklamní cookies nepoužíváme.
+
+| Cookie | Účel | Doba uchování | Kdo ji ukládá |
+|---|---|---|---|
+| csl_consent | tvoje volba v cookie liště | do 12 měsíců | CSL |
+| Cookies přehrávačů Twitch a YouTube | přehrání záznamu, jen po souhlasu | podle jejich podmínek | Twitch, YouTube |
+
+Volbu můžeš kdykoli změnit odkazem Cookies v patičce webu.
 
 ## 7. Smazání účtu a dat
 
