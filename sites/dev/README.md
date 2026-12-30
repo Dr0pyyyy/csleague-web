@@ -73,6 +73,16 @@ nohup npm run start:riot > .run/riot.log 2>&1 < /dev/null & disown
 lsof -ti tcp:4331 -sTCP:LISTEN | xargs kill    # zastavit
 ```
 
+### Zápis výsledku po zápase
+
+Náhledy čtou týmy, zápasy a výsledky z `lib/riot-preview/season.json`. Zatím jsou v něm vymyšlená data.
+
+1. Ovládací aplikace uloží po hře soubor do složky `Zápasy`.
+2. V administraci v části Výsledky a kontumace ho vyber tlačítkem „Vybrat soubor hry“. Skóre, statistiky a tabulka se dopočítají v prohlížeči, nic se neodesílá.
+3. Stáhni nový `season.json`, nahraď jím ten v repu a web znovu sestav.
+
+`season.json` smí vidět každý. Riot ID soupisek, kódy, souhlasy zástupců a log jsou zvlášť v `lib/riot-preview/admin.json`. Se skutečnými daty nesmí do repa ani jeden z těch souborů, dokud nebude hotový backend.
+
 ## Kontejner s verzí pro Riot
 
 Stejný obraz, jaký běží na serveru. Bez parametrů je to verze pro Riot:

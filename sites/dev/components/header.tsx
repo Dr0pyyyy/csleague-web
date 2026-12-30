@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { localePath } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
@@ -13,6 +13,10 @@ import { NavLink } from './nav-link';
 
 export async function Header({ locale }: { locale: Locale }) {
   const t = await getTranslations('nav');
+  // Podmínka přímo s proměnnou prostředí: na veřejném webu se okno ani nedostane do sestaveného kódu.
+  const Login = process.env.SITE_VARIANT === 'riot' ? (await import('./riot-preview/login-dialog')).LoginDialog : null;
+  const login = isRiot ? ((await getMessages()).loginDialog) : null;
+  const roles = isRiot ? (await getMessages()).league : null;
   const register = localePath('/prihlaska', locale);
   const screens = isRiot ? await getTranslations('screens') : null;
   const links = screens
@@ -37,7 +41,8 @@ export async function Header({ locale }: { locale: Locale }) {
         <nav aria-label={t('label')} className="hidden nav:block">
           <ul className={`flex font-cond text-[14px] leading-6 font-semibold tracking-[.06em] uppercase ${isRiot ? 'gap-4.5 xl:gap-7' : 'gap-5 wide:gap-8'}`}>{links}</ul>
         </nav>
-        <div className="site-header-end hidden items-center gap-5 nav:flex wide:gap-7">
+        <div className={`site-header-end hidden items-center nav:flex ${isRiot ? 'gap-3 wide:gap-6' : 'gap-5 wide:gap-7'}`}>
+          {Login && login && roles && <Login texts={login} roles={roles} locale={locale} compact />}
           <LanguageSwitch locale={locale} label={t('language')} divider className="font-cond text-[14px] font-bold tracking-[.06em]" />
           {!isRiot && (
             <Link href={register} className="btn btn-primary">
@@ -52,7 +57,10 @@ export async function Header({ locale }: { locale: Locale }) {
               {t('register')}
             </Link>
           )}
-          <LanguageSwitch locale={locale} label={t('language')} divider className="mt-6 font-cond text-[17px] font-bold tracking-[.06em]" />
+          <div className="mt-6 flex items-center gap-6">
+            {Login && login && roles && <Login texts={login} roles={roles} locale={locale} />}
+            <LanguageSwitch locale={locale} label={t('language')} divider className="font-cond text-[17px] font-bold tracking-[.06em]" />
+          </div>
         </MobileMenu>
       </div>
     </HeaderFrame>

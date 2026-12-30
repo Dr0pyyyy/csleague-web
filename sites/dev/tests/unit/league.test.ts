@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import { formatDate, formatTime, formatWeekday } from '@/lib/league/format';
+import { importGame, type ImportResult, type Season } from '@/lib/league/import-game';
 import { standings } from '@/lib/league/standings';
 import type { Match, Team } from '@/lib/league/types';
-import { adminLog, matches, registration, teams } from '@/lib/riot-preview/sample';
+import { adminLog, guardianConsents, matches, registration, rosters, seasonData, teams } from '@/lib/riot-preview/sample';
+import sampleGame from '@/lib/riot-preview/sample-game.json';
 import { CHAIN, neighbours, RIOT_MENU, SCREENS } from '@/lib/riot-preview/screens';
 import cs from '@/messages/riot-preview/cs.json';
 import en from '@/messages/riot-preview/en.json';
@@ -43,8 +45,76 @@ describe('tabulka skupiny', () => {
   });
 });
 
+describe('zápis hry z ovládací aplikace', () => {
+  type File = typeof sampleGame;
+  const file = (change: (game: File) => void = () => {}) => {
+    const copy = structuredClone(sampleGame);
+    change(copy);
+    return copy;
+  };
+  const run = (data: unknown, season: Season = seasonData) => importGame(season, rosters, data);
+  const ok = (result: ImportResult) => {
+    if ('error' in result) throw new Error(result.error);
+    return result;
+  };
+
+  test('doplní skóre, statistiky i tabulku a původní data nezmění', () => {
+    const before = JSON.stringify(seasonData);
+    const { season, match } = ok(run(file()));
+    expect(match).toMatchObject({ id: 'fk-ba', status: 'finished', score: { a: 1, b: 0 }, durationSec: 1934 });
+    expect(match.games![0]!.stats.a[0]).toEqual({ champion: 'Ornn', k: 2, d: 2, a: 9, gold: 12200 });
+    expect(standings('B', season.teams, season.matches)[0]).toMatchObject({ team: { tag: 'FK' }, wins: 1, losses: 0 });
+    expect(JSON.stringify(seasonData)).toBe(before);
+    // Do veřejného souboru se nedostane žádné Riot ID.
+    expect(JSON.stringify(season)).not.toMatch(/#TEST/);
+  });
+
+  test('prohozené strany v aplikaci výsledek nezmění', () => {
+    const { match } = ok(run(file((game) => {
+      const { A, B } = game.zapas.tymy;
+      game.zapas.tymy = { A: B, B: A };
+      game.modra = game.vitez = 'B';
+    })));
+    expect(match.score).toEqual({ a: 1, b: 0 });
+    expect(match.games![0]!.stats.b[0]!.champion).toBe('Camille');
+  });
+
+  test('stejná hra podruhé se jen přepíše', () => {
+    const { season } = ok(run(file()));
+    const again = ok(run(file((game) => { game.vitez = 'B'; }), season));
+    expect(again.replaced).toBe(true);
+    expect(again.match.games).toHaveLength(1);
+    expect(again.match.score).toEqual({ a: 0, b: 1 });
+    expect(run(file((game) => { game.id = 'jina'; }), season)).toEqual({ error: 'match', detail: 'FK – BA' });
+  });
+
+  test('Bo3 skončí až druhou výhrou', () => {
+    const series: Season = { ...seasonData, matches: seasonData.matches.map((m) => (m.id === 'fk-ba' ? { ...m, format: 'Bo3' } : m)) };
+    const first = ok(run(file(), series));
+    expect(first.match).toMatchObject({ status: 'live', score: { a: 1, b: 0 } });
+    const next = (number: number) => file((game) => { game.id = `h${number}`; game.cisloHry = number; });
+    expect(run(next(3), first.season)).toEqual({ error: 'number', detail: '3' });
+    expect(ok(run(next(2), first.season)).match).toMatchObject({ status: 'finished', score: { a: 2, b: 0 } });
+  });
+
+  test('náhradník se zapíše pod svým číslem, cizí hráč se odmítne', () => {
+    const swap = file((game) => { game.hra.modra.hraci[0]!.riotId = 'FK Sub#TEST'; });
+    expect(run(swap)).toEqual({ error: 'player', detail: 'FK Sub#TEST' });
+    const withSub = { ...rosters, 'flash-do-kamene': [...rosters['flash-do-kamene']!, 'FK Sub#TEST'] };
+    expect(ok(importGame(seasonData, withSub, swap)).match.games![0]!.stats.a[0]).toMatchObject({ player: 5 });
+  });
+
+  test('cizí, zkušební a neúplný soubor se odmítne', () => {
+    for (const data of [null, 1, [], {}, 'x', file((game) => { game.hra.modra.hraci.pop(); }), { ...file(), hra: null }]) {
+      expect(run(data)).toEqual({ error: 'file', detail: '' });
+    }
+    expect(run(file((game) => { game.demo = true; }))).toMatchObject({ error: 'excluded' });
+    expect(run(file((game) => { game.zapas.tymy.A.zkratka = 'XX'; }))).toEqual({ error: 'team', detail: 'XX' });
+  });
+});
+
 describe('testovací data pro Riot', () => {
-  const everything = JSON.stringify({ teams, matches, registration, adminLog, cs, en });
+  const everything = JSON.stringify({ teams, matches, registration, adminLog, rosters, sampleGame, cs, en });
 
   test('Riot ID a kódy jsou zjevně testovací', () => {
     expect(registration.roster).toHaveLength(5);
@@ -60,6 +130,16 @@ describe('testovací data pro Riot', () => {
     expect(everything).not.toMatch(/komentuj|commentator|@ondra|novotny_jan|production key,|produkční klíč,/i);
   });
 
+  test('soupisky v admin.json sedí se season.json', () => {
+    for (const team of teams) {
+      expect(rosters[team.slug]).toHaveLength(team.players.length);
+      team.players.forEach(({ gameName }, index) => gameName && expect(rosters[team.slug]![index]).toBe(`${gameName}#TEST`));
+      for (const index of guardianConsents[team.slug] ?? []) expect(team.players[index]).toBeDefined();
+    }
+    // Kódy a Riot ID do veřejného souboru nepatří.
+    expect(JSON.stringify(seasonData)).not.toMatch(/#TEST|TEST-CODE/);
+  });
+
   test('tým bez souhlasu nemá v datech jména', () => {
     const anonymous = teams.filter((team) => team.players.every((player) => !player.gameName));
     expect(anonymous.length).toBeGreaterThanOrEqual(1);
@@ -73,7 +153,7 @@ describe('testovací data pro Riot', () => {
   });
 
   test('statistiky zápasu sedí: zabití jedné strany jsou smrti druhé', () => {
-    const { stats } = matches.find((m) => m.game)!.game!;
+    const { stats } = matches.find((m) => m.games)!.games![0]!;
     const sum = (side: 'a' | 'b', key: 'k' | 'd') => stats[side].reduce((total, row) => total + row[key], 0);
     expect(sum('a', 'k')).toBe(sum('b', 'd'));
     expect(sum('b', 'k')).toBe(sum('a', 'd'));

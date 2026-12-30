@@ -3,6 +3,7 @@ import { SelectField, TextField } from '@/components/form/field';
 import { FlowForm } from '@/components/form/flow-form';
 import { RegistrationShell } from '@/components/form/registration-shell';
 import { PreviewButton } from '@/components/riot-preview/actions';
+import { SaveDraftButton } from '@/components/riot-preview/test-registration';
 import { previewMetadata } from '@/components/riot-preview/preview-screen';
 import { localePath } from '@/i18n/paths';
 import { pageLocale, type PageProps } from '@/lib/page-props';
@@ -21,7 +22,7 @@ export default async function RegistrationTeamPage(props: PageProps) {
   const { team } = registration;
   return (
     <RegistrationShell step={1}>
-      <FlowForm next={localePath('/prihlaska/soupiska', locale)}>
+      <FlowForm next={localePath('/prihlaska/soupiska', locale)} draft={{ 'team-name': '', 'team-tag': '' }}>
         <h2 className="h2">{t('team')}</h2>
         <div className="mt-4 grid gap-5 md:grid-cols-[1fr_140px_180px]">
           <TextField id="team-name" label={t('name')} requiredLabel={t('required')} required minLength={3} maxLength={32} defaultValue={team.name} />
@@ -48,7 +49,7 @@ export default async function RegistrationTeamPage(props: PageProps) {
         </div>
         <div className="mt-12 flex flex-wrap items-center gap-5">
           <button type="submit" className="btn btn-primary h-[52px] cursor-pointer text-[17px]">{t('toRoster')}</button>
-          <PreviewButton message={preview('noAction')} className="btn btn-ghost h-[52px] text-[17px]">{t('save')}</PreviewButton>
+          <SaveDraftButton saved={t('testSaved')} noAction={preview('noAction')}>{t('save')}</SaveDraftButton>
           <p className="text-[14px] text-dm">{t('saveHint')}</p>
         </div>
       </FlowForm>

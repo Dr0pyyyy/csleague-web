@@ -22,6 +22,19 @@ export const SCREENS = {
 } as const;
 export type Screen = keyof typeof SCREENS;
 
+/** Části administrace. Popisky jsou v messages/riot-preview → adminPage. V řetězu Předchozí a Další stojí všechny na místě Adminu. */
+export const ADMIN_SECTIONS = {
+  today: SCREENS.admin,
+  allMatches: '/admin/zapasy',
+  teams: '/admin/tymy',
+  codes: '/admin/kody',
+  results: '/admin/vysledky',
+  consents: '/admin/souhlasy',
+  accessLog: '/admin/log',
+  api: '/admin/api',
+} as const;
+export type AdminSection = keyof typeof ADMIN_SECTIONS;
+
 /** Pořadí pro Předchozí a Další. Seznam týmů stojí mimo a leží mezi zápasem a týmem. */
 export const CHAIN: Screen[] = ['login', 'registration1', 'registration2', 'registration3', 'confirm', 'consent', 'admin', 'matches', 'code', 'match', 'team'];
 

@@ -9,16 +9,20 @@ import { publicName } from '@/lib/league/view';
 import { pageLocale } from '@/lib/page-props';
 import { findTeam, matches } from '@/lib/riot-preview/sample';
 
+const ROLES = ['top', 'jungle', 'mid', 'bot', 'support'] as const;
+
 type Props = { params: Promise<{ locale: string; id: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => matches.filter((match) => match.game).map(({ id }) => ({ id }));
+export const generateStaticParams = () => matches.filter((match) => match.games).map(({ id }) => ({ id }));
 
 async function load({ params }: Props) {
   const { id } = await params;
   const match = matches.find((item) => item.id === id);
-  if (!match?.game || !match.score) notFound();
-  return { match, game: match.game, score: match.score, a: findTeam(match.teamA), b: findTeam(match.teamB) };
+  // Stránka zatím ukazuje první hru. V testovacích datech je jen Bo1, série přijdou s play-off.
+  const game = match?.games?.[0];
+  if (!match?.score || !game) notFound();
+  return { match, game, score: match.score, a: findTeam(match.teamA), b: findTeam(match.teamB) };
 }
 
 export async function generateMetadata(props: Props) {
@@ -108,20 +112,25 @@ export default async function MatchPage(props: Props) {
             </div>
             <p className="mt-2.5 text-[14px] text-mu">twitch.tv/csleague</p>
 
-            <div className="mt-6 flex items-baseline justify-between gap-4 border-b border-line pb-3">
-              <h2 className="text-[26px] leading-none text-iv">{t('timeline')}</h2>
-              <p className="text-right text-[13px] leading-4 text-dm">{t('timelineNote')}</p>
-            </div>
-            <ol>
-              {game.events.map(({ time, text, key }) => (
-                <li key={time} className="grid grid-cols-[70px_1fr] border-b border-line py-[11px] text-[14px] leading-5">
-                  <span className={`font-display text-[19px] font-black ${key ? 'text-or' : 'text-dm'}`}>{time}</span>
-                  <span className={key ? 'text-iv' : 'text-mu'}>{text[locale]}</span>
-                </li>
-              ))}
-            </ol>
+            {game.events && (
+              <>
+                <div className="mt-6 flex items-baseline justify-between gap-4 border-b border-line pb-3">
+                  <h2 className="text-[26px] leading-none text-iv">{t('timeline')}</h2>
+                  <p className="text-right text-[13px] leading-4 text-dm">{t('timelineNote')}</p>
+                </div>
+                <ol>
+                  {game.events.map(({ time, text, key }) => (
+                    <li key={time} className="grid grid-cols-[70px_1fr] border-b border-line py-[11px] text-[14px] leading-5">
+                      <span className={`font-display text-[19px] font-black ${key ? 'text-or' : 'text-dm'}`}>{time}</span>
+                      <span className={key ? 'text-iv' : 'text-mu'}>{text[locale]}</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
             <p className="mt-3 text-[13px] leading-4 text-dm">
-              {t('admin')}: {match.admin} · {game.adminNote[locale]}
+              {t('admin')}: {match.admin}
+              {game.adminNote && ` · ${game.adminNote[locale]}`}
             </p>
           </aside>
         </div>
@@ -172,14 +181,15 @@ async function Stats({ team, stats, locale, win }: { team: Team; stats: PlayerSt
             </tr>
           </thead>
           <tbody>
-            {stats.map((row, index) => {
+            {stats.map((row, position) => {
+              const index = row.player ?? position;
               const player = team.players[index]!;
               return (
-                <tr key={player.role} className="border-b border-line text-mu">
+                <tr key={position} className="border-b border-line text-mu">
                   <th scope="row" className={`${cell} text-[16px] font-normal ${player.gameName ? 'text-iv' : 'text-dm'}`}>
                     {publicName(team.players, index, league('player'))}
                   </th>
-                  <td className={cell}>{league(player.role)}</td>
+                  <td className={cell}>{league(ROLES[position]!)}</td>
                   <td className={`${cell} text-iv`}>{row.champion}</td>
                   <td className={cell}>{row.k} / {row.d} / {row.a}</td>
                   <td className={cell}>{formatGold(row.gold, locale)}</td>

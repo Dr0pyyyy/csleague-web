@@ -23,17 +23,20 @@ export type Team = {
   players: Player[];
 };
 
-export type PlayerStats = { champion: string; k: number; d: number; a: number; gold: number };
+export type PlayerStats = { champion: string; k: number; d: number; a: number; gold: number; /** Pořadí na soupisce, když nehrál základní hráč své role. */ player?: number };
 export type MatchEvent = { time: string; text: Localized; key?: boolean };
 
 export type Game = {
+  /** Označení hry z ovládací aplikace. Stejná hra nahraná znovu se podle něj jen přepíše. */
+  appId?: string;
   durationSec: number;
   winner: 'a' | 'b';
   bans: { a: number; b: number };
   /** Pět hráčů v pořadí Top, Jungle, Mid, Bot, Support. */
   stats: { a: PlayerStats[]; b: PlayerStats[] };
-  events: MatchEvent[];
-  adminNote: Localized;
+  /** Průběh a poznámku dopisuje admin, z aplikace nepřijdou. */
+  events?: MatchEvent[];
+  adminNote?: Localized;
 };
 
 export type Match = {
@@ -48,6 +51,9 @@ export type Match = {
   liveClock?: string;
   admin: string;
   durationSec?: number;
-  game?: Game;
+  /** Odehrané hry v pořadí. Zápas bez statistik je nemá. */
+  games?: Game[];
+  /** Tým, který zápas kontumoval. Zapisuje se jako výhra soupeře 1 : 0 bez herních dat (pravidlo 5.1). */
+  forfeit?: 'a' | 'b';
   code?: { value: string; generatedAt?: string };
 };

@@ -30,6 +30,13 @@ export const PREVIEW_ROUTES = {
   '/souhlas/[token]': '/consent/[token]',
   '/prihlaseni': '/login',
   '/admin': '/admin',
+  '/admin/zapasy': '/admin/matches',
+  '/admin/tymy': '/admin/teams',
+  '/admin/kody': '/admin/codes',
+  '/admin/vysledky': '/admin/results',
+  '/admin/souhlasy': '/admin/consents',
+  '/admin/log': '/admin/log',
+  '/admin/api': '/admin/api',
 } as const;
 
 /** Zkratky, které jen přesměrují na kotvu úvodní stránky. */
