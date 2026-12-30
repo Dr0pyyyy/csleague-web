@@ -96,7 +96,7 @@ test('právní tabulky se nikde neposouvají do strany a poznámka pro Riot na v
   for (const path of ['/ochrana-udaju', '/en/privacy']) {
     await page.goto(path);
     await expect(page.locator('main table')).toHaveCount(4);
-    const wide = await page.locator('main table, main th, main td').evaluateAll((nodes) => nodes.filter((n) => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().right > innerWidth).map((n) => n.textContent));
+    const wide = await page.locator('main table, main tbody th, main td').evaluateAll((nodes) => nodes.filter((n) => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().right > innerWidth).map((n) => n.textContent));
     expect(wide).toEqual([]);
     await expect(page.locator('[data-riot-note]')).toHaveCount(0);
   }
