@@ -9,7 +9,7 @@ import baseCs from '@/messages/cs.json';
 import baseEn from '@/messages/en.json';
 import riotCs from '@/messages/riot-preview/cs.json';
 import riotEn from '@/messages/riot-preview/en.json';
-import { findCzech, sourceLines } from '../source';
+import { findCzech, findInformal, sourceLines } from '../source';
 
 const cs = { ...baseCs, ...riotCs };
 const en = { ...baseEn, ...riotEn };
@@ -119,6 +119,15 @@ describe('texty rozhraní', () => {
       // „Česká verze“ je název odkazu na druhý jazyk.
       if (key !== 'doc.otherLanguage') expect(findCzech(text), key).toBeNull();
     }
+  });
+
+  test('české texty vykají', () => {
+    for (const text of ['Vyber roli', 'Kód ti pošleme', 'Vypadl jsi?', 'Tady vidíš stav', 'Tvoje role', 'Ty']) expect(findInformal(text), text).not.toBeNull();
+    for (const text of ['Vyberte roli', 'Prokážete, že je váš', 'Výběr ty týmy nemění']) expect(findInformal(text), text).toBeNull();
+    for (const [key, text] of czech) expect(findInformal(text), key).toBeNull();
+    for (const { id, cs: entry } of timeline) expect(findInformal(`${entry.title} ${entry.text}`), id).toBeNull();
+    // Právní texty tu nejsou, mají vlastní schválené znění.
+    for (const line of sourceLines('kdo-jsme.md')) expect(findInformal(line), line).toBeNull();
   });
 
   test('texty mají stejné značky a proměnné', () => {

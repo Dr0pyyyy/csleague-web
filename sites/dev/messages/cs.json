@@ -52,7 +52,7 @@
   },
   "rules": { "lead": "Celá pravidla na jedné stránce. Každý bod má číslo, na které se dá odkázat při sporu. Změny oznamujeme na Discordu." },
   "terms": { "lead": "Co platí pro používání webu, registraci týmu a účast v soutěžích CSL. Psáno srozumitelně; závazné znění je totéž." },
-  "privacy": { "lead": "Co o tobě ukládáme, proč, jak dlouho a jak to smažeš. Psáno tak, aby to šlo přečíst bez právníka; závazné znění je totéž." },
+  "privacy": { "lead": "Co o vás ukládáme, proč, jak dlouho a jak to smazat. Psáno tak, aby to šlo přečíst bez právníka; závazné znění je totéž." },
   "contact": {
     "title": "Pořadatel a kontakt",
     "lead": "Kdo ligu provozuje, kdo odpovídá za data a kam psát.",
@@ -67,7 +67,7 @@
     "controller": "Správce osobních údajů",
     "controllerValue": "Adam Koutný, <email></email>",
     "write": "Kam psát",
-    "writeLead": "Dotazy k zápasům řeš na Discordu, všechno ostatní e-mailem.",
+    "writeLead": "Dotazy k zápasům řešte na Discordu, všechno ostatní e-mailem.",
     "email": "E-mail",
     "emailValue": "<email></email> – odpovídáme do 2 pracovních dnů",
     "discord": "Discord",
