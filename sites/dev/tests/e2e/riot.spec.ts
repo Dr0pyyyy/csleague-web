@@ -593,7 +593,7 @@ for (const locale of LOCALES) {
 
 for (const locale of LOCALES) {
   test(`lobby ${locale}: oranžový rámeček s odpočtem, ready check, kód a návrat do zápasu`, async ({ page, context, browserName }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(120_000);
     if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     const t = texts[locale].lobbyPage;
     const status = texts[locale].lobbyStatus;
@@ -661,13 +661,34 @@ for (const locale of LOCALES) {
 
     // Bo3: druhá hra má nový kód, po dvou výhrách je konec.
     const name = 'Praha Phantoms';
-    await press(t.testWin.replace('$', name));
+    await press(t.testEnd.replace('$', name));
+    await expect(lobby).toHaveAttribute('data-lobby', 'loading');
+    await expect(page.locator('h1')).toContainText('0 : 0');
+    await press(t.testMissing);
+    await expect(lobby.getByRole('button', { name: t.upload })).toBeVisible();
+    await press(t.testArrived);
     await expect(page.locator('h1')).toContainText('1 : 0');
+    await expect(lobby.getByRole('heading', { level: 2 })).toHaveText(t.wonGame.replace('$', name).replace('#', '1'));
+    await expect(lobby).toHaveAttribute('data-joining', 'true');
+    await expect(lobby.locator('[data-timer]')).toHaveText(/^(5:00|4:5\d)$/);
+    await expect(page.locator('[data-results] table:visible')).toHaveCount(2);
+    await axe();
+    await press(t.testSkip);
+    await press(t.ready);
+    await expect(lobby).toHaveAttribute('data-lobby', 'start', { timeout: 15_000 });
     await press(t.start, 2);
     await press(t.show);
     await expect(code).toHaveText('TEST-CODE-PP-VV-G2');
     await press(t.testWin.replace('$', name), 2);
-    await expect(lobby.getByRole('heading', { level: 2 })).toHaveText(t.overTitle.replace('#', name));
+    await expect(lobby.getByRole('heading', { level: 2 })).toHaveText(t.overTitle.replace('#', name), { timeout: 10_000 });
+    await expect(page.locator('h1')).toContainText('2 : 0');
+    await expect(page.locator('[data-results] > section')).toHaveCount(2);
+    await axe();
+
+    // Vítěz je hned v semifinále pavouka i v rozpisu.
+    await lobby.getByRole('link', { name: t.showBracket }).click();
+    await expect(page.locator('[data-node=sf-2]')).toContainText(name);
+    await page.goBack();
     await press(t.testReset);
     await expect(lobby).toHaveAttribute('data-lobby', 'open');
     expect(sent).toEqual([]);

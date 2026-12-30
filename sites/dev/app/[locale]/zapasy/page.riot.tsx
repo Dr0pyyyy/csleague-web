@@ -98,7 +98,7 @@ async function bracketRounds(locale: Locale): Promise<BracketRound[]> {
             const label = await stageName(match, locale);
             const won = winner(match);
             const side = async (key: 'a' | 'b') => {
-              const team = await matchSide(match, key, findTeam, locale);
+              const team = await matchSide(match, key, findTeam, locale, matches);
               return { ...team, score: match.score ? `${match.score[key]}` : '–', lost: !!won && won !== team.slug };
             };
             const when = `${formatWeekday(match.scheduledAt, locale)} ${formatDate(match.scheduledAt, locale, false)} · ${formatTime(match.scheduledAt)}`;
@@ -130,7 +130,7 @@ async function Schedule({ title, timezone, matches: list, locale }: { title: str
         key,
         title: `${formatWeekday(date, locale)} ${formatDate(date, locale)}`,
         note: phase === 'swiss' ? await stageName(inDay[0]!, locale) : league(phase),
-        rows: await Promise.all(inDay.map((match) => matchRow(match, findTeam, locale))),
+        rows: await Promise.all(inDay.map((match) => matchRow(match, findTeam, locale, undefined, matches))),
       };
     }),
   );

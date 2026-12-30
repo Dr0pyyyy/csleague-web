@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { LiveDot } from './live-dot';
 import type { MatchSide } from './match-row';
-import { LobbyStatus, lobbyAction, type LobbyLabels } from '@/components/riot-preview/lobby-status';
+import { Advancing, LobbyStatus, lobbyAction, type LobbyLabels } from '@/components/riot-preview/lobby-status';
 import { useLobby } from '@/lib/riot-preview/test-lobby';
 import { Segmented } from './segmented';
 import { Tag } from './tag';
@@ -249,13 +249,14 @@ function Node({ node, left, top }: { node: BracketNode; left: number; top: numbe
   const lobby = useLobby(!!node.lobby);
   const joining = !!node.lobby && lobby.joining;
   const action = node.lobby && lobbyAction(lobby, node.lobby);
+  const lost = (index: number, row: Row) => (node.lobby ? !!lobby.winner && lobby.winner !== (index ? 'b' : 'a') : row.lost);
   return (
     <div role="group" aria-label={node.label} data-node={node.id} className="absolute" style={{ left, top, width: BOX.width }}>
       <div data-joining={joining} className={`bg-bk2 ${joining ? 'border-2 border-or' : `border ${node.live ? 'border-red' : 'border-line2'}`}`} style={{ height: BOX.height }}>
         {node.rows.map((row, index) => (
           <div key={index} className={`flex h-[43px] items-center justify-between gap-3 pr-4 pl-3 ${index ? 'border-t border-line' : ''}`}>
-            <Name row={row} />
-            <span className={`font-display text-[24px] leading-none font-black ${row.lost ? 'text-dm' : 'text-iv'}`}>{node.lobby ? lobby.score[index ? 'b' : 'a'] : row.score}</span>
+            <Name row={{ ...row, lost: lost(index, row) }} />
+            <span className={`font-display text-[24px] leading-none font-black ${lost(index, row) ? 'text-dm' : 'text-iv'}`}>{node.lobby ? lobby.score[index ? 'b' : 'a'] : row.score}</span>
           </div>
         ))}
       </div>
@@ -267,7 +268,8 @@ function Node({ node, left, top }: { node: BracketNode; left: number; top: numbe
   );
 }
 
-function Name({ row: { slug, name, tag, lost } }: { row: Row }): ReactNode {
+function Name({ row: { slug, name, tag, from, lost } }: { row: Omit<Row, 'score'> }): ReactNode {
+  if (from) return <Advancing a={<Name row={{ ...from.a, lost }} />} b={<Name row={{ ...from.b, lost }} />}><Name row={{ name, lost }} /></Advancing>;
   if (!tag) return <span className="text-[15px] text-dm">{name}</span>;
   return (
     <TeamButton slug={slug} className={`flex h-[42px] items-center gap-2.5 font-display text-[21px] leading-none font-black uppercase ${lost ? 'text-dm' : 'text-iv'}`}>

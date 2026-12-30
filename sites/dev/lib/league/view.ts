@@ -23,7 +23,7 @@ export async function stageName({ phase, round, slot }: Pick<Match, 'phase' | 'r
 }
 
 /** Tým v zápase, nebo „Vítěz čtvrtfinále 2“, dokud se neví, kdo postoupí. */
-export async function matchSide(match: Match, side: 'a' | 'b', findTeam: (slug: string) => Team, locale: Locale): Promise<MatchSide> {
+export async function matchSide(match: Match, side: 'a' | 'b', findTeam: (slug: string) => Team, locale: Locale, matches: Match[] = []): Promise<MatchSide> {
   const slug = side === 'a' ? match.teamA : match.teamB;
   if (slug) {
     const { name, tag } = findTeam(slug);
@@ -31,13 +31,15 @@ export async function matchSide(match: Match, side: 'a' | 'b', findTeam: (slug: 
   }
   const t = await getTranslations({ locale, namespace: 'league' });
   const from = feeder(match.phase, match.slot ?? 1, side);
-  return { name: from ? t(from.phase === 'quarterfinal' ? 'quarterfinalWinner' : 'semifinalWinner', { slot: from.slot }) : t('undecided') };
+  const lobby = from && matches.find((item) => item.lobby && item.phase === from.phase && item.slot === from.slot);
+  const teams = lobby && { a: await matchSide(lobby, 'a', findTeam, locale), b: await matchSide(lobby, 'b', findTeam, locale) };
+  return { ...(teams && { from: teams }), name: from ? t(from.phase === 'quarterfinal' ? 'quarterfinalWinner' : 'semifinalWinner', { slot: from.slot }) : t('undecided') };
 }
 
 /** Stav lobby v rozpisu, pavouku a na stránce zápasu. Znak # nahradí odpočet nebo číslo hry. */
 export async function lobbyLabels(locale: Locale): Promise<LobbyLabels> {
   const t = await getTranslations({ locale, namespace: 'lobbyStatus' });
-  return { open: t('open'), ready: t('ready'), failed: t('failed'), start: t('start'), live: t('live'), over: t('over'), join: t('join'), back: t('back'), again: t('again') };
+  return { open: t('open'), ready: t('ready'), failed: t('failed'), start: t('start'), live: t('live'), loading: t('loading'), missing: t('missing'), break: t('break'), over: t('over'), join: t('join'), back: t('back'), again: t('again') };
 }
 
 /** Řádek zápasu pro rozpis nebo pro stránku týmu, kde je místo času den. */
@@ -46,10 +48,11 @@ export async function matchRow(
   findTeam: (slug: string) => Team,
   locale: Locale,
   forTeam?: string,
+  matches?: Match[],
 ): Promise<MatchRowView> {
   const t = await getTranslations({ locale, namespace: 'league' });
   const { scheduledAt, status, score, durationSec } = match;
-  const [a, b] = await Promise.all((['a', 'b'] as const).map((side) => matchSide(match, side, findTeam, locale)));
+  const [a, b] = await Promise.all((['a', 'b'] as const).map((side) => matchSide(match, side, findTeam, locale, matches)));
   let text = t('scheduled');
   if (status === 'live') text = [t('live'), match.liveClock].filter(Boolean).join(' · ');
   if (status === 'scheduled' && forTeam) text = `${formatDate(scheduledAt, locale)} · ${formatTime(scheduledAt)}`;

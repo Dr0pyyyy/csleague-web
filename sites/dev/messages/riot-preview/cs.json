@@ -435,7 +435,10 @@
     "over": "Odehráno",
     "join": "Vstoupit do lobby",
     "back": "Zpět do lobby",
-    "again": "Připojit se znovu"
+    "again": "Připojit se znovu",
+    "loading": "Hra # skončila",
+    "missing": "Čeká se na výsledek",
+    "break": "Další hra za #"
   },
   "lobbyPage": {
     "openTitle": "Lobby je otevřené",
@@ -483,6 +486,20 @@
     "testDrop": "Vypadnout ze zápasu",
     "testRepeat": "Zopakovat ready check",
     "testWin": "Hru # vyhrál tým $",
-    "testReset": "Začít znovu"
+    "testReset": "Začít znovu",
+    "overText": "Tým postupuje do dalšího kola. Pavouk i rozpis se hned aktualizují.",
+    "nextMatch": "Další zápas",
+    "showBracket": "Ukázat pavouka",
+    "loadingTitle": "Hra # skončila",
+    "loadingText": "Načítá se výsledek a statistiky hráčů. Nikdo nemusí nic zapisovat.",
+    "missingTitle": "Výsledek hry # nedorazil",
+    "missingText": "Když tu nebude do 10 minut, kapitán vítězného týmu nahraje screenshot výsledkové obrazovky a výsledek zapíše admin zápasu.",
+    "upload": "Nahrát screenshot výsledku",
+    "wonGame": "Hru # vyhrál tým $",
+    "breakLabel": "do ready checku na hru #",
+    "breakText": "Dej si pauzu a vrať se, než odpočet doběhne. Další hra dostane nový kód.",
+    "testEnd": "Ukončit hru 1: vyhrál tým $",
+    "testMissing": "Výsledek nedorazí",
+    "testArrived": "Výsledek dorazil"
   }
 }

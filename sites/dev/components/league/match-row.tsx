@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { LobbyRow, LobbyScore, LobbyStatus, type LobbyLabels } from '@/components/riot-preview/lobby-status';
+import type { ReactNode } from 'react';
+import { Advancing, LobbyRow, LobbyScore, LobbyStatus, type LobbyLabels } from '@/components/riot-preview/lobby-status';
 import { LiveDot } from './live-dot';
 import { Tag } from './tag';
 import { TeamButton } from './team-panel';
 
 /** Tým v zápase. Bez slug a tagu je to budoucí vítěz jiného zápasu. */
-export type MatchSide = { slug?: string; name: string; tag?: string };
+export type MatchSide = { slug?: string; name: string; tag?: string; /** Týmy zápasu s otevřeným lobby, ze kterého sem jeden postoupí. */ from?: { a: MatchSide; b: MatchSide } };
 
 export type MatchRowView = {
   id: string;
@@ -53,7 +54,8 @@ export function MatchRow({ match }: { match: MatchRowView }) {
   return lobby ? <LobbyRow className={className}>{content}</LobbyRow> : <li className={className}>{content}</li>;
 }
 
-function TeamName({ slug, name, tag, side }: MatchSide & { side: 'a' | 'b' }) {
+function TeamName({ slug, name, tag, from, side }: MatchSide & { side: 'a' | 'b' }): ReactNode {
+  if (from) return <Advancing a={<TeamName {...from.a} side={side} />} b={<TeamName {...from.b} side={side} />}><TeamName name={name} side={side} /></Advancing>;
   return (
     <p className={`flex ${side === 'a' ? 'justify-end text-right' : ''}`}>
       <TeamButton

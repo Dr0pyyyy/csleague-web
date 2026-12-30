@@ -435,7 +435,10 @@
     "over": "Finished",
     "join": "Join lobby",
     "back": "Back to lobby",
-    "again": "Join again"
+    "again": "Join again",
+    "loading": "Game # is over",
+    "missing": "Waiting for the result",
+    "break": "Next game in #"
   },
   "lobbyPage": {
     "openTitle": "The lobby is open",
@@ -483,6 +486,20 @@
     "testDrop": "Drop out of the match",
     "testRepeat": "Repeat the ready check",
     "testWin": "$ win game #",
-    "testReset": "Start over"
+    "testReset": "Start over",
+    "overText": "The team advances to the next round. The bracket and the match list are updated straight away.",
+    "nextMatch": "Next match",
+    "showBracket": "Show the bracket",
+    "loadingTitle": "Game # is over",
+    "loadingText": "Loading the result and the player statistics. Nobody has to enter anything.",
+    "missingTitle": "The result of game # has not arrived",
+    "missingText": "If it is not here within 10 minutes, the captain of the winning team uploads a screenshot of the results screen and the match admin enters the result.",
+    "upload": "Upload result screenshot",
+    "wonGame": "$ won game #",
+    "breakLabel": "until the ready check for game #",
+    "breakText": "Take a break and come back before the countdown ends. The next game gets a new code.",
+    "testEnd": "End game 1: $ win",
+    "testMissing": "The result does not arrive",
+    "testArrived": "The result arrived"
   }
 }

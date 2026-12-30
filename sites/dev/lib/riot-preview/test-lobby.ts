@@ -7,20 +7,25 @@ import { useTestSession } from './test-session';
  * Zkušební lobby zápasu PP – VV. Nic se neposílá na server: čas, ostatní hráči i kód jsou vymyšlení a stav je jen v téhle
  * kartě prohlížeče. Ve skutečné verzi drží stav, odpočet i kód server.
  */
-export type LobbyPhase = 'open' | 'ready' | 'failed' | 'start' | 'live' | 'over';
+export type LobbyPhase = 'open' | 'ready' | 'failed' | 'start' | 'live' | 'loading' | 'missing' | 'break' | 'over';
 type Lobby = {
   phase: LobbyPhase;
-  /** Konec odpočtu: zavření lobby, nebo konec ready checku. */
+  /** Konec odpočtu: zavření lobby, ready check, pauza mezi hrami nebo načítání výsledku. */
   deadline: number;
   /** Místa zkušebních hráčů, kteří do lobby vstoupili a kteří potvrdili připravenost. */
   joined: string[];
   confirmed: string[];
   wins: ('a' | 'b')[];
+  /** Vítěz dohrané hry, dokud výsledek nedorazí. */
+  pending?: 'a' | 'b';
 };
 
 /** „Teď“ je v náhledu 18:45 a zápas začíná v 19:00. */
 export const OPEN_SECONDS = 15 * 60;
 export const READY_SECONDS = 60;
+/** Pauza mezi hrami série. Délku zatím nikdo neschválil, je to návrh. */
+export const BREAK_SECONDS = 5 * 60;
+const LOADING_SECONDS = 3;
 const WINS_NEEDED = 2;
 const KEY = 'csl:test-lobby';
 
@@ -74,7 +79,9 @@ const isReady = (lobby: Lobby, slot: string, seconds: number) =>
 function tick() {
   const lobby = read();
   const seconds = left(lobby, Date.now());
-  if (lobby.phase === 'open' && !seconds) {
+  if (lobby.phase === 'loading' && !seconds) resultArrived();
+  else if (lobby.phase === 'break' && !seconds) startCheck();
+  else if (lobby.phase === 'open' && !seconds) {
     if (lobby.joined.length) startCheck();
     else write({ ...lobby, phase: 'failed' }, false);
   } else if (lobby.phase === 'ready') {
@@ -90,10 +97,15 @@ export const confirmReady = (slot: string) => {
   tick();
 };
 export const startGame = () => write({ ...read(), phase: 'live' });
-export function finishGame(winner: 'a' | 'b') {
-  const lobby = read();
-  const wins = [...lobby.wins, winner];
-  write({ ...lobby, wins, phase: wins.filter((side) => side === winner).length >= WINS_NEEDED ? 'over' : 'start' });
+/** Konec hry: výsledek se chvíli načítá, stejně jako bude z Riot API. */
+export const finishGame = (winner: 'a' | 'b') => write({ ...read(), phase: 'loading', pending: winner, deadline: Date.now() + LOADING_SECONDS * 1000 });
+export const loseResult = () => write({ ...read(), phase: 'missing' });
+export function resultArrived() {
+  const { pending, ...lobby } = read();
+  if (!pending) return;
+  const wins = [...lobby.wins, pending];
+  const over = wins.filter((side) => side === pending).length >= WINS_NEEDED;
+  write({ ...lobby, wins, phase: over ? 'over' : 'break', deadline: Date.now() + BREAK_SECONDS * 1000, confirmed: [] });
 }
 export const resetLobby = () => write(fresh(), false);
 
@@ -117,7 +129,7 @@ export function useLobby(enabled = true) {
   }, [enabled]);
   return useMemo(() => {
     const phase = lobby?.phase ?? 'open';
-    const seconds = lobby && now ? Math.min(left(lobby, now), phase === 'ready' ? READY_SECONDS : OPEN_SECONDS) : OPEN_SECONDS;
+    const seconds = lobby && now ? Math.min(left(lobby, now), phase === 'ready' ? READY_SECONDS : phase === 'break' ? BREAK_SECONDS : OPEN_SECONDS) : OPEN_SECONDS;
     const wins = lobby?.wins ?? [];
     const seat = session?.riot ? SEATS[session.riot] : undefined;
     return {
@@ -127,8 +139,11 @@ export function useLobby(enabled = true) {
       confirmed: !!seat && !!lobby?.confirmed.includes(seat),
       time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,
       /** Do zápasu se právě vstupuje, proto má oranžový rámeček. */
-      joining: phase === 'open' || phase === 'ready',
+      joining: phase === 'open' || phase === 'break' || phase === 'ready',
       game: Math.min(wins.length + 1, 3),
+      wins,
+      /** Vítěz celého zápasu, zapíše se do dalšího kola pavouka. */
+      winner: phase === 'over' ? wins.at(-1) : undefined,
       score: { a: wins.filter((side) => side === 'a').length, b: wins.filter((side) => side === 'b').length },
       present: (slot: string) => (slot === seat || lobby?.joined.includes(slot) ? !!lobby?.joined.includes(slot) : OPEN_SECONDS - seconds >= ARRIVES[SLOTS.indexOf(slot)]!),
       ready: (slot: string) => !!lobby && isReady(lobby, slot, seconds),

@@ -9,10 +9,13 @@ import { PreviewButton } from '@/components/riot-preview/actions';
 import { Lobby, type LobbySide } from '@/components/riot-preview/lobby';
 import { LobbyScore, LobbyStatus } from '@/components/riot-preview/lobby-status';
 import { PreviewScreen, previewMetadata } from '@/components/riot-preview/preview-screen';
+import { anchorId, localePath } from '@/i18n/paths';
 import { formatDate, formatDuration, formatGold, formatTime, formatWeekday } from '@/lib/league/format';
 import type { Game, PlayerStats, Team } from '@/lib/league/types';
 import { lobbyLabels, publicName, stageName } from '@/lib/league/view';
+import { feeder } from '@/lib/league/bracket';
 import { pageLocale } from '@/lib/page-props';
+import lobbyGames from '@/lib/riot-preview/lobby-games.json';
 import { findTeam, matches } from '@/lib/riot-preview/sample';
 
 const ROLES = ['top', 'jungle', 'mid', 'bot', 'support'] as const;
@@ -50,13 +53,33 @@ export default async function MatchPage(props: Props) {
       tag: team.tag,
       players: ROLES.map((role, index) => ({ role: league(role), name: publicName(team.players, index, league('player')) })),
     });
+    const next = matches.find((item) => (['a', 'b'] as const).some((key) => {
+      const from = feeder(item.phase, item.slot ?? 0, key);
+      return from?.phase === match.phase && from.slot === match.slot;
+    }));
     const messages = (await getMessages()) as { lobbyPage: ComponentProps<typeof Lobby>['texts'] };
     return (
       <PreviewScreen screen="matches" className="md:pt-9!">
         <div className="wrap">
           <MatchHeader note={note} a={a} b={b} score={<LobbyScore />} status={<LobbyStatus texts={await lobbyLabels(locale)} />} />
           <div className="mx-auto mt-10 max-w-[980px] md:mt-14">
-            <Lobby texts={messages.lobbyPage} code={`TEST-CODE-${match.id.toUpperCase()}`} sides={{ a: side(a), b: side(b) }} />
+            <Lobby
+              results={lobbyGames.map((game, index) => {
+                const label = (team: Team) => t('game', { number: index + 1, tag: team.tag, time: formatDuration(game.durationSec) });
+                const stats = (won: 'a' | 'b') => (
+                  <>
+                    <Stats team={a} stats={won === 'a' ? game.win : game.lose} locale={locale} win={won === 'a'} />
+                    <Stats team={b} stats={won === 'b' ? game.win : game.lose} locale={locale} win={won === 'b'} />
+                    <p className="mt-6 text-[14px] leading-[21px] text-dm">{t('consentNote')}</p>
+                  </>
+                );
+                return { a: { label: label(a), content: stats('a') }, b: { label: label(b), content: stats('b') } };
+              })}
+              gamesLabel={t('games')}
+              next={next && `${formatWeekday(next.scheduledAt, locale)} ${formatDate(next.scheduledAt, locale)} · ${formatTime(next.scheduledAt)} CET · ${next.format}`}
+              bracket={`${localePath('/zapasy', locale)}#${anchorId('playoff', locale)}`}
+              noAction={preview('noAction')}
+              texts={messages.lobbyPage} code={`TEST-CODE-${match.id.toUpperCase()}`} sides={{ a: side(a), b: side(b) }} />
           </div>
         </div>
       </PreviewScreen>

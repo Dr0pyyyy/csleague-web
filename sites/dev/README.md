@@ -81,7 +81,7 @@ Náhledy čtou týmy, zápasy a výsledky z `lib/riot-preview/season.json`. Zat�
 2. V administraci v části Výsledky a kontumace ho vyber tlačítkem „Vybrat soubor hry“. Skóre, statistiky a tabulka se dopočítají v prohlížeči, nic se neodesílá.
 3. Stáhni nový `season.json`, nahraď jím ten v repu a web znovu sestav.
 
-Lobby zápasu PP – VV se zkouší přímo na stránce zápasu: přihlas se jako TEST (hraje za PP) nebo TEST2 (za VV), vstup do lobby, potvrď ready check a spusť hru. Odpočet, ostatní hráči i kód jsou vymyšlení (`lib/riot-preview/test-lobby.ts`).
+Lobby zápasu PP – VV se zkouší přímo na stránce zápasu: přihlas se jako TEST (hraje za PP) nebo TEST2 (za VV), vstup do lobby, potvrď ready check a spusť hru. Po hře se načte výsledek se statistikami, začne pětiminutová pauza (délka je návrh) a po dvou výhrách vítěz postoupí v pavouku. Odpočet, ostatní hráči, kód i výsledky (`lobby-games.json`) jsou vymyšlené (`lib/riot-preview/test-lobby.ts`).
 
 `season.json` smí vidět každý. Riot ID soupisek, kódy, souhlasy zástupců a log jsou zvlášť v `lib/riot-preview/admin.json`. Se skutečnými daty nesmí do repa ani jeden z těch souborů, dokud nebude hotový backend.
 

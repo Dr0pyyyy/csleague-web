@@ -4,12 +4,12 @@ import type { ReactNode } from 'react';
 import { LiveDot } from '@/components/league/live-dot';
 import { useLobby } from '@/lib/riot-preview/test-lobby';
 
-export type LobbyLabels = Record<'open' | 'ready' | 'failed' | 'start' | 'live' | 'over' | 'join' | 'back' | 'again', string>;
+export type LobbyLabels = Record<'open' | 'ready' | 'failed' | 'start' | 'live' | 'loading' | 'missing' | 'break' | 'over' | 'join' | 'back' | 'again', string>;
 type State = ReturnType<typeof useLobby>;
 
 /** „Lobby · 14:32“, „Ready check · 0:41“ nebo „Živě · hra 1“. */
 export function lobbyLabel({ phase, time, game }: State, t: LobbyLabels): string {
-  return t[phase].replace('#', phase === 'open' || phase === 'ready' ? time : `${game}`);
+  return t[phase].replace('#', phase === 'open' || phase === 'ready' || phase === 'break' ? time : `${game}`);
 }
 
 /** Tlačítko pro hráče jednoho z obou týmů. Ostatní ho nevidí. */
@@ -32,6 +32,12 @@ export function LobbyStatus({ texts }: { texts: LobbyLabels }) {
 export function LobbyScore() {
   const { score } = useLobby();
   return <>{score.a} : {score.b}</>;
+}
+
+/** Místo „Vítěz čtvrtfinále 3“ ukáže tým, který postoupil z lobby. */
+export function Advancing({ a, b, children }: { a: ReactNode; b: ReactNode; children: ReactNode }) {
+  const { winner } = useLobby();
+  return winner ? (winner === 'a' ? a : b) : children;
 }
 
 /** Řádek zápasu, který má oranžový rámeček, dokud se do lobby vstupuje. */
