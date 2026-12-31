@@ -152,7 +152,6 @@ export default async function MatchPage(props: Props) {
                 </PreviewButton>
                 <p className="absolute bottom-2.5 left-3.5 text-[13px] font-semibold text-or">{formatDuration(game.durationSec)} · {t(match.format === 'Bo1' ? 'wholeMatch' : 'wholeGame')}</p>
               </div>
-              <p className="mt-2.5 text-[14px] text-mu">twitch.tv/csleague</p>
             </>
           )}
 

@@ -49,7 +49,7 @@ export function SelectField({
   );
 }
 
-export function CheckField({ id, label, hint, ...input }: { id: string; label: ReactNode; hint?: string } & Omit<ComponentProps<'input'>, 'id' | 'className'>) {
+export function CheckField({ id, label, hint, ...input }: { id: string; label: ReactNode; hint?: ReactNode } & Omit<ComponentProps<'input'>, 'id' | 'className'>) {
   return (
     <div className="flex gap-3.5">
       <span className="relative mt-0.5 size-[22px] shrink-0">

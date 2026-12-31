@@ -21,7 +21,6 @@ export default async function ContactPage(props: PageProps) {
       {EMAIL}
     </a>
   );
-  // Účty na sítích jsou záměrně jen text, ne odkazy. Neměnit bez Adama.
   return (
     <Main>
       <div className="wrap">
@@ -43,7 +42,6 @@ export default async function ContactPage(props: PageProps) {
             rows={[
               [t('email'), t.rich('emailValue', { email })],
               [t('discord'), t('discordValue')],
-              [t('social'), t('socialValue')],
               [t('partners'), t.rich('partnersValue', { email })],
             ]}
           />
