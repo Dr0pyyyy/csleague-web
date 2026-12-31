@@ -503,6 +503,8 @@
     "rules": "Seznámil(a) jsem se s <rules>Pravidly turnajů CSL</rules> a s <sheet>listem turnaje {tournament}</sheet> a budu je dodržovat.",
     "public": "Beru na vědomí, že se zápasy vysílají a archivují a že Pořadatel zveřejňuje moje jméno a příjmení, herní jméno, tým, roli, výsledky, aktuální rank a statistiky ze zápasů CSL (například šampiony, K/D/A a zlato), a to během turnaje i mimo něj, v profilu i v tabulkách hráčů. Při vyloučení zveřejní moje herní jméno a délku trestu. <what>Co přesně se zveřejňuje</what>",
     "publicNote": "Rank a statistiky se zveřejňují u všech hráčů, aby byla soutěž srozumitelná a zachovala se její historie. Podoba snímaná kamerou a hlas hráče se vysílají pouze se samostatným souhlasem.",
+    "display": "Souhlasím s tím, aby CSL veřejně zobrazovala mé jméno a příjmení, herní jméno, rank, výsledky, historii zápasů a statistiky ze zápasů CSL ve hře League of Legends.",
+    "displayNote": "Souhlas se zobrazením vyžadují pravidla Riot Games a bez něj se nelze turnaje zúčastnit. Nejde o souhlas se zpracováním osobních údajů podle GDPR, právní důvody zpracování uvádí <privacy>Ochrana osobních údajů</privacy>.",
     "logo": "Mám právo užívat název, označení a logo týmu a uděluji k nim Pořadateli licenci podle <terms>Podmínek použití</terms>.",
     "others": "Za ostatní hráče nelze souhlasit. Každý hráč se k týmu připojí kódem a účast potvrdí ve svém účtu. Hráč, který účast nepotvrdí do {deadline}, se turnaje nezúčastní.",
     "prevails": "V případě rozporu mezi anglickým a českým zněním je rozhodné české znění."

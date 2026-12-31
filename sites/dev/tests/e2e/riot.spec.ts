@@ -26,8 +26,24 @@ async function agree(area: Locator, locale: 'cs' | 'en', who: 'captain' | 'playe
   await area.getByLabel(t[`age${age}`]).check();
   await expect(guardian).toHaveCount(age === '15' ? 1 : 0);
   if (age === '15') await guardian.check();
-  for (const label of [t.terms, t.rules, t.public, ...(who === 'captain' ? [t.logo] : [])]) await area.getByLabel(box(label)).check();
+  for (const label of [t.terms, t.rules, t.public, t.display, ...(who === 'captain' ? [t.logo] : [])]) await area.getByLabel(box(label)).check();
   if (who === 'player') await area.locator('[id$=participation]').check();
+}
+/** Výslovný souhlas se zobrazením je hned za bodem „Beru na vědomí“ a bez něj se formulář neodešle. */
+async function needsDisplay(page: Page, locale: 'cs' | 'en', button: string) {
+  const t = texts[locale].boxes;
+  const main = page.locator('main');
+  const field = main.getByLabel(t.display, { exact: true });
+  const ids = await main.locator('input[type=checkbox]').evaluateAll((nodes) => nodes.map((n) => n.id));
+  expect(ids[ids.indexOf('agree-public') + 1]).toBe('agree-display');
+  await expect(main).toContainText(box(t.displayNote));
+  await field.uncheck();
+  await main.getByRole('button', { name: button }).click();
+  await expect(page.locator('[data-submitted]')).toHaveCount(0);
+  await expect(field).toBeFocused();
+  // Jediné nevyplněné pole je tohle a prohlížeč u něj ukáže svou hlášku.
+  expect(await main.locator('form :invalid').evaluateAll((nodes) => nodes.map((n) => [n.id, (n as HTMLInputElement).validationMessage !== '']))).toEqual([['agree-display', true]]);
+  await field.check();
 }
 const phone = (name: string) => name.endsWith('-390');
 
@@ -163,6 +179,7 @@ for (const locale of LOCALES) {
     await page.getByRole('button', { name: t.registrationPage.submit }).click();
     await expect(page.locator('[data-submitted]')).toHaveCount(0);
     await agree(page.locator('main'), locale, 'captain', '15');
+    await needsDisplay(page, locale, t.registrationPage.submit);
     await page.getByRole('button', { name: t.registrationPage.submit }).click();
     await expect(page.locator('[data-submitted]')).toContainText(t.registrationPage.submitted);
     // Zpráva je celá vidět, ne pod lištou náhledu.
@@ -175,6 +192,7 @@ for (const locale of LOCALES) {
     // Hráč potvrzuje všechno sám. Od 18 let se prohlášení o souhlasu zástupce neukáže.
     await expect(page.locator('main form :checked')).toHaveCount(0);
     await agree(page.locator('main'), locale, 'player', '18');
+    await needsDisplay(page, locale, t.playerPage.confirm);
     await page.getByRole('button', { name: t.playerPage.confirm }).click();
     await expect(page.locator('[data-submitted]')).toContainText(t.playerPage.confirmed);
     expect(sent).toEqual([]);

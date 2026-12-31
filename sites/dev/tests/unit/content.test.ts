@@ -58,11 +58,10 @@ const docLines = (doc: Doc) => [
   ]),
 ];
 
-test('Kontakt má schválené znění pro Discord a sociální sítě', () => {
+test('Kontakt má schválené znění pro Discord a nikde nejsou účty na sociálních sítích', () => {
   expect([cs.contact.discordValue, en.contact.discordValue]).toEqual(['Discord otevíráme v lednu 2027.', 'We are opening Discord in January 2027.']);
-  expect([cs.contact.socialValue, en.contact.socialValue]).toEqual(['@csleague na X a Instagramu, twitch.tv/csleague', '@csleague on X and Instagram, twitch.tv/csleague']);
   const texts = [cs, en, timeline, ...files.flatMap((file) => [read(file), read(`en/${file}`)])];
-  expect(JSON.stringify(texts)).not.toMatch(/discord\.(gg|com)|tiktok/i);
+  expect(JSON.stringify(texts)).not.toMatch(/discord\.(gg|com)|tiktok|instagram|(?<!\w)@csleague|twitch\.tv/i);
 });
 
 describe('texty v content/', () => {

@@ -287,6 +287,15 @@ test('náhledy pro Riot na veřejném webu nejsou', async ({ request }, info) =>
   for (const file of files) expect(await readFile(`.next/${file}`, 'utf8'), file).not.toMatch(/TEST-CODE|Kamenolom|FK Test 1|login-dialog m-auto|csl:toast|csl:test-account|Náhled s testovacími daty/);
 });
 
+test('v žádném sestaveném webu není účet na sociálních sítích, který není ověřený jako náš', async ({}, info) => {
+  test.skip(info.project.name !== 'chromium-1440', 'nezávisí na prohlížeči');
+  for (const build of ['.next', '.next-riot']) {
+    const files = (await readdir(build, { recursive: true })).filter((file) => /^(static|server)\/.*\.(js|html|rsc|json|body|meta)$/.test(file));
+    expect(files.length).toBeGreaterThan(50);
+    for (const file of files) expect(await readFile(`${build}/${file}`, 'utf8'), `${build}/${file}`).not.toMatch(/(?<!\w)@csleague|twitch\.tv\/csleague/i);
+  }
+});
+
 test('adresy mimo stránky', async ({ page, request }, info) => {
   test.skip(info.project.name !== 'chromium-1440', 'nezávisí na prohlížeči');
   for (const [path, text] of [['/neexistuje', 'Tahle stránka neexistuje.'], ['/en/nothing/here', 'This page does not exist.'], ['/en/kontakt', 'This page does not exist.'], ['/en/zapasy', 'This page does not exist.'], ['/matches', 'Tahle stránka neexistuje.'], ['/assets/chybi.png', 'Tahle stránka neexistuje.']] as const) {

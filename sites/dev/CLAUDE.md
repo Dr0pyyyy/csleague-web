@@ -62,7 +62,7 @@ Pro další fáze: přihlášení a role do `lib/auth/`, klient Riot API do `lib
 
 ## Tvrdá pravidla: Riot a osobní údaje
 
-- Jméno a příjmení, herní jméno, aktuální oficiální rank ze Solo/Duo a statistiky ze zápasů CSL jsou veřejné u všech hráčů stejně, bez přepínačů a bez souhlasu (rozhodl Adam 30. 12. 2026). Hráč to při přihlášení bere na vědomí.
+- Jméno a příjmení, herní jméno, aktuální oficiální rank ze Solo/Duo a statistiky ze zápasů CSL jsou veřejné u všech hráčů stejně, bez přepínačů (rozhodl Adam 30. 12. 2026). Hráč to při přihlášení bere na vědomí a v dalším povinném políčku výslovně souhlasí se zobrazením, protože to vyžadují pravidla Riot Games (rozhodl Adam 31. 12. 2026). Není to souhlas podle GDPR.
 - Nikde nezobrazuj průměr týmu, LP, MMR, vlastní hodnocení, winrate mimo ligu, dřívější rank ani dřívější herní jména. Průměr týmu neposílej ani do prohlížeče.
 - U vyloučení hráče ukaž jen herní jméno a délku trestu, nikdy jméno, tým ani důvod.
 - Hraje se jen na serveru EUNE, server určuje turnaj a hráč ho nevybírá.
@@ -78,6 +78,7 @@ Pro další fáze: přihlášení a role do `lib/auth/`, klient Riot API do `lib
 ## Co nedělat
 
 - Nepřidávej sekce, karty ani texty, které neschválil Adam nebo Ondřej.
+- Účty na sociálních sítích ani adresu kanálu nikde neuváděj, dokud je Adam nepotvrdí. Účet se jménem ligy může patřit někomu jinému.
 - Nevymýšlej ceny VIP, odměny ani názvy partnerů.
 - Nezobrazuj jiné organizace a nesrovnávej se s nimi.
 - Liga se jmenuje jen CSL. Slovo „Czechoslovak“ nepoužívej nikde.

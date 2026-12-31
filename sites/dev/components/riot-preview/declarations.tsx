@@ -25,7 +25,7 @@ export async function boxTexts() {
   };
   return {
     t,
-    rich: (key: 'terms' | 'guardian' | 'rules' | 'public' | 'logo' | 'privacy') => t.rich(key, { ...tags, tournament: TOURNAMENT }),
+    rich: (key: 'terms' | 'guardian' | 'rules' | 'public' | 'displayNote' | 'logo' | 'privacy') => t.rich(key, { ...tags, tournament: TOURNAMENT }),
   };
 }
 
@@ -51,6 +51,8 @@ export async function PlayerBoxes({ prefix = '' }: { prefix?: string }) {
     <>
       <CheckField id={`${prefix}agree-rules`} label={rich('rules')} required />
       <CheckField id={`${prefix}agree-public`} label={rich('public')} hint={t('publicNote')} required />
+      {/* Výslovný souhlas, který chce Riot. Není to souhlas podle GDPR a nejde vypnout. */}
+      <CheckField id={`${prefix}agree-display`} label={t('display')} hint={rich('displayNote')} required />
     </>
   );
 }

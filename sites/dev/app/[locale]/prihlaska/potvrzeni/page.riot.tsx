@@ -35,7 +35,7 @@ export default async function RegistrationConfirmationsPage(props: PageProps) {
     <RegistrationShell step={3}>
       <FlowForm
         next={player}
-        draft={{ 'agree-terms': false, 'agree-rules': false, 'agree-public': false, 'agree-logo': false }}
+        draft={{ 'agree-terms': false, 'agree-rules': false, 'agree-public': false, 'agree-display': false, 'agree-logo': false }}
         testDone={{
           complete: (
             <div data-submitted className="mt-8 max-w-[720px] border border-or bg-bk2 p-5">
