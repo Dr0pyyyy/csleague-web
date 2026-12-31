@@ -1,4 +1,16 @@
 export const EMAIL = 'info@csleague.cz';
+/** Účty ligy, které potvrdil Adam 31. 12. 2026, v pořadí pro Kontakt. Jiné bez něj nepřidávej. */
+export const SOCIALS = [
+  { name: 'Instagram', href: 'https://www.instagram.com/czechoslovak_league/' },
+  { name: 'Threads', href: 'https://www.threads.com/@czechoslovak_league' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@czechoslovak_league' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@CSL_lol' },
+  { name: 'Twitch', href: 'https://www.twitch.tv/csl_lol' },
+  { name: 'Kick', href: 'https://kick.com/csl-lol' },
+  { name: 'X', href: 'https://x.com/CSL_lol' },
+] as const;
+/** Kanál, na kterém jsou záznamy zápasů. */
+export const CHANNEL = { label: 'twitch.tv/csl_lol', href: SOCIALS[4].href } as const;
 /** Stránky, jejichž obsah přijde v další fázi: zatím nadpis a jedna věta. */
 export const SIMPLE_PATHS = ['/zapasy', '/tymy', '/first-blood', '/prihlaska', '/vip'] as const;
 export type SimplePath = (typeof SIMPLE_PATHS)[number];

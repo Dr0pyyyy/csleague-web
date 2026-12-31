@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { timeline } from '@/content/timeline';
 import { formatMeta, inline, parseDoc, type Block, type Doc } from '@/lib/markdown';
-import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '@/lib/site';
+import { CHANNEL, RIOT_NOTICE_CS, RIOT_NOTICE_EN, SOCIALS } from '@/lib/site';
 import baseCs from '@/messages/cs.json';
 import baseEn from '@/messages/en.json';
 import riotCs from '@/messages/riot-preview/cs.json';
@@ -58,9 +58,19 @@ const docLines = (doc: Doc) => [
   ]),
 ];
 
-test('Kontakt má schválené znění pro Discord a nikde nejsou účty na sociálních sítích', () => {
+test('Kontakt má schválené znění pro Discord a účty na sociálních sítích nejsou v textech, jen v lib/site.ts', () => {
   expect([cs.contact.discordValue, en.contact.discordValue]).toEqual(['Discord otevíráme v lednu 2027.', 'We are opening Discord in January 2027.']);
   const texts = [cs, en, timeline, ...files.flatMap((file) => [read(file), read(`en/${file}`)])];
+  expect(SOCIALS.map(({ name, href }) => `${name} ${href}`)).toEqual([
+    'Instagram https://www.instagram.com/czechoslovak_league/',
+    'Threads https://www.threads.com/@czechoslovak_league',
+    'TikTok https://www.tiktok.com/@czechoslovak_league',
+    'YouTube https://www.youtube.com/@CSL_lol',
+    'Twitch https://www.twitch.tv/csl_lol',
+    'Kick https://kick.com/csl-lol',
+    'X https://x.com/CSL_lol',
+  ]);
+  expect(CHANNEL).toEqual({ label: 'twitch.tv/csl_lol', href: 'https://www.twitch.tv/csl_lol' });
   expect(JSON.stringify(texts)).not.toMatch(/discord\.(gg|com)|tiktok|instagram|(?<!\w)@csleague|twitch\.tv/i);
 });
 

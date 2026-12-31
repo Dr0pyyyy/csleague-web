@@ -1,6 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { CONSENT_COOKIE, consentValue, createConsent, type Consent } from '../../lib/consent';
-import { RIOT_NOTICE_CS } from '../../lib/site';
+import { RIOT_NOTICE_CS, SOCIALS } from '../../lib/site';
 import { findCzech } from '../source';
 
 /** Uloží volbu cookies předem, aby lišta nepřekážela testům, které se jí netýkají. */
@@ -57,4 +57,20 @@ export async function expectEnglishOnly(page: Page) {
   // Stejné upozornění je v patičce a na Kontaktu ještě v textu.
   expect(new Set(czechParts)).toEqual(new Set([RIOT_NOTICE_CS]));
   expect(texts.filter((text) => findCzech(text))).toEqual([]);
+}
+
+/** Řádek sociálních sítí na Kontaktu: mezi Discordem a Partnery, jen názvy služeb a dost velké odkazy pro prst. */
+export async function expectSocials(page: Page, locale: 'cs' | 'en') {
+  const [social, partners] = locale === 'cs' ? ['Sociální sítě', 'Partneři a média'] : ['Social media', 'Partners and media'];
+  const labels = await page.locator('main dt').allTextContents();
+  expect(labels.slice(labels.indexOf('Discord'), labels.indexOf('Discord') + 3)).toEqual(['Discord', social, partners]);
+  const links = page.locator('main dd ul a');
+  expect(await links.evaluateAll((nodes) => nodes.map((n) => ['href', 'target', 'rel'].map((name) => n.getAttribute(name)).concat(n.textContent)))).toEqual(
+    SOCIALS.map(({ name, href }) => [href, '_blank', 'noopener', name]),
+  );
+  for (const link of await links.all()) {
+    const box = (await link.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(42);
+  }
+  expect(await page.locator('body').innerText()).not.toMatch(/czechoslovak/i);
 }

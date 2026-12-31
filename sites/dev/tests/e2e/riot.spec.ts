@@ -4,11 +4,11 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { localePath } from '../../i18n/paths';
 import { FINISHED_PATHS } from '../../i18n/routes';
 import { ADMIN_SECTIONS, CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS, LOBBY_MATCH_ID, TOURNAMENT } from '../../lib/riot-preview/screens';
-import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
+import { CHANNEL, RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
 import cs from '../../messages/riot-preview/cs.json' with { type: 'json' };
 import en from '../../messages/riot-preview/en.json' with { type: 'json' };
 import { hasCzechSlug } from '../source';
-import { decide, expectEnglishOnly, watch } from './helpers';
+import { decide, expectEnglishOnly, expectSocials, watch } from './helpers';
 
 const LOCALES = ['cs', 'en'] as const;
 const texts = { cs, en };
@@ -607,6 +607,15 @@ for (const locale of LOCALES) {
     await page.keyboard.press('Escape');
     await expect(page.locator('.team-panel')).toBeHidden();
     await expect(open).toBeFocused();
+  });
+
+  test(`Kontakt ${locale} odkazuje na potvrzené účty ligy a zápas na kanál`, async ({ page }) => {
+    await page.goto(url('/kontakt', locale));
+    await expectSocials(page, locale);
+    await page.goto(url(SCREENS.match, locale));
+    const channel = page.getByRole('link', { name: CHANNEL.label });
+    await expect(channel).toHaveAttribute('href', CHANNEL.href);
+    await expect(channel).toHaveAttribute('rel', 'noopener');
   });
 
   test(`stránka zápasu ${locale}: hry série jdou přepnout`, async ({ page }) => {

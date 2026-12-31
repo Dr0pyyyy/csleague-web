@@ -17,6 +17,7 @@ import { lobbyLabels, stageName } from '@/lib/league/view';
 import { feeder } from '@/lib/league/bracket';
 import { pageLocale } from '@/lib/page-props';
 import lobbyGames from '@/lib/riot-preview/lobby-games.json';
+import { CHANNEL } from '@/lib/site';
 import { findTeam, matches } from '@/lib/riot-preview/sample';
 
 const ROLES = ['top', 'jungle', 'mid', 'bot', 'support'] as const;
@@ -152,6 +153,7 @@ export default async function MatchPage(props: Props) {
                 </PreviewButton>
                 <p className="absolute bottom-2.5 left-3.5 text-[13px] font-semibold text-or">{formatDuration(game.durationSec)} · {t(match.format === 'Bo1' ? 'wholeMatch' : 'wholeGame')}</p>
               </div>
+              <p className="mt-2.5 text-[14px] text-mu"><a href={CHANNEL.href} target="_blank" rel="noopener" className="link">{CHANNEL.label}</a></p>
             </>
           )}
 
