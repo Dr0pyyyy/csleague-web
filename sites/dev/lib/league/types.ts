@@ -53,7 +53,8 @@ export type Match = {
   /** Pořadí zápasu v kole play-off shora, od 1. Určuje, kam postoupí vítěz (lib/league/bracket.ts). */
   slot?: number;
   format: 'Bo1' | 'Bo3' | 'Bo5';
-  scheduledAt: string;
+  /** null, dokud termín není oznámený. */
+  scheduledAt: string | null;
   /** null, dokud se neví, kdo do zápasu play-off postoupí. */
   teamA: string | null;
   teamB: string | null;

@@ -1,7 +1,8 @@
 import type { Locale } from '@/i18n/routing';
 
 /** Stav položky; popisky stavů jsou v messages/*.json → timeline. */
-export type TimelineStatus = 'done' | 'now' | 'planned';
+export type TimelineStatus = 'done' | 'ongoing' | 'now' | 'planned';
+/** `date` je text pro čtenáře a nemusí to být přesný den. Pořadí osy je pořadí v poli, zvýraznění určuje jen `status`. */
 type Entry = { date: string; title: string; text: string };
 export type TimelineItem = { id: string; status: TimelineStatus } & Record<Locale, Entry>;
 
@@ -9,15 +10,15 @@ export type TimelineItem = { id: string; status: TimelineStatus } & Record<Local
 export const timeline: TimelineItem[] = [
   {
     id: 'brand',
-    status: 'done',
-    cs: { date: '22. 12. 2026', title: 'Brand a web', text: 'Název, znak, barvy a první verze webu.' },
-    en: { date: '22 Dec 2026', title: 'Brand and website', text: 'Name, emblem, colours and the first version of the website.' },
+    status: 'ongoing',
+    cs: { date: 'Listopad 2026', title: 'Značka a web', text: 'Začali jsme pracovat na názvu, znaku, barvách a webu.' },
+    en: { date: 'November 2026', title: 'Brand and website', text: 'We started working on the name, emblem, colours and website.' },
   },
   {
     id: 'riot',
     status: 'now',
-    cs: { date: '30. 12. 2026', title: 'Žádost u Riotu', text: 'Odesíláme žádost o produkční API klíč.' },
-    en: { date: '30 Dec 2026', title: 'Riot application', text: 'We are submitting our application for a production API key.' },
+    cs: { date: '31. 12. 2026', title: 'Žádost u Riotu', text: 'Odesíláme žádost o produkční API klíč.' },
+    en: { date: '31 Dec 2026', title: 'Riot application', text: 'We are submitting our application for a production API key.' },
   },
   {
     id: 'discord',
@@ -28,14 +29,14 @@ export const timeline: TimelineItem[] = [
   {
     id: 'first-blood',
     status: 'planned',
-    cs: { date: '15. 1. 2027', title: 'Oznámení First Blood', text: 'První turnaj CSL a otevření přihlášek.' },
-    en: { date: '15 Jan 2027', title: 'First Blood announcement', text: 'The first CSL tournament and the opening of registration.' },
+    cs: { date: 'Začátek února 2027', title: 'Oznámení First Blood', text: 'První turnaj CSL a otevření přihlášek.' },
+    en: { date: 'Early February 2027', title: 'First Blood announcement', text: 'The first CSL tournament and the opening of registration.' },
   },
   {
     id: 'finale',
     status: 'planned',
-    cs: { date: '28. 2. – 1. 3. 2027', title: 'Finále First Blood', text: 'Play-off a finále v Bo5, naživo s komentářem.' },
-    en: { date: '28 Feb – 1 Mar 2027', title: 'First Blood final', text: 'Play-offs and a Bo5 final, live with commentary.' },
+    cs: { date: 'Zatím neoznámeno', title: 'Finále First Blood', text: 'Play-off a finále v Bo5, naživo s komentářem.' },
+    en: { date: 'To be announced', title: 'First Blood final', text: 'Play-offs and a Bo5 final, live with commentary.' },
   },
   {
     id: 'split-1',

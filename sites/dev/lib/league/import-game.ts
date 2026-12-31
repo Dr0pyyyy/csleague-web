@@ -65,7 +65,8 @@ function apply(season: Season, rosters: Record<string, string[]>, data: unknown)
   };
   const [first, second] = [team('A'), team('B')];
   const pair = `${first.tag} – ${second.tag}`;
-  const distance = (match: Match) => Math.abs(Date.parse(match.scheduledAt) - Date.parse(file.hra.zacatek));
+  // Zápas bez termínu přijde na řadu až po zápasech s termínem.
+  const distance = (match: Match) => match.scheduledAt === null ? Number.MAX_VALUE : Math.abs(Date.parse(match.scheduledAt) - Date.parse(file.hra.zacatek));
   const both = season.matches.filter((m) => first !== second && [m.teamA, m.teamB].includes(first.slug) && [m.teamA, m.teamB].includes(second.slug));
   const known = both.find((m) => m.games?.some((game) => game.appId === file.id));
   const match = known ?? both.filter((m) => m.status !== 'finished').sort((x, y) => distance(x) - distance(y))[0];

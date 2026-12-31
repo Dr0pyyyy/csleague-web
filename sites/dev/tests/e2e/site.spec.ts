@@ -3,9 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { localePath } from '../../i18n/paths';
 import { PATHS, PREVIEW_ROUTES, ROUTES } from '../../i18n/routes';
-import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
+import { RIOT_NOTICE_CS, RIOT_NOTICE_EN, SOCIALS } from '../../lib/site';
 import { hasCzechSlug, sourceLines } from '../source';
-import { decide, expectEnglishOnly, watch } from './helpers';
+import { decide, expectEnglishOnly, expectSocials, watch } from './helpers';
 
 const en = (path: string) => localePath(path, 'en');
 const pages = [...PATHS, ...PATHS.map(en)];
@@ -64,6 +64,20 @@ for (const [path, file] of Object.entries(DOCS)) {
   }
 }
 
+for (const [path, now, dates] of [
+  ['/', 'Právě teď', ['Listopad 2026', '31. 12. 2026', 'Leden 2027', 'Začátek února 2027', 'Zatím neoznámeno', 'Jaro 2027']],
+  ['/en', 'Right now', ['November 2026', '31 Dec 2026', 'January 2027', 'Early February 2027', 'To be announced', 'Spring 2027']],
+] as const) {
+  test(`časová osa ${path}: pořadí a jediný zvýrazněný bod`, async ({ page }) => {
+    await page.goto(path);
+    const items = page.locator('section[aria-labelledby=timeline-heading] ol > li');
+    expect(await items.evaluateAll((nodes) => nodes.map((n) => n.querySelector('p')!.textContent))).toEqual(dates);
+    const marked = items.filter({ has: page.locator('[class*="outline-[5px]"]') });
+    await expect(marked).toHaveCount(1);
+    await expect(marked).toContainText(now);
+  });
+}
+
 for (const [path, lead, label, a, b] of [
   ['/zapasy', 'Rozpis zveřejníme s rozlosováním po uzávěrce přihlášek 8. 2. 2027.', 'Testovací zápas', 'Tým A', 'Tým B'],
   ['/en/matches', 'We will publish the schedule with the draw after the registration deadline on 8 February 2027.', 'Test match', 'Team A', 'Team B'],
@@ -102,6 +116,13 @@ test('právní tabulky se nikde neposouvají do strany a poznámka pro Riot na v
   }
 });
 
+for (const locale of ['cs', 'en'] as const) {
+  test(`Kontakt ${locale} odkazuje na potvrzené účty ligy`, async ({ page }) => {
+    await page.goto(localePath('/kontakt', locale));
+    await expectSocials(page, locale);
+  });
+}
+
 test('všechny vnitřní odkazy a kotvy fungují', async ({ page, request }, info) => {
   test.skip(info.project.name !== 'chromium-1440', 'odkazy jsou všude stejné');
   const links = new Set<string>();
@@ -115,7 +136,8 @@ test('všechny vnitřní odkazy a kotvy fungují', async ({ page, request }, inf
     }
   }
   expect(links.size).toBeGreaterThan(40);
-  // Jediný odkaz ven je ze schválené Ochrany údajů.
+  // Odkazy ven: účty ligy na Kontaktu a jeden ze schválené Ochrany údajů.
+  for (const { href } of SOCIALS) expect(links.delete(href), href).toBe(true);
   expect(links.delete('https://www.challengermode.com/privacy-policy')).toBe(true);
   for (const href of links) {
     const url = new URL(href);
@@ -287,12 +309,15 @@ test('náhledy pro Riot na veřejném webu nejsou', async ({ request }, info) =>
   for (const file of files) expect(await readFile(`.next/${file}`, 'utf8'), file).not.toMatch(/TEST-CODE|Kamenolom|FK Test 1|login-dialog m-auto|csl:toast|csl:test-account|Náhled s testovacími daty/);
 });
 
-test('v žádném sestaveném webu není účet na sociálních sítích, který není ověřený jako náš', async ({}, info) => {
+test('v žádném sestaveném webu není cizí účet a „Czechoslovak“ je jen v adresách účtů ligy', async ({}, info) => {
   test.skip(info.project.name !== 'chromium-1440', 'nezávisí na prohlížeči');
   for (const build of ['.next', '.next-riot']) {
     const files = (await readdir(build, { recursive: true })).filter((file) => /^(static|server)\/.*\.(js|html|rsc|json|body|meta)$/.test(file));
     expect(files.length).toBeGreaterThan(50);
-    for (const file of files) expect(await readFile(`${build}/${file}`, 'utf8'), `${build}/${file}`).not.toMatch(/(?<!\w)@csleague|twitch\.tv\/csleague/i);
+    for (const file of files) {
+      const text = SOCIALS.reduce((rest, { href }) => rest.replaceAll(href, ''), await readFile(`${build}/${file}`, 'utf8'));
+      expect(text, `${build}/${file}`).not.toMatch(/(?<!\w)@csleague|twitch\.tv\/csleague|czechoslovak/i);
+    }
   }
 });
 

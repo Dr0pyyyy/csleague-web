@@ -52,6 +52,7 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
         </>
       );
     }
+    if (!match.scheduledAt) return <span className="text-dm">{league('unannounced')}</span>;
     return <span className="text-dm">{t('codeAt', { time: formatTime(match.scheduledAt) })}</span>;
   };
 
@@ -91,8 +92,8 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
         {rows.map(({ match, stage, sides }) => (
           <tr key={match.id} className={`grid ${view === 'today' ? 'grid-cols-[72px_1fr]' : 'grid-cols-[96px_1fr]'} gap-y-3 border-b border-line py-4 md:table-row md:py-0 ${row}`}>
             <td className="font-display text-[23px] font-black text-iv">
-              {formatTime(match.scheduledAt)}
-              {view !== 'today' && (
+              {match.scheduledAt ? formatTime(match.scheduledAt) : '–'}
+              {view !== 'today' && match.scheduledAt && (
                 <span className="block font-sans text-[13px] leading-5 font-normal text-dm">
                   {formatWeekday(match.scheduledAt, locale)} {formatDate(match.scheduledAt, locale, false)}
                 </span>
@@ -121,4 +122,4 @@ export async function AdminMatches({ view, matches }: { view: 'today' | 'all' | 
 }
 
 /** Kód vzniká až po ready checku, u zápasů v dalších dnech proto ještě není. */
-const hasCode = (match: Match) => !!match.code?.generatedAt && dayKey(match.scheduledAt) <= dayKey(TODAY);
+const hasCode = (match: Match) => !!match.code?.generatedAt && !!match.scheduledAt && dayKey(match.scheduledAt) <= dayKey(TODAY);

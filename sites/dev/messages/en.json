@@ -36,6 +36,7 @@
     "title": "Where we are",
     "lead": "What is behind us and what lies ahead. We update this as things happen.",
     "done": "Done",
+    "ongoing": "In progress",
     "now": "Right now",
     "planned": "Planned"
   },
@@ -85,6 +86,7 @@
     "emailValue": "<email></email> – we reply within 2 working days",
     "discord": "Discord",
     "discordValue": "We are opening Discord in January 2027.",
+    "social": "Social media",
     "partners": "Partners and media",
     "partnersValue": "<email></email> with the subject “Partnership” or “Media”",
     "riot": "Relationship to Riot Games",
@@ -108,15 +110,15 @@
     },
     "tymy": {
       "title": "Teams",
-      "text": "Team registration for First Blood opens on 15 January 2027."
+      "text": "Team registration for First Blood opens in early February 2027."
     },
     "first-blood": {
       "title": "First Blood",
-      "text": "The first CSL tournament; the play-offs and final are played from 28 February to 1 March 2027. The Organiser will publish the tournament sheet before registration opens."
+      "text": "We will announce the first CSL tournament in early February 2027. The Organiser will publish the tournament sheet before registration opens."
     },
     "prihlaska": {
       "title": "Register team",
-      "text": "Registration for First Blood opens on 15 January 2027."
+      "text": "Registration for First Blood opens in early February 2027."
     },
     "vip": {
       "title": "Premium experience",

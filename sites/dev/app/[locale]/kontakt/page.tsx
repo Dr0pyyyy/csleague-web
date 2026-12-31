@@ -5,7 +5,7 @@ import { Main, PageTitle } from '@/components/page';
 import { anchorId } from '@/i18n/paths';
 import { pageMetadata } from '@/lib/metadata';
 import { pageLocale, type PageProps } from '@/lib/page-props';
-import { EMAIL, RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '@/lib/site';
+import { EMAIL, RIOT_NOTICE_CS, RIOT_NOTICE_EN, SOCIALS } from '@/lib/site';
 
 export async function generateMetadata(props: PageProps) {
   const locale = await pageLocale(props);
@@ -20,6 +20,16 @@ export default async function ContactPage(props: PageProps) {
     <a href={`mailto:${EMAIL}`} className="transition-colors duration-150 hover:text-or">
       {EMAIL}
     </a>
+  );
+  // Odsazení zvětšuje plochu pro prst na 43 px, záporné okraje drží řádek stejně vysoký jako ostatní.
+  const socials = (
+    <ul className="-mx-2.5 -my-2.5 flex flex-wrap">
+      {SOCIALS.map(({ name, href }) => (
+        <li key={name}>
+          <a href={href} target="_blank" rel="noopener" className="block min-w-11 px-2.5 py-2.5 transition-colors duration-150 hover:text-or">{name}</a>
+        </li>
+      ))}
+    </ul>
   );
   return (
     <Main>
@@ -42,6 +52,7 @@ export default async function ContactPage(props: PageProps) {
             rows={[
               [t('email'), t.rich('emailValue', { email })],
               [t('discord'), t('discordValue')],
+              [t('social'), socials],
               [t('partners'), t.rich('partnersValue', { email })],
             ]}
           />

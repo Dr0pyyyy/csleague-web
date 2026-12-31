@@ -4,11 +4,11 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { localePath } from '../../i18n/paths';
 import { FINISHED_PATHS } from '../../i18n/routes';
 import { ADMIN_SECTIONS, CHAIN, footerHref, RIOT_FOOTER, RIOT_MENU, SCREENS, LOBBY_MATCH_ID, TOURNAMENT } from '../../lib/riot-preview/screens';
-import { RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
+import { CHANNEL, RIOT_NOTICE_CS, RIOT_NOTICE_EN } from '../../lib/site';
 import cs from '../../messages/riot-preview/cs.json' with { type: 'json' };
 import en from '../../messages/riot-preview/en.json' with { type: 'json' };
 import { hasCzechSlug } from '../source';
-import { decide, expectEnglishOnly, watch } from './helpers';
+import { decide, expectEnglishOnly, expectSocials, watch } from './helpers';
 
 const LOCALES = ['cs', 'en'] as const;
 const texts = { cs, en };
@@ -551,6 +551,19 @@ for (const locale of LOCALES) {
     await expect(stage(t.league.playoff)).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test(`termíny ${locale}: Swiss od 17. 2., semifinále a finále zatím neoznámené`, async ({ page }) => {
+    await page.goto(`${url(SCREENS.matches, locale)}#${locale === 'cs' ? 'playoff' : 'play-offs'}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('h1 + p')).toContainText(locale === 'cs' ? 'First Blood · od 17. 2. 2027.' : 'First Blood · from 17 Feb 2027.');
+    for (const id of ['sf-1', 'sf-2', 'final']) await expect(page.locator(`[data-node=${id}]`)).toContainText(t.league.unannounced);
+    const heads = await page.locator('main h3:visible').evaluateAll((nodes) => nodes.map((n) => n.firstChild!.textContent));
+    expect(heads).toEqual([locale === 'cs' ? 'So 27. 2. 2027' : 'Sat 27 Feb 2027', t.league.unannounced, t.league.unannounced]);
+    // Nikde nezbyl den po čtvrtfinále ani březen.
+    for (const path of [SCREENS.matches, SCREENS.team, ADMIN_SECTIONS.allMatches, `/zapasy/${LOBBY_MATCH_ID}`]) {
+      await page.goto(url(path, locale));
+      expect(await page.locator('main').innerText(), path).not.toMatch(/\b28(?:\. 2\.| Feb)|\. 3\. 2027|\bMar\b|NaN|Invalid/);
+    }
+  });
+
   test(`pavouk ${locale}: záložky přibližují, posunutí uvolní ovládání bez oddálení`, async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${url(SCREENS.matches, locale)}#${locale === 'cs' ? 'playoff' : 'play-offs'}`, { waitUntil: 'networkidle' });
@@ -607,6 +620,15 @@ for (const locale of LOCALES) {
     await page.keyboard.press('Escape');
     await expect(page.locator('.team-panel')).toBeHidden();
     await expect(open).toBeFocused();
+  });
+
+  test(`Kontakt ${locale} odkazuje na potvrzené účty ligy a zápas na kanál`, async ({ page }) => {
+    await page.goto(url('/kontakt', locale));
+    await expectSocials(page, locale);
+    await page.goto(url(SCREENS.match, locale));
+    const channel = page.getByRole('link', { name: CHANNEL.label });
+    await expect(channel).toHaveAttribute('href', CHANNEL.href);
+    await expect(channel).toHaveAttribute('rel', 'noopener');
   });
 
   test(`stránka zápasu ${locale}: hry série jdou přepnout`, async ({ page }) => {

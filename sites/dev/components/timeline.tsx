@@ -3,12 +3,14 @@ import { timeline } from '@/content/timeline';
 import { anchorId } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
 
-const TITLE = { done: 'text-cr', now: 'text-iv', planned: 'text-mu' };
-const TEXT = { done: 'text-mu', now: 'text-mu', planned: 'text-dm' };
-const DATE = { done: 'text-mu', now: 'text-iv', planned: 'text-dm' };
-const STATUS = { done: 'text-or', now: 'text-or', planned: 'text-dm' };
+const TITLE = { done: 'text-cr', ongoing: 'text-cr', now: 'text-iv', planned: 'text-mu' };
+const TEXT = { done: 'text-mu', ongoing: 'text-mu', now: 'text-mu', planned: 'text-dm' };
+const DATE = { done: 'text-mu', ongoing: 'text-mu', now: 'text-iv', planned: 'text-dm' };
+const STATUS = { done: 'text-or', ongoing: 'text-mu', now: 'text-or', planned: 'text-dm' };
 const MARKER = {
   done: 'size-3 bg-or',
+  // Klidná značka: zvýrazněný je jen bod „Právě teď“.
+  ongoing: 'size-3 border border-or',
   now: 'size-[19px] border-2 border-or bg-bk outline-[5px] outline-or/20',
   planned: 'size-3 border border-dm',
 };

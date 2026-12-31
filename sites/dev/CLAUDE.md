@@ -78,10 +78,10 @@ Pro další fáze: přihlášení a role do `lib/auth/`, klient Riot API do `lib
 ## Co nedělat
 
 - Nepřidávej sekce, karty ani texty, které neschválil Adam nebo Ondřej.
-- Účty na sociálních sítích ani adresu kanálu nikde neuváděj, dokud je Adam nepotvrdí. Účet se jménem ligy může patřit někomu jinému.
+- Účty na sociálních sítích jsou jen v `SOCIALS` v `lib/site.ts` (Instagram, Threads, TikTok, YouTube, Twitch, Kick a X, potvrdil Adam 31. 12. 2026). Jiný účet bez Adama nepřidávej, může patřit někomu jinému. Jsou to obyčejné odkazy, nic z těch služeb web nenačítá.
 - Nevymýšlej ceny VIP, odměny ani názvy partnerů.
 - Nezobrazuj jiné organizace a nesrovnávej se s nimi.
-- Liga se jmenuje jen CSL. Slovo „Czechoslovak“ nepoužívej nikde.
+- Liga se jmenuje jen CSL. Slovo „Czechoslovak“ nepoužívej nikde, výjimkou jsou jen adresy tří účtů v `SOCIALS`. Viditelný text odkazu je název služby.
 - Žádné slogany. Kde chybí text, stačí jedna konkrétní věta: věcně, přímo, bez vykřičníků.
 - Žádné popisky verzálkami nad nadpisy, ozdobné číslování, tři stejné karty v řadě ani zástupné texty. Bez dat ukaž jednu konkrétní větu.
 - Pravidla jsou obecná pro všechny turnaje. List turnaje First Blood není schválený, nezveřejňuj ho ani jeho části.
