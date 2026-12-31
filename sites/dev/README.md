@@ -75,7 +75,7 @@ lsof -ti tcp:4331 -sTCP:LISTEN | xargs kill    # zastavit
 
 ### Zápis výsledku po zápase
 
-Náhledy čtou týmy, zápasy a výsledky z `lib/riot-preview/season.json`. Zatím jsou v něm vymyšlená data. Je v nich 12 týmů, pět kol Swissu (`phase: swiss`, `round`) a play-off (`slot` je pořadí zápasu v kole shora). Tabulka i postup v pavouku se počítají ze zápasů, `teamA` a `teamB` jsou `null`, dokud se neví, kdo postoupí.
+Náhledy čtou týmy, zápasy a výsledky z `lib/riot-preview/season.json`. Zatím jsou v něm vymyšlená data. Je v nich 12 týmů, pět kol Swissu (`phase: swiss`, `round`) a play-off (`slot` je pořadí zápasu v kole shora). Tabulka i postup v pavouku se počítají ze zápasů, `teamA` a `teamB` jsou `null`, dokud se neví, kdo postoupí, `scheduledAt` je `null`, dokud termín není oznámený.
 
 1. Ovládací aplikace uloží po hře soubor do složky `Zápasy`.
 2. V administraci v části Výsledky a kontumace ho vyber tlačítkem „Vybrat soubor hry“. Skóre, statistiky a tabulka se dopočítají v prohlížeči, nic se neodesílá.

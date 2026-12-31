@@ -36,6 +36,7 @@
     "title": "Kde jsme",
     "lead": "Co máme za sebou a co je před námi. Doplňujeme průběžně, jak se věci dějí.",
     "done": "Hotovo",
+    "ongoing": "Probíhá",
     "now": "Právě teď",
     "planned": "Plánujeme"
   },
@@ -109,15 +110,15 @@
     },
     "tymy": {
       "title": "Týmy",
-      "text": "Přihlášky týmů na First Blood otevíráme 15. 1. 2027."
+      "text": "Přihlášky týmů na First Blood otevíráme začátkem února 2027."
     },
     "first-blood": {
       "title": "First Blood",
-      "text": "První turnaj CSL, play-off a finále se hrají 28. 2. – 1. 3. 2027. List turnaje zveřejní Pořadatel před otevřením přihlášek."
+      "text": "První turnaj CSL představíme začátkem února 2027. List turnaje zveřejní Pořadatel před otevřením přihlášek."
     },
     "prihlaska": {
       "title": "Přihlásit tým",
-      "text": "Přihlášky na First Blood otevíráme 15. 1. 2027."
+      "text": "Přihlášky na First Blood otevíráme začátkem února 2027."
     },
     "vip": {
       "title": "Prémiová experience",

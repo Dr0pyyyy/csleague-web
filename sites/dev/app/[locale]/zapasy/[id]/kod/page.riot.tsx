@@ -6,8 +6,8 @@ import { Tag } from '@/components/league/tag';
 import { PageTitle } from '@/components/page';
 import { CopyButton, PreviewButton } from '@/components/riot-preview/actions';
 import { PreviewScreen, previewMetadata } from '@/components/riot-preview/preview-screen';
-import { formatDate, formatTime, formatWeekday } from '@/lib/league/format';
 import type { Team } from '@/lib/league/types';
+import { matchWhen } from '@/lib/league/view';
 import { pageLocale } from '@/lib/page-props';
 import { findTeam, matches } from '@/lib/riot-preview/sample';
 import { CODE_MATCH_ID } from '@/lib/riot-preview/screens';
@@ -44,7 +44,7 @@ export default async function CodePage(props: Props) {
               <TeamName team={a} side="a" />
               <p className="text-center text-[13px] leading-5 text-dm">
                 <span className="block font-display text-[32px] leading-none font-black md:text-[44px]">VS</span>
-                {formatWeekday(match.scheduledAt, locale)} {formatDate(match.scheduledAt, locale, false)} · {formatTime(match.scheduledAt)} CET
+                {await matchWhen(match, locale, { zone: true })}
               </p>
               <TeamName team={b} side="b" />
             </div>

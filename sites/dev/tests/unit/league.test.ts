@@ -4,7 +4,7 @@ import { feeder, PLAYOFF, winner } from '@/lib/league/bracket';
 import { importGame, type ImportResult, type Season } from '@/lib/league/import-game';
 import { standings } from '@/lib/league/standings';
 import type { Match, Team } from '@/lib/league/types';
-import { adminLog, exclusions, matches, minors, registration, rosters, seasonData, teams } from '@/lib/riot-preview/sample';
+import { adminLog, DEADLINE, exclusions, matches, minors, registration, rosters, seasonData, teams, TODAY } from '@/lib/riot-preview/sample';
 import sampleGame from '@/lib/riot-preview/sample-game.json';
 import { CHAIN, neighbours, RIOT_MENU, SCREENS } from '@/lib/riot-preview/screens';
 import cs from '@/messages/riot-preview/cs.json';
@@ -142,6 +142,18 @@ describe('zápis hry z ovládací aplikace', () => {
 });
 
 describe('testovací data pro Riot', () => {
+  test('termíny: přihlášky od 1. 2., Swiss 17. až 26. 2., čtvrtfinále 27. 2., dál zatím neoznámeno', () => {
+    const days = (phase: Match['phase']) => [...new Set(matches.filter((m) => m.phase === phase).map((m) => m.scheduledAt?.slice(0, 10)))];
+    expect(days('swiss')).toEqual(['2027-02-17', '2027-02-19', '2027-02-21', '2027-02-24', '2027-02-26']);
+    expect(days('quarterfinal')).toEqual(['2027-02-27']);
+    expect([...days('semifinal'), ...days('final')]).toEqual([undefined, undefined]);
+    expect(TODAY.slice(0, 10)).toBe('2027-02-27');
+    expect(DEADLINE.slice(0, 10)).toBe('2027-02-08');
+    for (const { registeredAt } of teams) expect(registeredAt >= '2027-02-01' && registeredAt <= DEADLINE, registeredAt).toBe(true);
+    for (const { declaredAt } of Object.values(minors).flat()) expect(declaredAt >= '2027-02-01').toBe(true);
+    for (const { at } of adminLog) expect(at <= TODAY).toBe(true);
+  });
+
   const everything = JSON.stringify({ exclusions, minors, teams, matches, registration, adminLog, rosters, sampleGame, cs, en });
 
   test('Riot ID a kódy jsou zjevně testovací', () => {
@@ -188,7 +200,7 @@ describe('testovací data pro Riot', () => {
   });
 
   test('každý tým hraje v den jen jednou, ve Swissu v každém kole a nikdy dvakrát se stejným soupeřem', () => {
-    const perDay = matches.flatMap((m) => [m.teamA, m.teamB].flatMap((slug) => (slug ? `${m.scheduledAt.slice(0, 10)} ${slug}` : [])));
+    const perDay = matches.flatMap((m) => [m.teamA, m.teamB].flatMap((slug) => (slug && m.scheduledAt ? `${m.scheduledAt.slice(0, 10)} ${slug}` : [])));
     expect(new Set(perDay).size).toBe(perDay.length);
     const swiss = matches.filter((m) => m.phase === 'swiss');
     const pairs = swiss.map((m) => [m.teamA, m.teamB].sort().join());

@@ -64,6 +64,20 @@ for (const [path, file] of Object.entries(DOCS)) {
   }
 }
 
+for (const [path, now, dates] of [
+  ['/', 'Právě teď', ['Listopad 2026', '31. 12. 2026', 'Leden 2027', 'Začátek února 2027', 'Zatím neoznámeno', 'Jaro 2027']],
+  ['/en', 'Right now', ['November 2026', '31 Dec 2026', 'January 2027', 'Early February 2027', 'To be announced', 'Spring 2027']],
+] as const) {
+  test(`časová osa ${path}: pořadí a jediný zvýrazněný bod`, async ({ page }) => {
+    await page.goto(path);
+    const items = page.locator('section[aria-labelledby=timeline-heading] ol > li');
+    expect(await items.evaluateAll((nodes) => nodes.map((n) => n.querySelector('p')!.textContent))).toEqual(dates);
+    const marked = items.filter({ has: page.locator('[class*="outline-[5px]"]') });
+    await expect(marked).toHaveCount(1);
+    await expect(marked).toContainText(now);
+  });
+}
+
 for (const [path, lead, label, a, b] of [
   ['/zapasy', 'Rozpis zveřejníme s rozlosováním po uzávěrce přihlášek 8. 2. 2027.', 'Testovací zápas', 'Tým A', 'Tým B'],
   ['/en/matches', 'We will publish the schedule with the draw after the registration deadline on 8 February 2027.', 'Test match', 'Team A', 'Team B'],

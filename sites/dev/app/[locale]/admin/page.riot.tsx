@@ -22,7 +22,7 @@ export default async function AdminPage(props: PageProps) {
   const league = await getTranslations('league');
   const noAction = (await getTranslations('preview'))('noAction');
   const required = (await getTranslations('registrationPage'))('required');
-  const today = matches.filter((match) => dayKey(match.scheduledAt) === dayKey(TODAY));
+  const today = matches.filter(({ scheduledAt }) => scheduledAt && dayKey(scheduledAt) === dayKey(TODAY));
   // Ručně se zapisuje rozehraný zápas, jinak nejbližší další. Když je dnes všechno odehrané, formulář není.
   const open = today.find((match) => match.status === 'live') ?? today.find((match) => match.status === 'scheduled');
   const pair = open?.teamA && open.teamB && [findTeam(open.teamA), findTeam(open.teamB)];
@@ -51,7 +51,7 @@ export default async function AdminPage(props: PageProps) {
           <h2 id="manual" className="flex flex-wrap items-baseline gap-x-2 text-[24px] leading-none text-iv">
             {t('manual')}
             <span className="font-sans text-[13px] leading-5 font-normal text-dm normal-case">
-              {pair.map((team) => team.tag).join(' – ')} · {formatDate(open.scheduledAt, locale, false)} {formatTime(open.scheduledAt)}
+              {pair.map((team) => team.tag).join(' – ')} · {formatDate(open.scheduledAt!, locale, false)} {formatTime(open.scheduledAt!)}
             </span>
           </h2>
           <p className="mt-3 text-[14px] leading-[21px] text-mu">{t('manualText')}</p>

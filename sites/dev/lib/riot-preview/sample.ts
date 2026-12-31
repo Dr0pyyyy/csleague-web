@@ -8,6 +8,7 @@ import season from './season.json';
  * TESTOVACÍ DATA pro náhledy obrazovek ve verzi pro Riot. Nic z toho není skutečné a nic nepochází
  * z Riot API. Jména i ranky jsou vymyšlené, Riot ID mají vždy #TEST, žádní komentátoři ani účty na Discordu.
  * „Teď“ je v náhledu sobota 27. 2. 2027 večer, hraje se čtvrtfinále.
+ * Přihlášky končí v DEADLINE. Semifinále a finále termín nemají (scheduledAt je null).
  *
  * season.json: týmy, zápasy a výsledky, tedy to, co smí vidět každý. Mění se po každém zápase.
  * admin.json: Riot ID celých soupisek, kódy, věk hráčů do 18 let a log. Se skutečnými daty nesmí do repa ani na web.

@@ -10,10 +10,10 @@ import { PreviewScreen, previewMetadata } from '@/components/riot-preview/previe
 import { anchorId, localePath } from '@/i18n/paths';
 import type { Locale } from '@/i18n/routing';
 import { PLAYOFF, winner } from '@/lib/league/bracket';
-import { dayKey, formatDate, formatTime, formatWeekday } from '@/lib/league/format';
+import { dayKey, formatDate, formatWeekday } from '@/lib/league/format';
 import { standings } from '@/lib/league/standings';
 import type { Match } from '@/lib/league/types';
-import { lobbyLabels, matchRow, matchSide, stageName } from '@/lib/league/view';
+import { lobbyLabels, matchRow, matchSide, matchWhen, stageName } from '@/lib/league/view';
 import { pageLocale, type PageProps } from '@/lib/page-props';
 import { findTeam, matches, teams } from '@/lib/riot-preview/sample';
 
@@ -30,7 +30,8 @@ export default async function MatchesPage(props: PageProps) {
   const rows = standings(teams, matches);
   const swiss = matches.filter(({ phase }) => phase === 'swiss');
   const playoff = matches.filter(({ phase }) => phase !== 'swiss');
-  const dates = (list: Match[]) => ({ from: formatDate(list[0]!.scheduledAt, locale, false), to: formatDate(list.at(-1)!.scheduledAt, locale) });
+  // Každá část začíná zápasem s termínem. Konec se uvádí jen u Swissu, termín semifinále a finále ještě není.
+  const start = (list: Match[], year = true) => formatDate(list[0]!.scheduledAt!, locale, year);
   const note = 'max-w-[760px] text-[15px] leading-6 text-mu';
 
   return (
@@ -43,7 +44,7 @@ export default async function MatchesPage(props: PageProps) {
             { name: row.team.name, content: <TeamDetail row={row} position={index + 1} matches={matches} findTeam={findTeam} /> },
           ]))}
         >
-          <PageTitle title={t('title')} lead={t('lead', { from: formatDate(matches[0]!.scheduledAt, locale, false), to: formatDate(matches.at(-1)!.scheduledAt, locale) })} />
+          <PageTitle title={t('title')} lead={t('lead', { from: start(matches) })} />
           <div className="mt-10 md:mt-14">
             <Stages
               label={t('stage')}
@@ -53,7 +54,7 @@ export default async function MatchesPage(props: PageProps) {
                   label: league('swiss'),
                   content: (
                     <>
-                      <p className={`mb-7 ${note}`}>{t('swissNote', dates(swiss))}</p>
+                      <p className={`mb-7 ${note}`}>{t('swissNote', { from: start(swiss, false), to: formatDate(swiss.at(-1)!.scheduledAt!, locale) })}</p>
                       <StandingsTable rows={rows} findTeam={findTeam} />
                       <Schedule title={t('swissMatches')} timezone={t('timezone')} matches={swiss} locale={locale} />
                     </>
@@ -64,7 +65,7 @@ export default async function MatchesPage(props: PageProps) {
                   label: league('playoff'),
                   content: (
                     <>
-                      <p className={`mb-7 ${note}`}>{t('playoffNote', dates(playoff))}</p>
+                      <p className={`mb-7 ${note}`}>{t('playoffNote', { from: start(playoff) })}</p>
                       <Bracket
                         rounds={await bracketRounds(locale)}
                         texts={{ full: t('full'), part: t('part'), region: t('bracket'), hint: t('bracketHint'), zoomIn: t('zoomIn'), zoomOut: t('zoomOut') }}
@@ -101,7 +102,7 @@ async function bracketRounds(locale: Locale): Promise<BracketRound[]> {
               const team = await matchSide(match, key, findTeam, locale, matches);
               return { ...team, score: match.score ? `${match.score[key]}` : '–', lost: !!won && won !== team.slug };
             };
-            const when = `${formatWeekday(match.scheduledAt, locale)} ${formatDate(match.scheduledAt, locale, false)} · ${formatTime(match.scheduledAt)}`;
+            const when = await matchWhen(match, locale);
             const [a, b] = [await side('a'), await side('b')];
             return {
               id: match.id,
@@ -119,16 +120,17 @@ async function bracketRounds(locale: Locale): Promise<BracketRound[]> {
   );
 }
 
-/** Rozpis části turnaje po dnech. U Swissu je den zároveň kolo. */
+/** Rozpis části turnaje po dnech. U Swissu je den zároveň kolo. Zápasy bez termínu jsou pohromadě po kolech play-off. */
 async function Schedule({ title, timezone, matches: list, locale }: { title: string; timezone: string; matches: Match[]; locale: Locale }) {
   const league = await getTranslations('league');
+  const groupOf = ({ scheduledAt, phase }: Match) => (scheduledAt ? dayKey(scheduledAt) : phase);
   const days = await Promise.all(
-    [...new Set(list.map((match) => dayKey(match.scheduledAt)))].map(async (key) => {
-      const inDay = list.filter((match) => dayKey(match.scheduledAt) === key);
+    [...new Set(list.map(groupOf))].map(async (key) => {
+      const inDay = list.filter((match) => groupOf(match) === key);
       const { scheduledAt: date, phase } = inDay[0]!;
       return {
         key,
-        title: `${formatWeekday(date, locale)} ${formatDate(date, locale)}`,
+        title: date ? `${formatWeekday(date, locale)} ${formatDate(date, locale)}` : league('unannounced'),
         note: phase === 'swiss' ? await stageName(inDay[0]!, locale) : league(phase),
         rows: await Promise.all(inDay.map((match) => matchRow(match, findTeam, locale, undefined, matches))),
       };
@@ -141,7 +143,7 @@ async function Schedule({ title, timezone, matches: list, locale }: { title: str
         <p className="text-[14px] text-dm">{timezone}</p>
       </div>
       {days.map((day) => (
-        <section key={day.key} aria-label={day.title} className="mt-8 first:mt-6">
+        <section key={day.key} aria-label={`${day.title}, ${day.note}`} className="mt-8 first:mt-6">
           <h3 className="flex flex-wrap items-baseline gap-x-3.5 border-b border-line pb-2 text-[26px] leading-none text-cr">
             {day.title}
             <span className="font-sans text-[14px] leading-5 font-normal text-dm normal-case">{day.note}</span>

@@ -11,9 +11,9 @@ import { Lobby, type LobbySide } from '@/components/riot-preview/lobby';
 import { LobbyScore, LobbyStatus } from '@/components/riot-preview/lobby-status';
 import { PreviewScreen, previewMetadata } from '@/components/riot-preview/preview-screen';
 import { anchorId, localePath } from '@/i18n/paths';
-import { formatDate, formatDuration, formatGold, formatTime, formatWeekday } from '@/lib/league/format';
+import { formatDuration, formatGold } from '@/lib/league/format';
 import type { Game, PlayerStats, Team } from '@/lib/league/types';
-import { lobbyLabels, stageName } from '@/lib/league/view';
+import { lobbyLabels, matchWhen, stageName } from '@/lib/league/view';
 import { feeder } from '@/lib/league/bracket';
 import { pageLocale } from '@/lib/page-props';
 import lobbyGames from '@/lib/riot-preview/lobby-games.json';
@@ -46,7 +46,7 @@ export default async function MatchPage(props: Props) {
   const t = await getTranslations('matchPage');
   const league = await getTranslations('league');
   const preview = await getTranslations('preview');
-  const when = `${formatWeekday(match.scheduledAt, locale)} ${formatDate(match.scheduledAt, locale)} · ${formatTime(match.scheduledAt)} CET`;
+  const when = await matchWhen(match, locale, { year: true, zone: true });
   const note = `${when} · ${match.format} · ${await stageName(match, locale)}`;
 
   if (match.lobby) {
@@ -78,7 +78,7 @@ export default async function MatchPage(props: Props) {
                 return { a: { label: label(a), content: stats('a') }, b: { label: label(b), content: stats('b') } };
               })}
               gamesLabel={t('games')}
-              next={next && `${formatWeekday(next.scheduledAt, locale)} ${formatDate(next.scheduledAt, locale)} · ${formatTime(next.scheduledAt)} CET · ${next.format}`}
+              next={next && `${await matchWhen(next, locale, { year: true, zone: true })} · ${next.format}`}
               bracket={`${localePath('/zapasy', locale)}#${anchorId('playoff', locale)}`}
               noAction={preview('noAction')}
               texts={messages.lobbyPage} code={`TEST-CODE-${match.id.toUpperCase()}`} sides={{ a: side(a), b: side(b) }} />

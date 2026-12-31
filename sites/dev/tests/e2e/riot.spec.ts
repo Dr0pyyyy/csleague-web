@@ -551,6 +551,19 @@ for (const locale of LOCALES) {
     await expect(stage(t.league.playoff)).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test(`termíny ${locale}: Swiss od 17. 2., semifinále a finále zatím neoznámené`, async ({ page }) => {
+    await page.goto(`${url(SCREENS.matches, locale)}#${locale === 'cs' ? 'playoff' : 'play-offs'}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('h1 + p')).toContainText(locale === 'cs' ? 'First Blood · od 17. 2. 2027.' : 'First Blood · from 17 Feb 2027.');
+    for (const id of ['sf-1', 'sf-2', 'final']) await expect(page.locator(`[data-node=${id}]`)).toContainText(t.league.unannounced);
+    const heads = await page.locator('main h3:visible').evaluateAll((nodes) => nodes.map((n) => n.firstChild!.textContent));
+    expect(heads).toEqual([locale === 'cs' ? 'So 27. 2. 2027' : 'Sat 27 Feb 2027', t.league.unannounced, t.league.unannounced]);
+    // Nikde nezbyl den po čtvrtfinále ani březen.
+    for (const path of [SCREENS.matches, SCREENS.team, ADMIN_SECTIONS.allMatches, `/zapasy/${LOBBY_MATCH_ID}`]) {
+      await page.goto(url(path, locale));
+      expect(await page.locator('main').innerText(), path).not.toMatch(/\b28(?:\. 2\.| Feb)|\. 3\. 2027|\bMar\b|NaN|Invalid/);
+    }
+  });
+
   test(`pavouk ${locale}: záložky přibližují, posunutí uvolní ovládání bez oddálení`, async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${url(SCREENS.matches, locale)}#${locale === 'cs' ? 'playoff' : 'play-offs'}`, { waitUntil: 'networkidle' });

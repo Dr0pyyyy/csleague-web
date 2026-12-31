@@ -169,7 +169,12 @@ describe('texty rozhraní', () => {
     for (const [key, text] of english) expect(tags(text), key).toEqual(tags(czech.get(key)));
   });
 
+  test('oznámení a přihlášky First Blood jsou začátkem února, ne 15. 1.', () => {
+    expect(JSON.stringify([cs, en, timeline])).not.toMatch(/15\. 1\.|15 Jan/);
+  });
+
   test('časová osa je celá v obou jazycích', () => {
+    expect(timeline.map(({ id, status }) => `${id} ${status}`)).toEqual(['brand ongoing', 'riot now', 'discord planned', 'first-blood planned', 'finale planned', 'split-1 planned']);
     for (const { id, cs: a, en: b } of timeline) {
       for (const field of ['date', 'title', 'text'] as const) {
         expect(a[field].trim(), `${id}.${field}`).not.toBe('');

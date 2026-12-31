@@ -38,7 +38,7 @@ export async function TeamDetail({ row, position, matches, findTeam }: { row: St
         stage: await stageName(match, locale),
         opponent: await matchSide(match, first ? 'b' : 'a', findTeam, locale),
         score: score && `${us} : ${them}`,
-        state: match.status === 'finished' ? league(us > them ? 'win' : 'loss') : match.status === 'live' ? league('live') : `${formatWeekday(match.scheduledAt, locale)} ${formatDate(match.scheduledAt, locale, false)}`,
+        state: match.status === 'finished' ? league(us > them ? 'win' : 'loss') : match.status === 'live' ? league('live') : !match.scheduledAt ? league('unannounced') : `${formatWeekday(match.scheduledAt, locale)} ${formatDate(match.scheduledAt, locale, false)}`,
       };
     }),
   );

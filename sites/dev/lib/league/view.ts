@@ -14,6 +14,12 @@ export async function stageName({ phase, round, slot }: Pick<Match, 'phase' | 'r
   return phase === 'final' ? t('final') : `${t(phase)} ${slot}`;
 }
 
+/** „So 13. 2. · 19:00“, s rokem a pásmem „So 13. 2. 2027 · 19:00 CET“, nebo „Zatím neoznámeno“. */
+export async function matchWhen({ scheduledAt }: Pick<Match, 'scheduledAt'>, locale: Locale, { year = false, zone = false } = {}): Promise<string> {
+  if (!scheduledAt) return (await getTranslations({ locale, namespace: 'league' }))('unannounced');
+  return `${formatWeekday(scheduledAt, locale)} ${formatDate(scheduledAt, locale, year)} · ${formatTime(scheduledAt)}${zone ? ' CET' : ''}`;
+}
+
 /** Tým v zápase, nebo „Vítěz čtvrtfinále 2“, dokud se neví, kdo postoupí. */
 export async function matchSide(match: Match, side: 'a' | 'b', findTeam: (slug: string) => Team, locale: Locale, matches: Match[] = []): Promise<MatchSide> {
   const slug = side === 'a' ? match.teamA : match.teamB;
@@ -45,9 +51,9 @@ export async function matchRow(
   const t = await getTranslations({ locale, namespace: 'league' });
   const { scheduledAt, status, score, durationSec } = match;
   const [a, b] = await Promise.all((['a', 'b'] as const).map((side) => matchSide(match, side, findTeam, locale, matches)));
-  let text = t('scheduled');
+  let text = t(scheduledAt ? 'scheduled' : 'unannounced');
   if (status === 'live') text = [t('live'), match.liveClock].filter(Boolean).join(' · ');
-  if (status === 'scheduled' && forTeam) text = `${formatDate(scheduledAt, locale)} · ${formatTime(scheduledAt)}`;
+  if (status === 'scheduled' && forTeam && scheduledAt) text = `${formatDate(scheduledAt, locale)} · ${formatTime(scheduledAt)}`;
   if (status === 'finished' && score) {
     const won = score.a > score.b === (match.teamA === forTeam);
     text = `${forTeam ? t(won ? 'win' : 'loss') : t('finished')}${match.forfeit ? ` · ${t('forfeit')}` : durationSec ? ` · ${formatDuration(durationSec)}` : ''}`;
@@ -55,7 +61,7 @@ export async function matchRow(
   return {
     id: match.id,
     href: match.games || match.lobby ? localePath(`/zapasy/${match.id}`, locale) : undefined,
-    main: forTeam ? `${formatWeekday(scheduledAt, locale)} ${formatDate(scheduledAt, locale, false)}` : formatTime(scheduledAt),
+    main: !scheduledAt ? '–' : forTeam ? `${formatWeekday(scheduledAt, locale)} ${formatDate(scheduledAt, locale, false)}` : formatTime(scheduledAt),
     format: match.format,
     a: a!,
     b: b!,
